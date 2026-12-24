@@ -41,7 +41,7 @@ A design system for web and iOS. Quiet graphite or white surfaces, one light ris
 
 ## Changing Sill itself
 
-Edit sources, never generated files. Then `npm run build` and `npm run check`.
+Edit sources, never generated files. Then `npm test`, which builds and checks everything except the iPhone half. That one is built, tested and photographed by `.github/workflows/ios.yml`.
 
 | Edit | Makes |
 | --- | --- |

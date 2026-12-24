@@ -45,6 +45,7 @@ By hand:
 npm run guide     # build the guide and serve it
 npm run build     # tokens and styles into CSS, TypeScript, Swift, Figma, DESIGN.md
 npm run check     # contrast, characters, names
+npm test          # everything that can be checked without a Mac, in about half a minute
 node tools/check.mjs my-app          # check code built with Sill
 node tools/look.mjs http://localhost:3000   # open it in every mode and report what breaks
 node tools/app-icon.mjs compass ember icons --name "Wayfare"   # a full app icon set
