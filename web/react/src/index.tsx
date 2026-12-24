@@ -1,8 +1,9 @@
+'use client';
 import { Fragment, createContext, forwardRef, useContext, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ElementType, FormEvent, HTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
-import { iconData, type IconName } from './icon-data';
-import type { ObjectName } from './object-names';
-import type { LightName } from './tokens';
+import { iconData, type IconName } from './icon-data.js';
+import type { ObjectName } from './object-names.js';
+import type { LightName } from './tokens.js';
 import type { Pulse } from './behavior';
 import './behavior.js';
 import { chart as drawChart } from './chart.js';
@@ -12,7 +13,7 @@ export { light, appearance, roll } from './behavior.js';
 const svg = (name: IconName) => `<svg class="sill-icon" viewBox="0 0 24 24" aria-hidden="true">${iconData[name]}</svg>`;
 /** Say one thing, offer one way back. Returns a function that closes it. */
 export const toast = (message: string, { icon, ...rest }: { icon?: IconName; action?: string; onAction?: () => void; light?: LightName; time?: number } = {}) => rawToast(message, { ...rest, icon: icon && svg(icon) });
-export { tokens } from './tokens';
+export { tokens } from './tokens.js';
 export type { IconName, ObjectName, LightName, Pulse };
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');

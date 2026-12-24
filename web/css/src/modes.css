@@ -17,7 +17,7 @@
 
   /* More contrast */
   @media (prefers-contrast: more) {
-    :root { --sill-ink-soft: var(--sill-ink); --sill-ink-faint: light-dark(#3a3b46, #cfd0da); --sill-ink-glue: light-dark(#4a4b57, #bcbdc8); --sill-line: light-dark(#14142866, #ffffff66); --sill-line-strong: var(--sill-ink); --sill-glass: var(--sill-glass-solid); }
+    :root, [data-appearance], [data-theme], .sill-instrument { --sill-ink-soft: var(--sill-ink); --sill-ink-faint: light-dark(#3a3b46, #cfd0da); --sill-ink-glue: light-dark(#4a4b57, #bcbdc8); --sill-line: light-dark(#14142866, #ffffff66); --sill-line-strong: var(--sill-ink); --sill-glass: var(--sill-glass-solid); }
     .sill-pane, .sill-list, .sill-instrument { outline: 1px solid var(--sill-line-strong); outline-offset: -1px; }
   }
   /* Windows high contrast */

@@ -59,7 +59,9 @@ export function roll(el, to, { format = n => Math.round(n).toLocaleString(), tim
 
 const fillSlider = i => { const a = +i.min || 0, b = i.max === '' ? 100 : +i.max; i.style.setProperty('--v', b > a ? (i.value - a) / (b - a) : 0); };
 const strip = s => { s.style.setProperty('--_l', s.scrollLeft > 4 ? '36px' : '0px'); s.style.setProperty('--_r', s.scrollLeft + s.clientWidth < s.scrollWidth - 4 ? '36px' : '0px'); };
-const scan = root => { root.querySelectorAll?.('.sill-slider').forEach(fillSlider); root.querySelectorAll?.('.sill-strip').forEach(strip); };
+// an object's light waits for its picture
+const wait = i => { if (!i.complete) i.dataset.wait = ''; };
+const scan = root => { root.querySelectorAll?.('.sill-object > img[loading="lazy"]').forEach(wait); root.querySelectorAll?.('.sill-slider').forEach(fillSlider); root.querySelectorAll?.('.sill-strip').forEach(strip); };
 
 if (typeof document !== 'undefined' && !document._sill) {
   document._sill = true;
@@ -68,6 +70,7 @@ if (typeof document !== 'undefined' && !document._sill) {
   addEventListener('touchstart', () => {}, { passive: true });              // lets :active show on iOS Safari
   addEventListener('resize', () => scan(document), { passive: true });
   addEventListener('input', e => e.target.matches?.('.sill-slider') && fillSlider(e.target), true);
+  addEventListener('load', e => { if (e.target.dataset?.wait === '') delete e.target.dataset.wait; }, true);
   addEventListener('scroll', e => e.target.matches?.('.sill-strip') && strip(e.target), { capture: true, passive: true });
 
   // open and close without writing script: data-open="id", data-close

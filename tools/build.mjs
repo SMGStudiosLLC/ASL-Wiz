@@ -26,8 +26,12 @@ const p3 = t => `color(display-p3 ${t.$extensions['app.sill'].p3.join(' ')})`;
 const rem = px => +(px / 16).toFixed(4) + 'rem';
 const alias = f => typeof f === 'string' && f.startsWith('{') ? core.font[f.slice(6, -1)].$value : f;
 const fam = a => a.map(x => /\s/.test(x) ? `"${x}"` : x).join(', ');
-let css = `/* ${NOTE} */\n@layer sill.tokens {\n  :root {\n    color-scheme: light dark;\n`;
+// Colors are declared again wherever the appearance can change, dark glass included. Bundlers such as Next and Vite
+// rewrite light-dark() into variables that are worked out where they are declared, not where they are used.
+const SCOPE = ':root, [data-appearance], [data-theme], .sill-instrument';
+let css = `/* ${NOTE} */\n@layer sill.tokens {\n  :root { color-scheme: light dark; }\n  ${SCOPE} {\n`;
 for (const k of keys(dark)) css += `    --sill-${kebab(k)}: light-dark(${hexA(light[k].$value)}, ${hexA(dark[k].$value)});\n`;
+css += '  }\n  :root {\n';
 for (const k of keys(core.space)) css += `    --sill-space-${k}: ${core.space[k].$value.value}px;\n`;
 for (const k of keys(core.radius)) css += `    --sill-radius-${k}: ${core.radius[k].$value.value}px;\n`;
 for (const k of keys(core.size)) css += `    --sill-${kebab(k)}: ${core.size[k].$value.value}px;\n`.replace('--sill-sill', '--sill-bar').replace('--sill-hit', '--sill-hit');
@@ -41,9 +45,9 @@ css += `  @supports (corner-shape: superellipse(1.43)) {\n    :root {\n      --s
 const STATE = { good: 'leaf', caution: 'honey', alert: 'alert' };
 const sel = n => [...(n === 'ember' ? [':root'] : []), `[data-light="${n}"]`, ...Object.entries(STATE).filter(([s, l]) => l === n && s !== n).map(([s]) => `[data-light="${s}"]`)].join(', ');
 const stops = ['core', 'bright', 'body', 'shade', 'deep', 'beam'];
-const lightBlock = (n, f, pad) => stops.map(k => `${pad}--light-${k}: ${f(lights[n][k])};`).join('\n') + `\n${pad}--light-ink: light-dark(${f(lights[n].inkLight)}, ${f(lights[n].inkDark)});\n${pad}--light-fill: light-dark(${f(lights[n].fillLight)}, ${f(lights[n].beam)});`;
+const lightBlock = (n, f, pad) => stops.map(k => `${pad}--light-${k}: ${f(lights[n][k])};`).join('\n') + `\n${pad}--_ink-l: ${f(lights[n].inkLight)}; --_ink-d: ${f(lights[n].inkDark)};\n${pad}--_fill-l: ${f(lights[n].fillLight)}; --_fill-d: ${f(lights[n].beam)};`;
 for (const n of keys(lights)) css += `  ${sel(n)} {\n${lightBlock(n, t => t.$value.hex, '    ')}\n  }\n`;
-css += `  @media (color-gamut: p3) {\n`; for (const n of keys(lights)) css += `    ${sel(n)} {\n${lightBlock(n, p3, '      ')}\n    }\n`; css += `  }\n}\n`;
+css += `  @media (color-gamut: p3) {\n`; for (const n of keys(lights)) css += `    ${sel(n)} {\n${lightBlock(n, p3, '      ')}\n    }\n`; css += `  }\n  ${SCOPE}, [data-light] { --light-ink: light-dark(var(--_ink-l), var(--_ink-d)); --light-fill: light-dark(var(--_fill-l), var(--_fill-d)); }\n}\n`;
 write('web/css/src/tokens.css', css);
 
 // ---- css bundle

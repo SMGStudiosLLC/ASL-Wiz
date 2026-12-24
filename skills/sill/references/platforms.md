@@ -20,7 +20,9 @@ What each part leans on, as of December 2026, and what happens without it:
 | `field-sizing` | text areas keep their first height and scroll |
 | `backdrop-filter` | bars turn solid |
 
-React: thin wrappers over the same HTML, React 18 and up, works with server rendering. Components take real HTML attributes. State lives in your app.
+React: thin wrappers over the same HTML, React 18 and up, works with server rendering, and in Next.js straight from a server component. Components take real HTML attributes. State lives in your app.
+
+Bundlers: Next.js and Vite rewrite some of this CSS for older browsers. That is fine; `tools/tests/bundler.cjs` compares every example screen before and after. If you add a color that depends on the appearance, put `light-dark()` on the element that uses it, not in a variable higher up.
 
 Other frameworks: use the HTML. Tailwind: load `sill.css` and use its variables in arbitrary values, `bg-[var(--sill-pane)]`. Do not rebuild the components in utilities.
 
