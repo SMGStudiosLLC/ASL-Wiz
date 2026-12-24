@@ -48,13 +48,14 @@ if (kind === 'ios') {
 
 // ---- what an agent reads: the skill, example screens, and the two checks, all inside the app
 const at = '.claude/skills/sill', objects = kind === 'react' ? 'public/objects' : kind === 'ios' ? 'Packages/Sill/Sources/Sill/Resources/Objects.xcassets' : parts + 'objects';
-const repo = t => t.replaceAll('guide/screens/', `${at}/examples/`).replace(/node tools\/(check|look)\.mjs/g, `node ${at}/tools/$1.mjs`)
+const repo = t => t.replaceAll('guide/screens/', `${at}/examples/`).replace(' (in `starters/react/examples/`, and among the examples inside an app)', '').replace(/node tools\/(check|look)\.mjs/g, `node ${at}/tools/$1.mjs`)
   .replace(/^npm install .*$/m, 'npm i -D axe-core                                           # once, for the second check. It also needs Playwright with a browser')
   .replaceAll("'sill-ui/sill.css'", "'./sill/sill.css'").replaceAll("'sill-ui'", "'./sill'").replaceAll('`sill-ui`', '`./sill`').replaceAll('`web/objects/names.json`', '`references/names.md`').replaceAll('`web/objects`', '`' + objects + '`')
   .replace(/`(icons\/line\.mjs|tools\/objects\/models\.py|tools\/lights\.mjs|tools\/tests\/bundler\.cjs)`/g, "`$1` in Sill's own folder");
 mkdirSync(join(app, at, 'references'), { recursive: true }); writeFileSync(join(app, at, 'SKILL.md'), repo(readFileSync(join(sill, 'skills/sill/SKILL.md'), 'utf8')));
 for (const f of readdirSync(join(sill, 'skills/sill/references'))) writeFileSync(join(app, at, 'references', f), repo(readFileSync(join(sill, 'skills/sill/references', f), 'utf8')));
 if (kind === 'ios') { mkdirSync(join(app, at, 'examples'), { recursive: true }); copy('ios/Gallery/Gallery/GalleryApp.swift', `${at}/examples/screens.swift.txt`); } else copy('guide/screens', `${at}/examples`);
+if (kind === 'react') copy('starters/react/examples', `${at}/examples`);
 for (const f of ['check.mjs', 'look.mjs', 'color.mjs']) copy('tools/' + f, `${at}/tools/${f}`);
 did.push(at + '/: the method, every part, example screens, and two checks');
 

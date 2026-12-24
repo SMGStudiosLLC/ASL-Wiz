@@ -14,6 +14,7 @@ A design system for web and iOS. Quiet graphite or white surfaces, one light ris
 | Springs, haptics | `skills/sill/references/feel.md` |
 | Browser and iOS limits | `skills/sill/references/platforms.md` |
 | Exact icon and object names | `skills/sill/references/names.md` |
+| A whole screen in React | `starters/react/examples/Workout.tsx` |
 | Why a rule exists, what was tried | `skills/sill/references/why.md` |
 | Values in one file | `DESIGN.md` |
 

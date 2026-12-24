@@ -45,7 +45,7 @@ For health, never advise. A missed dose says what happened and where to ask: "Mi
 5. Changing an amount between rounds is a `Stepper` with real steps: `<Stepper label="Weight" value={kg} step={2.5} min={20} format={n => `${n} kg`} onChange={setKg} />`.
 6. Progress over weeks is a line under its sentence: "Your squat is up **15 kg** since **2 Nov**".
 
-Start from `timer.html` for the look; in React, `useCountdown` replaces its script.
+Start from `timer.html`, or in React from `Workout.tsx` (in `starters/react/examples/`, and among the examples inside an app).
 
 ## Something an AI does for you
 
