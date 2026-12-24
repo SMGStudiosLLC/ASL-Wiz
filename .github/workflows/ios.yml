@@ -10,12 +10,15 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-latest
-    timeout-minutes: 40
+    # two kinds of Mac, because either can be out of stock for a while
+    strategy: { fail-fast: false, matrix: { mac: [macos-latest, macos-15-intel] } }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: Pick a simulator
         run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v beta | sort -V | tail -1)"
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];k=sorted(x for x in d if 'iOS' in x)[-1];print(next(x['udid'] for x in d[k] if x['name']=='iPhone 17 Pro'))")
           echo "UDID=$UDID" >> $GITHUB_ENV; xcrun simctl boot $UDID; xcodebuild -version
       - name: Build the gallery
@@ -58,4 +61,4 @@ jobs:
           ls -la shots
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: shots, path: shots, retention-days: 14 }
+        with: { name: "shots-${{ matrix.mac }}", path: shots, retention-days: 14 }
