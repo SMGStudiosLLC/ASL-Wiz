@@ -52,6 +52,8 @@
       linear-gradient(to bottom, rgb(255 255 255 / 0.27), rgb(255 255 255 / 0.115) 3.2%, rgb(255 255 255 / 0.03) 8%, transparent 13%),
       linear-gradient(to bottom, #1c1c23, #111114 40%, #0e0e10);
   }
+  /* a state on a lit surface sits on its own plate, so green never lands on green */
+  :is(.sill-instrument, .sill-pane[data-lit]) .sill-status:not([data-boxed]) { padding: 5px 12px 5px 9px; border-radius: 99px; background: var(--sill-pane); }
   .sill-instrument::after {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; corner-shape: inherit;
     /* the edge catches the sky at the top and the light at the bottom */

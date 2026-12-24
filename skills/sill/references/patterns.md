@@ -19,7 +19,7 @@ Readout first: what matters now, one sentence. Then the one lit pane, about the 
 ## Desk: keeping track of things
 
 1. Readout: the total that matters and what is wrong with it. "You are owed **$10,090**. **$4,350** of it is **late**."
-2. One lit pane about the thing to do next, with its button: "Remind Northwind". When nothing needs doing, it says so and the light goes off.
+2. One lit pane about the thing to do next, with its button: "Remind Northwind". When nothing needs doing, it says so and the light rests in `good`.
 3. `Filters`: a title, at most three chips, a search field.
 4. `Table`, sorted by what needs attention first. One small action per line; more go in a menu.
 5. The bar holds places only. Actions depend on the line, so they live with the line.

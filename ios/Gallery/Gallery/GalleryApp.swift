@@ -113,7 +113,8 @@ struct RouteCanvas: View {
 
 // MARK: - Today: an assistant that shows its work
 struct TodayScreen: View {
-    @State private var text = "", toast: SillToast?
+    @State private var text = ""
+    @State private var toast: SillToast?
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -157,7 +158,8 @@ struct MakeScreen: View {
 
 // MARK: - Settings: native list, system behavior
 struct SettingsScreen: View {
-    @State private var sleep = true, quiet = false
+    @State private var sleep = true
+    @State private var quiet = false
     var body: some View {
         List {
             Section { NavigationLink { ObjectsScreen() } label: { SillRow("Objects", object: .palette, value: "\(SillObjectName.allCases.count)") }; NavigationLink { ControlsScreen() } label: { SillRow("Controls", object: .gamepad) } }
@@ -172,7 +174,10 @@ struct SettingsScreen: View {
 }
 
 struct ControlsScreen: View {
-    @State private var value = 0.64, on = true, name = "", view = 1, guests = 2
+    @State private var value = 0.64
+    @State private var on = true
+    @State private var view = 1
+    @State private var guests = 2
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {

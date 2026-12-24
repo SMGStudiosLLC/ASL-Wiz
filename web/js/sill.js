@@ -57,6 +57,22 @@ export function roll(el, to, { format = n => Math.round(n).toLocaleString(), tim
   el._raf = requestAnimationFrame(step);
 }
 
+/** Seconds as people read them: clock(102) is "1:42". */
+export const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(Math.floor(s % 60)).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+
+/** A countdown that is still right after the phone was locked or the tab was hidden.
+ *  const rest = countdown(90, { tick: (left, share) => ..., end: () => ..., awake: true }); rest.add(30); rest.stop();
+ *  tick gets whole seconds left and the share left from 1 to 0, ready to be a light's level. awake keeps the screen on while it runs. */
+export function countdown(seconds, { tick, end, awake = false } = {}) {
+  let until = Date.now() + seconds * 1000, total = seconds, lock, on = true, last = -1;
+  const hold = async () => { try { if (awake && on && document.visibilityState === 'visible') { lock = await navigator.wakeLock?.request('screen'); if (!on) lock?.release(); } } catch {} };
+  const step = () => { if (!on) return; const ms = Math.max(0, until - Date.now()), left = Math.ceil(ms / 1000); if (left !== last) { last = left; tick?.(left, Math.min(1, ms / 1000 / total)); } if (!ms) { stop(); end?.(); } };
+  const seen = () => { if (document.visibilityState === 'visible') { step(); hold(); } }, id = setInterval(step, 200);
+  function stop() { on = false; clearInterval(id); document.removeEventListener('visibilitychange', seen); lock?.release?.().catch(() => {}); }
+  document.addEventListener('visibilitychange', seen); hold(); step();
+  return { stop, add(s) { until += s * 1000; total = Math.max(total, (until - Date.now()) / 1000); last = -1; step(); }, get left() { return Math.max(0, Math.ceil((until - Date.now()) / 1000)); } };
+}
+
 const fillSlider = i => { const a = +i.min || 0, b = i.max === '' ? 100 : +i.max; i.style.setProperty('--v', b > a ? (i.value - a) / (b - a) : 0); };
 const strip = s => { s.style.setProperty('--_l', s.scrollLeft > 4 ? '36px' : '0px'); s.style.setProperty('--_r', s.scrollLeft + s.clientWidth < s.scrollWidth - 4 ? '36px' : '0px'); };
 // an object's light waits for its picture
@@ -86,8 +102,8 @@ if (typeof document !== 'undefined' && !document._sill) {
     const th = $(e.target, '.sill-sort') && $(e.target, '.sill-table[data-sort] th'); if (th) sortBy(th);
     // tabs
     const tab = $(e.target, '[role="tab"]'); if (tab) selectTab(tab);
-    // steppers: <div class="sill-stepper"><button data-step="-1"><output>1</output><button data-step="1">
-    const st = $(e.target, '[data-step]'); if (st) { const w = $(st, '.sill-stepper'), out = w?.querySelector('output'); if (out) { const lo = +(w.dataset.min ?? -Infinity), hi = +(w.dataset.max ?? Infinity), v = Math.min(hi, Math.max(lo, +out.value + +st.dataset.step)); if (v !== +out.value) { out.value = v; w.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: v })); } w.querySelectorAll('[data-step]').forEach(b => (b.disabled = +b.dataset.step < 0 ? v <= lo : v >= hi)); } }
+    // steppers: <div class="sill-stepper" data-min="20" data-unit=" kg"><button data-step="-2.5"><output data-value="60">60 kg</output><button data-step="2.5">
+    const st = $(e.target, '[data-step]'); if (st) { const w = $(st, '.sill-stepper'), out = w?.querySelector('output'); if (out) { const lo = +(w.dataset.min ?? -Infinity), hi = +(w.dataset.max ?? Infinity), was = +(out.dataset.value ?? parseFloat(out.value)), v = +Math.min(hi, Math.max(lo, was + +st.dataset.step)).toFixed(6); if (v !== was) { out.dataset.value = v; out.value = v.toLocaleString() + (w.dataset.unit ?? ''); w.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: v })); } w.querySelectorAll('[data-step]').forEach(b => (b.disabled = +b.dataset.step < 0 ? v <= lo : v >= hi)); } }
   });
 
   /** Text sorts A to Z first, numbers largest first. A cell can carry its real value: <td data-value="2026-12-03">Dec 3</td> */

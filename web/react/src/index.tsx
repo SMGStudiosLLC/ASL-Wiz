@@ -1,6 +1,6 @@
 'use client';
-import { Fragment, createContext, forwardRef, useContext, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ElementType, FormEvent, HTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import { Children, Fragment, cloneElement, createContext, forwardRef, isValidElement, useCallback, useContext, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
+import type { AnchorHTMLAttributes, ForwardedRef, ReactElement, ButtonHTMLAttributes, CSSProperties, ElementType, FormEvent, HTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import { iconData, type IconName } from './icon-data.js';
 import type { ObjectName } from './object-names.js';
 import type { LightName } from './tokens.js';
@@ -8,8 +8,9 @@ import type { Pulse } from './behavior';
 import './behavior.js';
 import { chart as drawChart } from './chart.js';
 
-import { toast as rawToast } from './behavior.js';
-export { light, appearance, roll } from './behavior.js';
+import { countdown, light as setLight, toast as rawToast } from './behavior.js';
+import type { Countdown } from './behavior';
+export { light, appearance, clock, countdown, roll } from './behavior.js';
 const svg = (name: IconName) => `<svg class="sill-icon" viewBox="0 0 24 24" aria-hidden="true">${iconData[name]}</svg>`;
 /** Say one thing, offer one way back. Returns a function that closes it. */
 export const toast = (message: string, { icon, ...rest }: { icon?: IconName; action?: string; onAction?: () => void; light?: LightName; time?: number } = {}) => rawToast(message, { ...rest, icon: icon && svg(icon) });
@@ -37,17 +38,24 @@ const lit = ({ light, level, lean, pulse }: LightProps, style?: CSSProperties) =
   style: { ...(level !== undefined && { '--level': level }), ...(lean !== undefined && { '--lean': lean }), ...style } as CSSProperties,
 });
 
+/** People miss a silent color change at the edge of their sight, so a new color arrives with one swell. */
+function useSwell(outer: ForwardedRef<HTMLElement>, light: string | undefined, pulse: Pulse | undefined) {
+  const inner = useRef<HTMLElement>(null), was = useRef(light); useImperativeHandle(outer, () => inner.current!, []);
+  useEffect(() => { if (was.current === light) return; was.current = light; if (inner.current && (!pulse || pulse === 'rest')) setLight(inner.current, { pulse: 'notice' }); }, [light, pulse]);
+  return inner;
+}
+
 /** Color everything inside with one light. */
 export function Light({ light, as: Tag = 'div', ...rest }: { light: LightName; as?: ElementType } & Div) { return <Tag data-light={light} {...rest} />; }
 
 /** A surface that groups things. Give it a level and light rises from its lower edge. */
 export const Pane = forwardRef<HTMLElement, LightProps & Div & { as?: ElementType; flush?: boolean }>(function Pane({ as: Tag = 'section', light, level, lean, pulse, flush, className, style, ...rest }, ref) {
-  return <Tag ref={ref} className={cx('sill-pane', className)} data-lit={on(level !== undefined)} data-flush={on(flush)} {...lit({ light, level, lean, pulse }, style)} {...rest} />;
+  return <Tag ref={useSwell(ref, light, pulse)} className={cx('sill-pane', className)} data-lit={on(level !== undefined)} data-flush={on(flush)} {...lit({ light, level, lean, pulse }, style)} {...rest} />;
 });
 
 /** Dark glass in either appearance. For the one live thing on a screen. */
 export const Instrument = forwardRef<HTMLElement, LightProps & Div & { as?: ElementType; flush?: boolean }>(function Instrument({ as: Tag = 'section', light, level, lean, pulse, flush, className, style, children, ...rest }, ref) {
-  return <Tag ref={ref} className={cx('sill-instrument', className)} data-flush={on(flush)} {...lit({ light, level, lean, pulse }, style)} {...rest}><i className="sill-grain" />{children}</Tag>;
+  return <Tag ref={useSwell(ref, light, pulse)} className={cx('sill-instrument', className)} data-flush={on(flush)} {...lit({ light, level, lean, pulse }, style)} {...rest}><i className="sill-grain" />{children}</Tag>;
 });
 
 /* ------------------------------------------------------------------ pictures */
@@ -74,8 +82,16 @@ export function Object3D({ name, size = 48, glow = 0, alt = '', className, style
 /* ------------------------------------------------------------------ words */
 
 /** Say a fact as a sentence. <b> marks the facts, the rest is glue. */
+// a number never parts from its unit: "75 kg" stays on one line
+const UNIT = '(?:kg|g|mg|lb|oz|km|m|cm|mm|mi|ft|l|ml|h|min|s|ms|km/h|mph|bpm|kcal|kW|kWh|GB|MB|AM|PM|am|pm|%|°C|°F)(?![\\p{L}/])', TIE = new RegExp(`(\\d) (?=${UNIT})`, 'gu'), LEAD = new RegExp(`^ (?=${UNIT})`, 'u');
+const tie = (n: ReactNode): ReactNode => {
+  if (typeof n === 'string') return n.replace(TIE, '$1\u00a0');
+  if (Array.isArray(n)) { let end = false; return Children.map(n, c => { const out = typeof c === 'string' && end ? c.replace(LEAD, '\u00a0') : c; end = typeof c === 'number' || (typeof c === 'string' && /\d$/.test(c)); return tie(out); }); }
+  if (isValidElement(n) && n.type === 'b') { const e = n as ReactElement<{ children?: ReactNode }>; return cloneElement(e, undefined, tie(e.props.children)); }
+  return n;
+};
 export function Readout({ as: Tag = 'p', size = 'm', lines, busy, className, children, ...rest }: { /** Use h1 when it is the title of the page. */ as?: 'p' | 'h1' | 'h2' | 'div'; size?: 's' | 'm' | 'l' | 'xl'; /** Each entry becomes its own line. */ lines?: ReactNode[]; busy?: boolean } & HTMLAttributes<HTMLElement>) {
-  return <Tag className={cx('sill-readout', className)} data-size={size} aria-busy={busy || undefined} {...rest}>{lines ? lines.map((l, i) => <Fragment key={i}>{i > 0 && <br />}<span>{l}</span></Fragment>) : busy ? <span>{children}</span> : children}</Tag>;
+  return <Tag className={cx('sill-readout', className)} data-size={size} aria-busy={busy || undefined} {...rest}>{lines ? lines.map((l, i) => <Fragment key={i}>{i > 0 && <br />}<span>{tie(l)}</span></Fragment>) : busy ? <span>{tie(children)}</span> : tie(children)}</Tag>;
 }
 export function Stat({ label, value, note, ...rest }: { label: ReactNode; value: ReactNode; note?: ReactNode } & HTMLAttributes<HTMLDListElement>) {
   return <dl className="sill-stat" {...rest}><dt>{label}</dt><dd>{value}</dd>{note && <dd className="sill-stat-note">{note}</dd>}</dl>;
@@ -125,8 +141,9 @@ export const Slider = forwardRef<HTMLInputElement, { label: string } & Omit<Inpu
   const v = value === undefined ? undefined : (Number(value) - Number(min)) / (Number(max) - Number(min) || 1);
   return <input ref={ref} type="range" aria-label={label} className={cx('sill-slider', className)} min={min} max={max} value={value} style={{ ...(v !== undefined && { '--v': v }), ...style } as CSSProperties} {...rest} />;
 });
-export function Stepper({ label, value, onChange, min = 0, max = Infinity }: { label: string; value: number; onChange: (v: number) => void; min?: number; max?: number }) {
-  return <div className="sill-stepper" role="group" aria-label={label}><button type="button" aria-label="Fewer" disabled={value <= min} onClick={() => onChange(value - 1)}><Icon name="minus" /></button><output aria-live="polite">{value}</output><button type="button" aria-label="More" disabled={value >= max} onClick={() => onChange(value + 1)}><Icon name="plus" /></button></div>;
+export function Stepper({ label, value, onChange, min = 0, max = Infinity, step = 1, format = n => n.toLocaleString() }: { label: string; value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number; /** What to show for a value: n => `${n} kg` */ format?: (n: number) => string }) {
+  const go = (by: number) => onChange(+Math.min(max, Math.max(min, value + by)).toFixed(6));
+  return <div className="sill-stepper" role="group" aria-label={label}><button type="button" aria-label="Less" disabled={value <= min} onClick={() => go(-step)}><Icon name="minus" /></button><output aria-live="polite">{format(value)}</output><button type="button" aria-label="More" disabled={value >= max} onClick={() => go(step)}><Icon name="plus" /></button></div>;
 }
 
 /* ------------------------------------------------------------------ fields */
@@ -189,6 +206,17 @@ export const Avatar = ({ name, src, light }: { name: string; src?: string; light
 
 export interface ChartProps { type?: 'bars' | 'line'; /** What it shows, for the title of the table and for screen readers. */ label: string; labels: string[]; /** One series. */ values?: (number | null)[]; /** Up to five, each named. */ series?: { name: string; values: (number | null)[] }[]; /** The one the sentence is about. */ lit?: number; target?: { name: string; value: number }; unit?: string; format?: (n: number) => string; height?: number }
 /** Bars or lines. Say what they show in a readout above. */
+/** A countdown that is still right after the phone was locked. `share` goes from 1 to 0, ready to be a light's level.
+ *  const rest = useCountdown({ awake: true, onEnd }); rest.start(90); rest.add(30); rest.left; rest.share */
+export function useCountdown({ onEnd, awake = false }: { onEnd?: () => void; /** Keep the screen on while it runs. */ awake?: boolean } = {}) {
+  const idle = { left: 0, share: 0, running: false }, [now, set] = useState(idle), ref = useRef<Countdown | null>(null), end = useRef(onEnd);
+  useEffect(() => { end.current = onEnd; }); useEffect(() => () => ref.current?.stop(), []);
+  const stop = useCallback(() => { ref.current?.stop(); ref.current = null; set(idle); }, []);
+  const start = useCallback((seconds: number) => { ref.current?.stop(); ref.current = countdown(seconds, { awake, tick: (left, share) => set({ left, share, running: left > 0 }), end: () => { ref.current = null; set(idle); end.current?.(); } }); }, [awake]);
+  const add = useCallback((seconds: number) => ref.current?.add(seconds), []);
+  return { ...now, start, stop, add };
+}
+
 export function Chart(o: ChartProps) {
   const ref = useRef<HTMLDivElement>(null), key = JSON.stringify(o);
   useEffect(() => { const c = drawChart(ref.current!, { type: 'bars', ...o }); return () => c.stop(); }, [key]);
