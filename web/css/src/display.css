@@ -1,6 +1,6 @@
 @layer sill.components {
   /* ---- readout: say it as a sentence. <b> marks the facts, the rest is glue. */
-  .sill-readout { font: var(--sill-type-readout-m); letter-spacing: var(--sill-track-readout-m); color: var(--sill-ink-faint); text-wrap: balance; }
+  .sill-readout { font: var(--sill-type-readout-m); letter-spacing: var(--sill-track-readout-m); color: var(--sill-ink-glue); text-wrap: balance; }
   .sill-readout > b, .sill-readout > span > b { font-weight: inherit; color: var(--sill-ink); }
   .sill-readout > svg, .sill-readout b > svg { display: inline-block; width: 0.98em; height: 0.98em; vertical-align: -0.14em; margin-inline-end: 0.12em; }
   .sill-readout[data-size="s"] { font-size: 1.5rem; line-height: 1.24; letter-spacing: -0.015em; }
@@ -24,7 +24,7 @@
   .sill-object { --_s: 48px; position: relative; display: inline-block; flex: none; width: var(--_s); height: var(--_s); isolation: isolate; }
   .sill-object > img { width: 100%; height: 100%; object-fit: contain; }
   /* the second render, tinted with whatever light the object is standing in */
-  .sill-object > i { position: absolute; inset: 0; background: linear-gradient(to top, var(--light-core), var(--light-beam)); mask: var(--glow) center / contain no-repeat; mask-mode: alpha; mix-blend-mode: plus-lighter; opacity: var(--glow-level, 0.85); transition: opacity var(--sill-swell); }
+  .sill-object > i { position: absolute; inset: 0; background: linear-gradient(to top, var(--light-core), var(--light-beam)); mask: center / contain no-repeat; mask-mode: alpha; mix-blend-mode: plus-lighter; opacity: var(--glow-level, 0.85); transition: opacity var(--sill-swell); }
   .sill-object:has(> i) > img { filter: brightness(0.93); }
 
   /* ---- list and row */
@@ -33,8 +33,8 @@
   .sill-row > svg:first-child, .sill-row > .sill-icon:first-child { width: 28px; height: 28px; padding: 2px; color: var(--sill-ink-soft); }
   .sill-row > .sill-object { --_s: 28px; }
   .sill-row:has(> :is(svg, .sill-object, .sill-avatar):first-child) { --_lead: 42px; }
-  .sill-row + .sill-row::before, li + li > .sill-row::before { content: ""; position: absolute; top: 0; left: calc(20px + var(--_lead)); right: 0; height: 1px; background: var(--sill-line); }
-  .sill-row > .sill-row-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+  .sill-row + .sill-row::before, li + li > .sill-row::before, * + .sill-more > .sill-row::before { content: ""; position: absolute; top: 0; left: calc(20px + var(--_lead)); right: 0; height: 1px; background: var(--sill-line); }
+  .sill-row > .sill-row-text { flex: 1; min-width: 0; display: grid; gap: 1px; overflow-wrap: anywhere; }
   .sill-row-text > small { font: var(--sill-type-small); font-size: 0.875rem; color: var(--sill-ink-soft); }
   .sill-row > .sill-row-value { color: var(--sill-ink-soft); margin-inline-start: auto; text-align: end; font-variant-numeric: tabular-nums; }
   .sill-row > .sill-row-value[data-action] { color: var(--light-ink); font-weight: 500; }
@@ -54,13 +54,13 @@
   /* ---- stat */
   .sill-stat { display: grid; gap: 4px; align-content: start; }
   .sill-stat > dt, .sill-stat > .sill-stat-label { font: 500 0.9375rem/1.4 var(--sill-font-text); color: var(--sill-ink-soft); }
-  .sill-stat > dd, .sill-stat > .sill-stat-value { font: 500 2.125rem/1.1 var(--sill-font-display); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
-  .sill-stat small { font: var(--sill-type-small); letter-spacing: 0; color: var(--sill-ink-soft); }
+  .sill-stat > dd:not(.sill-stat-note), .sill-stat > .sill-stat-value { font: 500 2.125rem/1.1 var(--sill-font-display); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+  .sill-stat > .sill-stat-note { font: var(--sill-type-small); color: var(--sill-ink-soft); }
 
   /* ---- status: icon, word, light. Never the light alone. */
   .sill-status { display: inline-flex; align-items: center; gap: 7px; font: 500 0.9375rem/1.35 var(--sill-font-text); color: var(--light-ink); }
   .sill-status > svg { width: 19px; height: 19px; }
-  .sill-status[data-boxed] { min-height: 30px; padding: 0 12px 0 9px; border-radius: 99px; background: color-mix(in oklab, var(--light-beam) 14%, transparent); }
+  .sill-status[data-boxed] { min-height: 30px; padding: 0 12px 0 9px; border-radius: 99px; background: color-mix(in oklab, var(--light-beam) 14%, var(--sill-pane)); }
   .sill-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 99px; background: var(--sill-solid); color: var(--sill-on-solid); font: 600 0.8125rem/1 var(--sill-font-text); font-variant-numeric: tabular-nums; }
 
   /* ---- notice: something the person should know, in the flow of the page */

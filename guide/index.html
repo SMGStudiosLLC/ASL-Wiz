@@ -32,16 +32,16 @@
       <label for="k-level">Height <output id="o-level">62%</output></label><input class="sill-slider" type="range" id="k-level" min="0" max="100" value="62">
       <label for="k-lean">Side <output id="o-lean">right</output></label><input class="sill-slider" type="range" id="k-lean" min="-100" max="100" value="50">
       <div class="sill-field"><span class="sill-field-label" id="lbl-pulse">Movement</span><fieldset class="sill-segments" id="k-pulse" aria-labelledby="lbl-pulse"><label><input type="radio" name="pulse" value="rest" checked>Rest</label><label><input type="radio" name="pulse" value="breathe">Breathe</label><label><input type="radio" name="pulse" value="work">Work</label></fieldset></div>
-      <div class="code"><pre id="demo-code"></pre><button class="sill-button" data-size="s" data-copy="#demo-code">Copy</button></div>
+      <div class="code"><pre id="demo-code" tabindex="0"></pre><button class="sill-button" data-size="s" data-copy="#demo-code">Copy</button></div>
     </div>
   </div>
   <p class="aside">The light never speaks alone. People miss a color change at the edge of their sight, and about 1 man in 12 cannot tell some hues apart, so every message is also there in words, and a new color always arrives with one swell of brightness.</p>
 </section>
 
 <section id="screens" class="bleed">
-  <div class="wide lead"><h2>Six screens you can use right here</h2><p>These are working pages built only from the parts below. Drive a few blocks, drag through the day, stop the assistant halfway, ask for a change.</p></div>
+  <div class="wide"><div class="lead"><h2>Six screens you can use right here</h2><p>These are working pages built only from the parts below. Drive a few blocks, drag through the day, stop the assistant halfway, ask for a change.</p></div></div>
   <div class="phones" id="phones" tabindex="0" role="group" aria-label="Example screens"></div>
-  <p class="wide aside">The names, places and numbers in these screens are samples.</p>
+  <div class="wide"><p class="aside">The names, places and numbers in these screens are samples.</p></div>
 </section>
 
 <section class="wide" id="sentence">
@@ -54,8 +54,10 @@
 
 <section id="icons" class="wide">
   <div class="lead"><h2>Objects for things you own, lines for things you do</h2><p id="objects-lead"></p></div>
-  <div class="shelf sill-instrument" id="shelf" data-light="ember" style="--level:.5" data-flush><i class="sill-grain"></i><div class="objects" id="objects"></div></div>
+  <div class="shelf sill-instrument" id="shelf" data-light="ember" style="--level:.2" data-flush><i class="sill-grain"></i><div class="objects" id="objects"></div></div>
   <div class="lamps small" id="shelf-lamps" role="group" aria-label="Light on the objects"></div>
+  <div class="lead second"><h3 class="sill-title-2">An app icon in one command</h3><p>Pick an object and a light. You get every size for iPhone, Android and the web, separate layers for Apple's Icon Composer, and a picture for sharing links.</p></div>
+  <div class="appicons"><figure><img src="icons/compass.webp" alt="A compass over ember light" width="180" height="180"><figcaption>compass ember</figcaption></figure><figure><img src="icons/sun-cloud.webp" alt="A sun behind a cloud over sky light" width="180" height="180"><figcaption>sun-cloud sky</figcaption></figure><figure><img src="icons/music.webp" alt="A music note over rose light" width="180" height="180"><figcaption>music rose</figcaption></figure><figure><img src="icons/moon.webp" alt="A moon over iris light" width="180" height="180"><figcaption>moon iris</figcaption></figure></div>
   <div class="lead second"><h3 class="sill-title-2">The line icons can switch on</h3><p id="lines-lead"></p></div>
   <div class="sill-input-wrap find"><svg data-icon="search"></svg><input class="sill-input" id="find" type="search" placeholder="Find an icon" aria-label="Find an icon" autocomplete="off"></div>
   <div class="lines" id="lines"></div>
@@ -79,7 +81,7 @@
 </section>
 
 <section id="iphone" class="bleed" hidden>
-  <div class="wide lead"><h2>On iPhone it is native</h2><p>A SwiftUI package, not a web page in a frame. System lists, switches, tab bars and Liquid Glass stay exactly what people know, and take the color of the light. These were photographed on an iPhone 17 Pro simulator.</p></div>
+  <div class="wide"><div class="lead"><h2>On iPhone it is native</h2><p>A SwiftUI package, not a web page in a frame. System lists, switches, tab bars and Liquid Glass stay exactly what people know, and take the color of the light. These were photographed on an iPhone 17 Pro simulator.</p></div></div>
   <div class="shots" id="shots" tabindex="0" role="group" aria-label="iPhone screens"></div>
 </section>
 

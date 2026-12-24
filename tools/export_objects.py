@@ -25,7 +25,7 @@ for n in names:
     lum = (0.2126 * s[..., 0] + 0.7152 * s[..., 1] + 0.0722 * s[..., 2]); peak = max(np.percentile(lum[s[..., 3] > 0.5], 99.5), 0.25)
     a = np.clip(lum / peak, 0, 1) ** 1.15 * s[..., 3] * min(1, 0.55 + 0.6 * peak)
     glow = np.zeros((*a.shape, 4), "uint8"); glow[..., :3] = 255; glow[..., 3] = (a * 255).astype("uint8"); glow = Image.fromarray(glow, "RGBA")
-    im.resize((384, 384), Image.LANCZOS).save(f"{web}/{n}.webp", quality=88, method=6, alpha_quality=95); glow.resize((192, 192), Image.LANCZOS).save(f"{web}/{n}.glow.webp", quality=70, method=6, alpha_quality=85)
+    im.save(f"{web}/{n}.webp", quality=84, method=6, alpha_quality=95); glow.resize((192, 192), Image.LANCZOS).save(f"{web}/{n}.glow.webp", quality=70, method=6, alpha_quality=85)
     asset(f"sill.object.{n}", im.resize((384, 384), Image.LANCZOS)); asset(f"sill.glow.{n}", glow.resize((192, 192), Image.LANCZOS), True)
 json.dump(names, open(os.path.join(root, "web/objects/names.json"), "w"))
 camel = lambda s: (lambda p: p[0] + "".join(x.title() for x in p[1:]))(s.split("-"))

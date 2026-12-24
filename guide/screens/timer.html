@@ -16,12 +16,12 @@
 </head>
 <body data-light="honey" data-appearance="dark">
 <main class="sill-instrument" id="pane" style="--level:.9"><i class="sill-grain"></i>
-  <span class="sill-object" style="--_s:72px;--glow:url('../objects/mug.glow.webp')"><img src="../objects/mug.webp" alt=""><i></i></span>
+  <span class="sill-object" style="--_s:72px"><img src="../objects/mug.webp" alt=""><i style="mask-image:url(../objects/mug.glow.webp)"></i></span>
   <h1 class="sill-title-3">Steep the tea</h1>
   <p class="sill-readout" data-size="xl" id="time" role="timer">3:42</p>
   <p class="sill-body-l done-by" id="by">Ready at 9:45</p>
 </main>
-<div class="sill-bar" data-appearance="dark"><button class="sill-button sill-glass" id="more">1 more minute</button><button class="sill-button" data-kind="solid" id="play"><svg data-icon="pause"></svg><span>Pause</span></button></div>
+<div class="sill-bar" data-bare data-appearance="dark"><button class="sill-button sill-glass" id="more">1 more minute</button><button class="sill-button" data-kind="solid" id="play"><svg data-icon="pause"></svg><span>Pause</span></button></div>
 <script type="module">
 import { light, still, whileVisible } from './screen.js';
 const $ = id => document.getElementById(id), pane = $('pane'); let total = 240, left = 222, run = true, said = '';

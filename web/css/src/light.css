@@ -46,7 +46,7 @@
   /* An instrument is always dark glass, in either appearance: an object in the room, like a watch on a table. */
   .sill-instrument {
     color-scheme: dark; --level: 0.45;
-    --sill-ink-soft: rgb(255 255 255 / 0.72); --sill-ink-faint: rgb(255 255 255 / 0.62);
+    --sill-ink-soft: rgb(255 255 255 / 0.78); --sill-ink-faint: rgb(255 255 255 / 0.68); --sill-ink-glue: rgb(255 255 255 / 0.6);
     border-radius: var(--sill-radius-sheet);
     background:
       linear-gradient(to bottom, rgb(255 255 255 / 0.27), rgb(255 255 255 / 0.115) 3.2%, rgb(255 255 255 / 0.03) 8%, transparent 13%),

@@ -8,7 +8,7 @@
   .sill-bar[data-static] { position: relative; inset: auto; }
   /* the page dims into the room before it reaches the bar, so nothing has to be read through glass */
   .sill-bar:not([data-static])::before { content: ""; position: fixed; z-index: -1; inset: auto 0 0; height: calc(var(--sill-bar) + 56px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--sill-room) 22%, color-mix(in oklab, var(--sill-room) 84%, transparent) 56%, transparent); pointer-events: none; }
-  :is(.sill-stage, .sill-instrument) .sill-bar::before, .sill-instrument ~ .sill-bar::before { display: none; }
+  :is(.sill-stage, .sill-instrument) .sill-bar::before, .sill-bar[data-bare]::before { display: none; }
   .sill-bar > nav, .sill-bar > .sill-bar-part { position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(68px, 1fr); height: var(--sill-bar); padding: 5px; border-radius: 99px; overflow: clip; }
   .sill-bar > .sill-bar-part { display: flex; align-items: center; gap: 4px; }
   .sill-bar nav > :is(a, button) { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 0 10px; border-radius: 99px; text-decoration: none; font: 500 0.6875rem/1.2 var(--sill-font-text); letter-spacing: 0.01em; color: var(--sill-ink-soft); transition: color 160ms ease; -webkit-tap-highlight-color: transparent; }
@@ -41,6 +41,8 @@
   .sill-page[data-wide] { width: min(100% - 40px, 1120px); }
   .sill-stack { display: grid; gap: var(--sill-space-4); align-content: start; }
   .sill-stack[data-gap="2"] { gap: var(--sill-space-2); } .sill-stack[data-gap="6"] { gap: var(--sill-space-6); } .sill-stack[data-gap="8"] { gap: var(--sill-space-8); }
+  /* small things keep their own width inside a column */
+  :is(.sill-page, .sill-stack) > :is(.sill-button:not([data-wide]), .sill-stepper, .sill-chip, .sill-status, .sill-ring, .sill-badge, .sill-avatar, .sill-object) { justify-self: start; }
   .sill-line { display: flex; align-items: center; gap: var(--sill-space-3); flex-wrap: wrap; }
   .sill-line[data-spread] { justify-content: space-between; }
   .sill-tiles { display: grid; gap: var(--sill-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tile, 280px)), 1fr)); }

@@ -1,0 +1,55 @@
+# Sill
+
+A design system for web and iOS. Every screen is quiet graphite or white, with one light rising from its lower edge, and the light always tells you something.
+
+Open the guide: `npm run guide`, then http://localhost:4173. It has six working screens, every component, 69 rendered objects, 146 line icons, and code to copy.
+
+## What is here
+
+| Folder | What it is |
+| --- | --- |
+| `web/css` | One stylesheet with its fonts. Works on any page, nothing to build |
+| `web/js` | Small behavior script and the line icons |
+| `web/react` | Typed React components over the same HTML |
+| `web/objects` | The rendered objects, each with a mask that lets it catch colored light |
+| `ios` | A Swift package for iOS 18 and later, and `ios/Gallery`, an app that shows it all |
+| `icons` | Line icons as SVG files, a sprite, and their source |
+| `fonts` | Sill Display and Sill Text |
+| `tokens` | Every value, in the W3C token format, plus files Figma can import |
+| `skills/sill`, `AGENTS.md`, `DESIGN.md` | For AI agents: the method, an index, the values |
+| `guide` | The guide and its example screens |
+| `tools` | What builds and checks all of it |
+
+## Start
+
+Web:
+
+```html
+<link rel="stylesheet" href="css/sill.css">
+<script type="module" src="js/sill.js"></script>
+<script type="module" src="js/icons.js"></script>
+<body data-light="sky">
+  <section class="sill-instrument" style="--level: 0.5"><p class="sill-readout"><b>21°</b> now in <b>Baku</b></p></section>
+</body>
+```
+
+React: `npm install`, `npm run build -w web/react`, then `import { Instrument } from 'sill-ui'`.
+
+iOS: in Xcode, File, Add Package Dependencies, Add Local, choose the `ios` folder.
+
+With an agent: put this folder in the project and say "Build this with Sill. Read sill/AGENTS.md first."
+
+## Commands
+
+```bash
+npm run guide     # build the guide and serve it
+npm run build     # tokens and styles into CSS, TypeScript, Swift, Figma, DESIGN.md
+npm run check     # contrast, characters, names
+node tools/check.mjs my-app          # check code built with Sill
+node tools/look.mjs http://localhost:3000   # open it in every mode and report what breaks
+node tools/app-icon.mjs compass ember icons --name "Wayfare"   # a full app icon set
+```
+
+## Licenses
+
+The fonts are modified from Wix Madefor under the SIL Open Font License 1.1 (`fonts/OFL.txt`) and stay under it. Everything else here is yours to license as you choose; no license has been set yet.

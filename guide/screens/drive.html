@@ -10,9 +10,10 @@
   .sill-over { margin-top: max(56px, env(safe-area-inset-top)) !important; overflow: visible !important; }
   @container (min-width: 860px) { .sill-over { margin-top: 20px !important; } }
   svg.map { width: 100%; height: 100%; }
-  .block { fill: var(--sill-pane); } .water { fill: light-dark(#d5e2f1, #10161f); } .park { fill: light-dark(#dcebdc, #111a14); }
-  .road { fill: none; stroke: light-dark(#fff, #26262d); stroke-linejoin: round; stroke-linecap: round; }
-  .edge { fill: none; stroke: light-dark(#cfd4de, #3a3a43); stroke-linejoin: round; stroke-linecap: round; }
+  /* the map is a picture of a place, so it has its own ground colors */
+  .block { fill: var(--sill-pane); } .water { fill: light-dark(#d5e2f1, #10161f); } .park { fill: light-dark(#dcebdc, #111a14); } /* sill-ok: map */
+  .road { fill: none; stroke: light-dark(#fff, #26262d); stroke-linejoin: round; stroke-linecap: round; } /* sill-ok: map */
+  .edge { fill: none; stroke: light-dark(#cfd4de, #3a3a43); stroke-linejoin: round; stroke-linecap: round; } /* sill-ok: map */
   .route { fill: none; stroke: var(--light-beam); stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 9px var(--light-beam)); }
   .done { stroke-opacity: 0.28; filter: none; }
   .turn { display: grid; grid-template-columns: 68px 1fr; gap: 18px; align-items: center; }

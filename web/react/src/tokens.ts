@@ -34,11 +34,15 @@ export const tokens = {
       "dark": "#f6f6f9"
     },
     "inkSoft": {
-      "light": "#50515d",
-      "dark": "#abacb7"
+      "light": "#494a56",
+      "dark": "#bdbec9"
     },
     "inkFaint": {
-      "light": "#646572",
+      "light": "#5b5c69",
+      "dark": "#a3a4b0"
+    },
+    "inkGlue": {
+      "light": "#747582",
       "dark": "#8d8e9a"
     },
     "solid": {

@@ -109,12 +109,12 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.3137,
-          0.3176,
-          0.3647
+          0.2863,
+          0.2902,
+          0.3373
         ],
         "alpha": 1,
-        "hex": "#50515d"
+        "hex": "#494a56"
       }
     },
     "inkFaint": {
@@ -122,12 +122,25 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.3922,
-          0.3961,
-          0.4471
+          0.3569,
+          0.3608,
+          0.4118
         ],
         "alpha": 1,
-        "hex": "#646572"
+        "hex": "#5b5c69"
+      }
+    },
+    "inkGlue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4549,
+          0.4588,
+          0.5098
+        ],
+        "alpha": 1,
+        "hex": "#747582"
       }
     },
     "solid": {

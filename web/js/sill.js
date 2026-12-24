@@ -72,7 +72,7 @@ if (typeof document !== 'undefined' && !document._sill) {
   // open and close without writing script: data-open="id", data-close
   addEventListener('click', e => {
     const o = $(e.target, '[data-open]'), c = $(e.target, '[data-close]');
-    if (o) { const d = document.getElementById(o.dataset.open); if (d && !d.open) d.showModal(); }
+    if (o) { const d = document.getElementById(o.dataset.open); if (d && !d.open) { d.showModal(); if (!d.querySelector('[autofocus]')) d.querySelector('.sill-dialog-actions > :is(button, a):not([data-confirm])')?.focus({ preventScroll: true }); } }
     if (c) { const d = $(c, 'dialog'); if (d) d.close(c.value || ''); }
     // light dismiss for browsers without closedby
     if (e.target.matches?.('dialog.sill-sheet, dialog.sill-dialog:not([data-must])') && !('closedBy' in HTMLDialogElement.prototype)) { const r = e.target.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) e.target.close(); }

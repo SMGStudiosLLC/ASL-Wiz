@@ -59,8 +59,8 @@ export const ObjectsFrom = ({ path, children }: { path: string; children: ReactN
 export function Object3D({ name, size = 48, glow = 0, alt = '', className, style, ...rest }: { name: ObjectName; size?: number; glow?: number | boolean; alt?: string } & HTMLAttributes<HTMLSpanElement>) {
   const path = useContext(ObjectPath), g = glow === true ? 0.85 : +glow;
   return (
-    <span className={cx('sill-object', className)} style={{ '--_s': `${size}px`, '--glow': `url("${path}${name}.glow.webp")`, '--glow-level': g, ...style } as CSSProperties} {...rest}>
-      <img src={`${path}${name}.webp`} alt={alt} width={size} height={size} decoding="async" loading="lazy" draggable={false} />{g > 0 && <i />}
+    <span className={cx('sill-object', className)} style={{ '--_s': `${size}px`, '--glow-level': g, ...style } as CSSProperties} {...rest}>
+      <img src={`${path}${name}.webp`} alt={alt} width={size} height={size} decoding="async" loading="lazy" draggable={false} />{g > 0 && <i style={{ maskImage: `url("${path}${name}.glow.webp")` }} />}
     </span>
   );
 }
@@ -72,7 +72,7 @@ export function Readout({ size = 'm', lines, busy, className, children, ...rest 
   return <p className={cx('sill-readout', className)} data-size={size} aria-busy={busy || undefined} {...rest}>{lines ? lines.map((l, i) => <Fragment key={i}>{i > 0 && <br />}<span>{l}</span></Fragment>) : busy ? <span>{children}</span> : children}</p>;
 }
 export function Stat({ label, value, note, ...rest }: { label: ReactNode; value: ReactNode; note?: ReactNode } & HTMLAttributes<HTMLDivElement>) {
-  return <div className="sill-stat" {...rest}><span className="sill-stat-label">{label}</span><span className="sill-stat-value">{value}</span>{note && <small>{note}</small>}</div>;
+  return <div className="sill-stat" {...rest}><span className="sill-stat-label">{label}</span><span className="sill-stat-value">{value}</span>{note && <span className="sill-stat-note">{note}</span>}</div>;
 }
 
 /* ------------------------------------------------------------------ actions */
@@ -172,8 +172,8 @@ export const Avatar = ({ name, src, light }: { name: string; src?: string; light
 /* ------------------------------------------------------------------ overlays */
 
 interface OverlayProps { open: boolean; onClose: () => void; title: ReactNode; children?: ReactNode }
-function useModal(open: boolean) { const ref = useRef<HTMLDialogElement>(null); useEffect(() => { const d = ref.current; if (!d) return; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]); return ref; }
-/** Asks one question. Reach for undo first; use this when there is no undo. */
+function useModal(open: boolean) { const ref = useRef<HTMLDialogElement>(null); useEffect(() => { const d = ref.current; if (!d) return; if (open && !d.open) { d.showModal(); (d.querySelector('.sill-dialog-actions > :is(button, a):not([data-confirm])') as HTMLElement | null)?.focus({ preventScroll: true }); } if (!open && d.open) d.close(); }, [open]); return ref; }
+/** Asks one question. Reach for undo first; use this when there is no undo. Focus starts on the first action without `confirm`, so Enter never deletes. */
 export function Dialog({ open, onClose, title, object, children, actions, must }: OverlayProps & { object?: ObjectName; actions: ReactNode; /** The person has to choose. */ must?: boolean }) {
   const ref = useModal(open), id = useId();
   return <dialog ref={ref} className="sill-dialog" aria-labelledby={id} data-must={on(must)} {...({ closedby: must ? 'closerequest' : 'any' } as object)} onClose={onClose}>{object && <Object3D name={object} size={88} glow />}<h2 id={id} className="sill-title-3">{title}</h2>{children && <p>{children}</p>}<div className="sill-dialog-actions">{actions}</div></dialog>;

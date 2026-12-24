@@ -10,8 +10,9 @@
     --sill-line: light-dark(#14142817, #ffffff17);
     --sill-line-strong: light-dark(#14142880, #ffffff70);
     --sill-ink: light-dark(#15151b, #f6f6f9);
-    --sill-ink-soft: light-dark(#50515d, #abacb7);
-    --sill-ink-faint: light-dark(#646572, #8d8e9a);
+    --sill-ink-soft: light-dark(#494a56, #bdbec9);
+    --sill-ink-faint: light-dark(#5b5c69, #a3a4b0);
+    --sill-ink-glue: light-dark(#747582, #8d8e9a);
     --sill-solid: light-dark(#17171c, #fbfbfd);
     --sill-on-solid: light-dark(#fbfbfd, #111116);
     --sill-glass: light-dark(#ffffffc7, #1e1e24b8);

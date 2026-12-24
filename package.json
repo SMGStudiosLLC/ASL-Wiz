@@ -4,9 +4,15 @@
   "version": "1.0.0",
   "description": "A design system for web and iOS where light carries the meaning.",
   "type": "module",
-  "workspaces": ["web/react"],
+  "workspaces": [
+    "web/react"
+  ],
   "scripts": {
     "build": "node tools/build.mjs",
-    "check": "node tools/check.mjs"
+    "check": "node tools/check.mjs",
+    "guide": "node tools/build.mjs && node tools/site.mjs --serve"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
   }
 }

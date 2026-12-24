@@ -69,18 +69,18 @@
   .sill-option > :is(.sill-check, .sill-radio) { margin-top: 0.5px; }
 
   /* ---- segments: 2 to 5 choices that swap one view */
-  .sill-segments { --_n: 2; --_i: 0; position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border: 0; margin: 0; min-inline-size: 0; border-radius: 99px; background: var(--sill-well); }
-  .sill-segments::before { content: ""; position: absolute; z-index: -1; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--_n)); border-radius: 99px; background: light-dark(#fff, #3b3b44); box-shadow: 0 1px 3px rgb(10 10 25 / 0.16), 0 0 0 0.5px var(--sill-line); translate: calc(var(--_i) * 100%) 0; transition: translate var(--sill-quick); }
-  .sill-segments > * { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 99px; font: 500 0.9375rem/1.3 var(--sill-font-text); color: var(--sill-ink-soft); cursor: pointer; text-align: center; transition: color 160ms ease; -webkit-tap-highlight-color: transparent; }
+  .sill-segments { --_n: 2; --_i: 0; position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; border: 0; margin: 0; min-inline-size: 0; border-radius: 99px; background: var(--sill-well); }
+  .sill-segments::before { content: ""; position: absolute; z-index: -1; inset: 3px auto 3px 3px; width: calc((100% - 6px) / var(--_n)); border-radius: 99px; background: light-dark(#fff, #3b3b44); box-shadow: 0 1px 3px rgb(10 10 25 / 0.16), 0 0 0 0.5px var(--sill-line); translate: calc(var(--_i) * 100%) 0; transition: translate var(--sill-quick); }
+  .sill-segments > * { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 10px; border-radius: 99px; font: 500 0.9375rem/1.3 var(--sill-font-text); color: var(--sill-ink-soft); cursor: pointer; text-align: center; transition: color 160ms ease; -webkit-tap-highlight-color: transparent; }
   .sill-segments > *:is([aria-selected="true"], [aria-pressed="true"], :has(input:checked)) { color: var(--sill-ink); }
   .sill-segments input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .sill-segments > :has(input:focus-visible) { outline: 2.5px solid var(--sill-ink); outline-offset: -1px; }
   .sill-segments svg { width: 19px; height: 19px; }
   .sill-segments:has(> :nth-child(3)) { --_n: 3; } .sill-segments:has(> :nth-child(4)) { --_n: 4; } .sill-segments:has(> :nth-child(5)) { --_n: 5; }
-  .sill-segments:has(> :nth-child(2):is([aria-selected="true"], [aria-pressed="true"], :has(input:checked))) { --_i: 1; }
-  .sill-segments:has(> :nth-child(3):is([aria-selected="true"], [aria-pressed="true"], :has(input:checked))) { --_i: 2; }
-  .sill-segments:has(> :nth-child(4):is([aria-selected="true"], [aria-pressed="true"], :has(input:checked))) { --_i: 3; }
-  .sill-segments:has(> :nth-child(5):is([aria-selected="true"], [aria-pressed="true"], :has(input:checked))) { --_i: 4; }
+  .sill-segments:is(:has(> :nth-child(2)[aria-selected="true"]), :has(> :nth-child(2)[aria-pressed="true"]), :has(> :nth-child(2) input:checked)) { --_i: 1; }
+  .sill-segments:is(:has(> :nth-child(3)[aria-selected="true"]), :has(> :nth-child(3)[aria-pressed="true"]), :has(> :nth-child(3) input:checked)) { --_i: 2; }
+  .sill-segments:is(:has(> :nth-child(4)[aria-selected="true"]), :has(> :nth-child(4)[aria-pressed="true"]), :has(> :nth-child(4) input:checked)) { --_i: 3; }
+  .sill-segments:is(:has(> :nth-child(5)[aria-selected="true"]), :has(> :nth-child(5)[aria-pressed="true"]), :has(> :nth-child(5) input:checked)) { --_i: 4; }
 
   /* ---- slider. The filled part is lit. sill.js keeps --v in step; without it the thumb still works. */
   .sill-slider { appearance: none; width: 100%; height: var(--sill-hit); background: none; cursor: pointer; touch-action: pan-y; --_t: 8px; --v: 0; }

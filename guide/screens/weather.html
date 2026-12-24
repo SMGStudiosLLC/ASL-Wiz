@@ -10,7 +10,7 @@
   .sill-instrument { padding: 30px 28px 24px; display: grid; gap: 22px; }
   .top { display: grid; grid-template-columns: 1fr auto; } .top .sill-object { margin: -8px -10px 0 0; transition: opacity 300ms; }
   .sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
-  .hour { display: grid; gap: 2px; } .hour .sill-progress-line { grid-template-columns: auto 1fr auto; color: rgb(255 255 255 / 0.72); font-size: 0.875rem; }
+  .hour { display: grid; gap: 2px; } .hour .sill-progress-line { grid-template-columns: auto 1fr auto; color: var(--sill-ink-soft); font-size: 0.875rem; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .two .sill-pane { padding: 20px; }
 </style>
@@ -18,14 +18,14 @@
 <body data-light="sky">
 <main class="sill-page">
   <section class="sill-instrument" id="day" style="--level:.55"><i class="sill-grain"></i>
-    <div class="top"><p class="sill-readout"><span id="line1"><b>21°</b> now</span><br>in <b>Baku</b><br>feels <b id="feels">17°</b></p><span class="sill-object" style="--_s:116px;--glow:url('../objects/sun-cloud.glow.webp')"><img src="../objects/sun-cloud.webp" alt=""><i></i></span></div>
+    <div class="top"><p class="sill-readout"><span id="line1"><b>21°</b> now</span><br>in <b>Baku</b><br>feels <b id="feels">17°</b></p><span class="sill-object" style="--_s:116px"><img src="../objects/sun-cloud.webp" alt=""><i style="mask-image:url(../objects/sun-cloud.glow.webp)"></i></span></div>
     <p class="sill-readout" data-size="s" id="next"><b>Windy</b> for the next <b>3 hours</b></p>
     <div class="sill-strip" id="strip" tabindex="0" role="group" aria-label="Hour by hour"></div>
-    <div class="hour"><input type="range" class="sill-slider" id="hour" min="0" max="23" step="1" value="13" aria-label="Hour of the day"><div class="sill-progress-line"><span>Midnight</span><b id="when" style="text-align:center;color:#fff">1 PM</b><span>11 PM</span></div></div>
+    <div class="hour"><input type="range" class="sill-slider" id="hour" min="0" max="23" step="1" value="13" aria-label="Hour of the day"><div class="sill-progress-line"><span>Midnight</span><b id="when" style="text-align:center;color:var(--sill-ink)">1 PM</b><span>11 PM</span></div></div>
   </section>
   <div class="two">
-    <section class="sill-pane"><dl class="sill-stat"><dt>Wind</dt><dd id="wind">34</dd><small>km/h from the north</small></dl></section>
-    <section class="sill-pane" data-lit data-light="ember" style="--level:.32"><dl class="sill-stat"><dt>Sunset</dt><dd>5:58</dd><small id="until">in 5 hours</small></dl></section>
+    <section class="sill-pane"><dl class="sill-stat"><dt>Wind</dt><dd id="wind">34</dd><dd class="sill-stat-note">km/h from the north</dd></dl></section>
+    <section class="sill-pane" data-lit data-light="ember" style="--level:.32"><dl class="sill-stat"><dt>Sunset</dt><dd>5:58</dd><dd class="sill-stat-note" id="until">in 5 hours</dd></dl></section>
   </div>
   <div class="sill-notice" data-light="caution"><svg data-icon="warning"></svg><strong>Gusts up to 60 km/h after 2 PM</strong><p>Bring in anything loose from the balcony.</p></div>
 </main>
