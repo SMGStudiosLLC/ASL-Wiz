@@ -63,7 +63,7 @@ public struct SillPrompt: View {
     public var body: some View {
         HStack(alignment: .bottom, spacing: 4) {
             if let attach { Button("Add", systemImage: SillIcon.plus.symbol, action: attach).labelStyle(.iconOnly).font(.body.weight(.medium)).foregroundStyle(Color.sill.ink).frame(width: 44, height: 48).contentShape(.rect) }
-            TextField(placeholder, text: $text, axis: .vertical).lineLimit(1 ... 7).focused($focused).padding(.vertical, 13).padding(.leading, attach == nil ? 14 : 0)
+            TextField(placeholder, text: $text, prompt: Text(placeholder).foregroundStyle(Color.sill.inkFaint), axis: .vertical).lineLimit(1 ... 7).focused($focused).padding(.vertical, 13).padding(.leading, attach == nil ? 14 : 0)
             Button("Send", systemImage: SillIcon.arrowUp.symbol) { send() }.labelStyle(.iconOnly).font(.body.weight(.semibold)).foregroundStyle(Color.sill.onSolid)
                 .frame(width: 44, height: 44).background { Circle().fill(Color.sill.solid).overlay { EllipticalGradient(colors: [light.core, light.core.opacity(0)], center: UnitPoint(x: 0.5, y: 1.08), startRadiusFraction: 0, endRadiusFraction: 0.55).clipShape(.circle) } }
                 .contentShape(.circle).padding(2).opacity(text.isEmpty ? 0.4 : 1).disabled(text.isEmpty || busy)
