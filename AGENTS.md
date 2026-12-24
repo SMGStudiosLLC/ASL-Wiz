@@ -6,13 +6,14 @@ A design system for web and iOS. Quiet graphite or white surfaces, one light ris
 
 | Need | Open |
 | --- | --- |
-| A screen to start from | `guide/screens/*.html` (drive, weather, today, make, timer, customize), or `ios/Gallery/Gallery/GalleryApp.swift` |
+| A screen to start from | `guide/screens/*.html` (drive, weather, today, make, timer, customize, desk), or `ios/Gallery/Gallery/GalleryApp.swift` |
 | How to write a component | `skills/sill/references/components.md` (HTML, React, SwiftUI together) |
 | Which light, how high, which side | `skills/sill/references/light.md` |
 | A recipe: AI task, form, paying, search, empty, loading | `skills/sill/references/patterns.md` |
 | Button names, errors, readouts | `skills/sill/references/words.md` |
 | Springs, haptics | `skills/sill/references/feel.md` |
 | Browser and iOS limits | `skills/sill/references/platforms.md` |
+| Exact icon and object names | `skills/sill/references/names.md` |
 | Why a rule exists, what was tried | `skills/sill/references/why.md` |
 | Values in one file | `DESIGN.md` |
 
@@ -31,8 +32,8 @@ A design system for web and iOS. Quiet graphite or white surfaces, one light ris
 
 ## Using it in an app
 
-- Web: `<link rel="stylesheet" href="sill/web/css/sill.css">`, then `web/js/sill.js` and `web/js/icons.js` as modules. Set `data-light` on `<body>`.
-- React: `npm install && npm run build -w web/react`, then import from `sill-ui` and `sill-ui/sill.css`. Serve `web/objects` at `/objects/`.
+- Web: `<link rel="stylesheet" href="sill/web/css/sill.css">`, then `web/js/sill.js` and `web/js/icons.js` as modules (`web/js/chart.js` when a page has a chart). Set `data-light` on `<body>`.
+- React: in the sill folder run `npm install && npm run build -w web/react`, then copy `web/react/dist` into the app, for example to `src/sill`, and import from `./sill` and `./sill/sill.css`. Copying avoids loading React twice, which linking the package can do. Serve `web/objects` at `/objects/`.
 - iOS: add the `ios` folder as a local package. `import Sill`.
 
 ## Changing Sill itself
@@ -49,6 +50,7 @@ Edit sources, never generated files. Then `npm run build` and `npm run check`.
 ## Before you say it is done
 
 ```bash
+npm install                                   # once, in the sill folder
 node tools/check.mjs <your code>
 node tools/look.mjs <url> --shots shots
 ```

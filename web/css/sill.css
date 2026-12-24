@@ -25,6 +25,11 @@
     --sill-glass: light-dark(#ffffffc7, #1e1e24b8);
     --sill-glass-solid: light-dark(#ffffff, #1e1e24);
     --sill-scrim: light-dark(#14142852, #00000094);
+    --sill-series-1: light-dark(#2c84f7, #3e90ff);
+    --sill-series-2: light-dark(#ea5100, #ff5b07);
+    --sill-series-3: light-dark(#009597, #00acae);
+    --sill-series-4: light-dark(#f0407f, #f84986);
+    --sill-series-5: light-dark(#916bff, #916bff);
     --sill-space-0: 0px;
     --sill-space-1: 4px;
     --sill-space-2: 8px;
@@ -301,6 +306,7 @@
 @layer sill.base {
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--sill-line-strong) transparent; }
+  :root { --_dir: 1; } :dir(rtl) { --_dir: -1; }
   body { margin: 0; background: var(--sill-room); color: var(--sill-ink); font: var(--sill-type-body); accent-color: var(--light-fill); caret-color: var(--light-fill); }
   h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
   ul[class], ol[class] { list-style: none; }
@@ -409,8 +415,8 @@
   .sill-button {
     --_h: var(--sill-control-m); --_bg: var(--sill-well); --_fg: var(--sill-ink);
     position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-    min-height: var(--_h); min-width: var(--_h); padding: 0 calc(var(--_h) * 0.46); border-radius: var(--sill-radius-full);
-    background: var(--_bg); color: var(--_fg); font: var(--sill-type-label); text-decoration: none; white-space: nowrap; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    min-height: var(--_h); min-width: var(--_h); padding: 7px calc(var(--_h) * 0.46); border-radius: calc(var(--_h) / 2 + 6px);
+    background: var(--_bg); color: var(--_fg); font: var(--sill-type-label); text-decoration: none; text-align: center; max-width: 100%; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
     transition: scale var(--sill-press), background-color 160ms ease, box-shadow 260ms ease, opacity 160ms ease;
   }
   .sill-button > svg { width: 22px; height: 22px; flex: none; margin-inline: -3px; }
@@ -451,12 +457,12 @@
 
   /* ---- switch: turning it on turns on a light */
   .sill-switch { appearance: none; position: relative; flex: none; width: 54px; height: 32px; border-radius: 99px; background: var(--sill-well-hover); box-shadow: inset 0 0 0 1.5px var(--sill-line-strong); cursor: pointer; transition: background-color var(--sill-quick), box-shadow var(--sill-quick); }
-  .sill-switch::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 24px; border-radius: 99px; background: var(--sill-ink); opacity: 0.86; transition: translate var(--sill-quick), width var(--sill-press), background-color var(--sill-quick), opacity var(--sill-quick); }
+  .sill-switch::before { content: ""; position: absolute; inset-block: 4px; inset-inline-start: 4px; width: 24px; border-radius: 99px; background: var(--sill-ink); opacity: 0.86; transition: translate var(--sill-quick), width var(--sill-press), background-color var(--sill-quick), opacity var(--sill-quick); }
   .sill-switch::after { content: ""; position: absolute; inset: -6px; }
   .sill-switch:checked { background: var(--light-fill); box-shadow: 0 5px 18px -4px color-mix(in oklab, var(--light-beam) 78%, transparent); }
-  .sill-switch:checked::before { translate: 22px 0; background: #fff; opacity: 1; box-shadow: 0 1px 4px rgb(0 0 0 / 0.28); }
+  .sill-switch:checked::before { translate: calc(var(--_dir) * 22px) 0; background: #fff; opacity: 1; box-shadow: 0 1px 4px rgb(0 0 0 / 0.28); }
   .sill-switch:active::before { width: 28px; }
-  .sill-switch:checked:active::before { translate: 18px 0; }
+  .sill-switch:checked:active::before { translate: calc(var(--_dir) * 18px) 0; }
   .sill-switch:disabled { opacity: 0.42; cursor: default; }
 
   /* ---- check and radio */
@@ -475,7 +481,7 @@
 
   /* ---- segments: 2 to 5 choices that swap one view */
   .sill-segments { --_n: 2; --_i: 0; position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; border: 0; margin: 0; min-inline-size: 0; border-radius: 99px; background: var(--sill-well); }
-  .sill-segments::before { content: ""; position: absolute; z-index: -1; inset: 3px auto 3px 3px; width: calc((100% - 6px) / var(--_n)); border-radius: 99px; background: light-dark(#fff, #3b3b44); box-shadow: 0 1px 3px rgb(10 10 25 / 0.16), 0 0 0 0.5px var(--sill-line); translate: calc(var(--_i) * 100%) 0; transition: translate var(--sill-quick); }
+  .sill-segments::before { content: ""; position: absolute; z-index: -1; inset-block: 3px; inset-inline-start: 3px; width: calc((100% - 6px) / var(--_n)); border-radius: 99px; background: light-dark(#fff, #3b3b44); box-shadow: 0 1px 3px rgb(10 10 25 / 0.16), 0 0 0 0.5px var(--sill-line); translate: calc(var(--_dir) * var(--_i) * 100%) 0; transition: translate var(--sill-quick); }
   .sill-segments > * { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 10px; border-radius: 99px; font: 500 0.9375rem/1.3 var(--sill-font-text); color: var(--sill-ink-soft); cursor: pointer; text-align: center; transition: color 160ms ease; -webkit-tap-highlight-color: transparent; }
   .sill-segments > *:is([aria-selected="true"], [aria-pressed="true"], :has(input:checked)) { color: var(--sill-ink); }
   .sill-segments input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -489,7 +495,7 @@
 
   /* ---- slider. The filled part is lit. sill.js keeps --v in step; without it the thumb still works. */
   .sill-slider { appearance: none; width: 100%; height: var(--sill-hit); background: none; cursor: pointer; touch-action: pan-y; --_t: 8px; --v: 0; }
-  .sill-slider::-webkit-slider-runnable-track { height: var(--_t); border-radius: 99px; background: linear-gradient(to right, var(--light-fill) calc(14px + var(--v) * (100% - 28px)), var(--sill-well-hover) 0); box-shadow: 0 4px 16px -4px color-mix(in oklab, var(--light-beam) calc(var(--v) * 70%), transparent); }
+  .sill-slider::-webkit-slider-runnable-track { height: var(--_t); border-radius: 99px; background: linear-gradient(calc(var(--_dir) * 90deg), var(--light-fill) calc(14px + var(--v) * (100% - 28px)), var(--sill-well-hover) 0); box-shadow: 0 4px 16px -4px color-mix(in oklab, var(--light-beam) calc(var(--v) * 70%), transparent); }
   .sill-slider::-moz-range-track { height: var(--_t); border-radius: 99px; background: var(--sill-well-hover); }
   .sill-slider::-moz-range-progress { height: var(--_t); border-radius: 99px; background: var(--light-fill); }
   .sill-slider::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: calc((var(--_t) - 28px) / 2); border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(10 10 25 / 0.16), 0 2px 8px rgb(10 10 25 / 0.3); transition: scale var(--sill-press); }
@@ -522,6 +528,7 @@
 @layer sill.components {
   .sill-field { display: grid; gap: 7px; min-width: 0; }
   .sill-field > label, .sill-field > .sill-field-label { font: 500 0.9375rem/1.35 var(--sill-font-text); color: var(--sill-ink); }
+  .sill-field[data-quiet] > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .sill-field > label > small { font: inherit; font-weight: 400; color: var(--sill-ink-faint); margin-inline-start: 6px; }
   .sill-input {
     appearance: none; width: 100%; min-height: var(--sill-control-m); padding: 11px 16px; border: 0; border-radius: var(--sill-radius-m); corner-shape: var(--sill-corner, round);
@@ -540,14 +547,14 @@
   .sill-error > svg { width: 18px; height: 18px; flex: none; margin-top: 0.5px; }
 
   .sill-input-wrap { position: relative; display: grid; align-items: center; }
-  .sill-input-wrap > svg { position: absolute; left: 14px; width: 21px; height: 21px; color: var(--sill-ink-soft); pointer-events: none; }
+  .sill-input-wrap > svg { position: absolute; inset-inline-start: 14px; width: 21px; height: 21px; color: var(--sill-ink-soft); pointer-events: none; }
   .sill-input-wrap > svg ~ .sill-input { padding-inline-start: 44px; }
-  .sill-input-wrap > :is(.sill-suffix, .sill-button) { position: absolute; right: 6px; }
-  .sill-suffix { right: 16px !important; color: var(--sill-ink-faint); pointer-events: none; }
+  .sill-input-wrap > :is(.sill-suffix, .sill-button) { position: absolute; inset-inline-end: 6px; }
+  .sill-suffix { inset-inline-end: 16px !important; color: var(--sill-ink-faint); pointer-events: none; }
 
   .sill-select { padding-inline-end: 44px; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, currentColor 0), linear-gradient(-45deg, transparent 50%, currentColor 0) !important; background-size: 0; }
   .sill-select-wrap { position: relative; display: block; }
-  .sill-select-wrap::after { content: ""; position: absolute; right: 19px; top: 50%; width: 8px; height: 8px; border: solid var(--sill-ink-soft); border-width: 0 2px 2px 0; border-radius: 1.5px; translate: 0 -70%; rotate: 45deg; pointer-events: none; }
+  .sill-select-wrap::after { content: ""; position: absolute; inset-inline-end: 19px; top: 50%; width: 8px; height: 8px; border: solid var(--sill-ink-soft); border-width: 0 2px 2px 0; border-radius: 1.5px; translate: 0 -70%; rotate: 45deg; pointer-events: none; }
   .sill-select-wrap > select { background-image: none !important; }
 
   /* one-time code: one real field, drawn as cells */
@@ -566,15 +573,16 @@
 
 @layer sill.components {
   /* ---- readout: say it as a sentence. <b> marks the facts, the rest is glue. */
-  .sill-readout { font: var(--sill-type-readout-m); letter-spacing: var(--sill-track-readout-m); color: var(--sill-ink-glue); text-wrap: balance; }
+  .sill-readout { font: var(--sill-type-readout-m); letter-spacing: var(--sill-track-readout-m); color: var(--sill-ink-glue); text-wrap: balance; overflow-wrap: break-word; min-width: 0; font-size: min(2.5rem, 13vw); }
+  .sill-readout:not(:has(b)) { color: var(--sill-ink); }   /* nothing marked: the whole sentence is the fact */
   .sill-readout > b, .sill-readout > span > b { font-weight: inherit; color: var(--sill-ink); }
   .sill-readout > svg, .sill-readout b > svg { display: inline-block; width: 0.98em; height: 0.98em; vertical-align: -0.14em; margin-inline-end: 0.12em; }
-  .sill-readout[data-size="s"] { font-size: 1.5rem; line-height: 1.24; letter-spacing: -0.015em; }
+  .sill-readout[data-size="s"] { font-size: min(1.5rem, 9vw); line-height: 1.24; letter-spacing: -0.015em; }
   .sill-readout[data-size="l"] { font: 400 clamp(2.75rem, 11cqi, 4rem)/1.04 var(--sill-font-display); letter-spacing: -0.03em; }
   .sill-readout[data-size="xl"] { font: 300 clamp(4.5rem, 24cqi, 6.5rem)/0.94 var(--sill-font-display); letter-spacing: -0.04em; color: var(--sill-ink); }
   /* while it loads, the words are bars of the same length, so nothing jumps */
   .sill-readout[aria-busy="true"] { color: transparent; pointer-events: none; }
-  .sill-readout[aria-busy="true"] > span { --_c: color-mix(in oklab, var(--sill-ink) 13%, var(--sill-pane)); --_h: 0.74em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: radial-gradient(circle at 100% 50%, var(--_c) calc(var(--_h) / 2 - 0.5px), transparent calc(var(--_h) / 2)) left center / calc(var(--_h) / 2) var(--_h) no-repeat, radial-gradient(circle at 0 50%, var(--_c) calc(var(--_h) / 2 - 0.5px), transparent calc(var(--_h) / 2)) right center / calc(var(--_h) / 2) var(--_h) no-repeat, linear-gradient(var(--_c) 0 0) center / calc(100% - var(--_h) + 1px) var(--_h) no-repeat; }
+  .sill-readout[aria-busy="true"] > span { --_c: color-mix(in oklab, var(--sill-ink) 13%, var(--sill-pane)); --_h: 0.74em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: radial-gradient(circle at 100% 50%, var(--_c) calc(var(--_h) / 2 - 0.5px), transparent calc(var(--_h) / 2)) left center / calc(var(--_h) / 2) var(--_h) no-repeat, radial-gradient(circle at 0 50%, var(--_c) calc(var(--_h) / 2 - 0.5px), transparent calc(var(--_h) / 2)) right center / calc(var(--_h) / 2) var(--_h) no-repeat, linear-gradient(var(--_c) 0 0) center / calc(100% - var(--_h) + 4px) var(--_h) no-repeat; }
   .sill-readout[aria-busy="true"] :is(b, svg) { color: transparent; }
   .sill-numeral { font-family: var(--sill-font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   .sill-overline { font: var(--sill-type-caption); letter-spacing: 0.02em; color: var(--sill-ink-soft); }
@@ -599,13 +607,13 @@
   .sill-row > svg:first-child, .sill-row > .sill-icon:first-child { width: 28px; height: 28px; padding: 2px; color: var(--sill-ink-soft); }
   .sill-row > .sill-object { --_s: 28px; }
   .sill-row:has(> :is(svg, .sill-object, .sill-avatar):first-child) { --_lead: 42px; }
-  .sill-row + .sill-row::before, li + li > .sill-row::before, * + .sill-more > .sill-row::before { content: ""; position: absolute; top: 0; left: calc(20px + var(--_lead)); right: 0; height: 1px; background: var(--sill-line); }
+  .sill-row + .sill-row::before, li + li > .sill-row::before, * + .sill-more > .sill-row::before { content: ""; position: absolute; top: 0; inset-inline: calc(20px + var(--_lead)) 0; height: 1px; background: var(--sill-line); }
   .sill-row > .sill-row-text { flex: 1; min-width: 0; display: grid; gap: 1px; overflow-wrap: anywhere; }
   .sill-row-text > small { font: var(--sill-type-small); font-size: 0.875rem; color: var(--sill-ink-soft); }
   .sill-row > .sill-row-value { color: var(--sill-ink-soft); margin-inline-start: auto; text-align: end; font-variant-numeric: tabular-nums; }
   .sill-row > .sill-row-value[data-action] { color: var(--light-ink); font-weight: 500; }
   :is(a, button, label).sill-row { cursor: pointer; }
-  :is(a, button).sill-row:not([data-plain])::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline: 0 2px; border: solid var(--sill-ink-faint); border-width: 2px 2px 0 0; border-radius: 1.5px; rotate: 45deg; }
+  :is(a, button).sill-row:not([data-plain])::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline: 0 2px; border: solid var(--sill-ink-faint); border-width: 2px 2px 0 0; border-radius: 1.5px; rotate: calc(var(--_dir) * 90deg - 45deg); }
   @media (hover: hover) { :is(a, button, label).sill-row:hover { background: var(--sill-well); } }
   :is(a, button, label).sill-row:active { background: var(--sill-well-hover); }
   .sill-row:focus-visible { outline-offset: -4px; border-radius: 20px; }
@@ -624,9 +632,10 @@
   .sill-stat > .sill-stat-note { font: var(--sill-type-small); color: var(--sill-ink-soft); }
 
   /* ---- status: icon, word, light. Never the light alone. */
-  .sill-status { display: inline-flex; align-items: center; gap: 7px; font: 500 0.9375rem/1.35 var(--sill-font-text); color: var(--light-ink); }
-  .sill-status > svg { width: 19px; height: 19px; }
-  .sill-status[data-boxed] { min-height: 30px; padding: 0 12px 0 9px; border-radius: 99px; background: color-mix(in oklab, var(--light-beam) 14%, var(--sill-pane)); }
+  .sill-status { display: inline-flex; align-items: baseline; gap: 7px; font: 500 0.9375rem/1.35 var(--sill-font-text); color: var(--light-ink); }
+  .sill-status > svg { width: 19px; height: 19px; align-self: center; }
+  .sill-status[data-light="moon"] { color: var(--sill-ink-soft); }
+  .sill-status[data-boxed] { align-items: center; min-height: 30px; padding: 0 12px 0 9px; border-radius: 99px; background: color-mix(in oklab, var(--light-beam) 14%, var(--sill-pane)); }
   .sill-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 99px; background: var(--sill-solid); color: var(--sill-on-solid); font: 600 0.8125rem/1 var(--sill-font-text); font-variant-numeric: tabular-nums; }
 
   /* ---- notice: something the person should know, in the flow of the page */
@@ -649,6 +658,22 @@
   .sill-ring circle { fill: none; stroke-width: 7; stroke: var(--sill-well-hover); }
   .sill-ring circle + circle { stroke: var(--light-fill); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--v) * 100); transition: stroke-dashoffset var(--sill-settle); filter: drop-shadow(0 0 4px color-mix(in oklab, var(--light-beam) 65%, transparent)); }
 
+  /* ---- chart: see web/js/chart.js */
+  .sill-chart { display: grid; gap: 12px; min-width: 0; }
+  .sill-chart-plot { position: relative; padding-top: 34px; border-radius: 12px; touch-action: pan-y; }
+  .sill-chart svg { display: block; overflow: visible; font: 500 0.75rem/1 var(--sill-font-text); font-variant-numeric: tabular-nums; }
+  .sill-chart text { fill: var(--sill-ink-soft); } .sill-chart text.on { fill: var(--sill-ink); font-weight: 600; }
+  .sill-chart .grid { stroke: var(--sill-line); } .sill-chart .base { stroke: var(--sill-line-strong); }
+  .sill-chart .bar { fill: var(--c); transition: opacity 120ms ease; } .sill-chart .bar:not(.quiet) { filter: drop-shadow(0 0 7px color-mix(in oklab, var(--c) 45%, transparent)); }
+  .sill-chart .bar.quiet { fill: color-mix(in oklab, var(--sill-ink) 30%, transparent); } .sill-chart .bar.dim { opacity: 0.45; }
+  .sill-chart .line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .sill-chart .wash { fill: var(--c); opacity: 0.11; } .sill-chart .dot { fill: var(--c); stroke: var(--sill-pane); stroke-width: 2; }
+  .sill-chart .cross { stroke: var(--sill-ink-faint); } .sill-chart .target { stroke: var(--sill-ink-soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .sill-chart-tip { position: absolute; left: 0; top: 0; display: flex; gap: 10px; align-items: baseline; padding: 5px 12px; border-radius: 99px; background: var(--sill-solid); color: var(--sill-on-solid); font: 600 0.875rem/1.4 var(--sill-font-text); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+  .sill-chart-tip > small { font: inherit; font-weight: 500; opacity: 0.72; }
+  .sill-chart-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font: var(--sill-type-caption); color: var(--sill-ink-soft); }
+  .sill-chart-key > span { display: inline-flex; align-items: center; gap: 7px; } .sill-chart-key > span::before, .sill-chart-tip > span[style]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-inline-end: 6px; } .sill-chart-key > span::before { margin: 0; }
+
   /* ---- strip: a line of small things that runs past the edge */
   .sill-strip { display: flex; gap: var(--sill-space-6); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; padding-block: 4px; mask: linear-gradient(to right, transparent, #000 var(--_l, 0px), #000 calc(100% - var(--_r, 40px)), transparent); }
   .sill-strip::-webkit-scrollbar { display: none; }
@@ -665,6 +690,38 @@
   .sill-table tbody tr { border-top: 1px solid var(--sill-line); }
   .sill-table :is([data-num], .sill-num) { text-align: end; font-variant-numeric: tabular-nums; }
   @media (hover: hover) { .sill-table tbody tr:hover { background: var(--sill-well); } }
+
+  .sill-table tfoot tr { border-top: 1px solid var(--sill-line-strong); font-weight: 600; }
+  .sill-table[data-dense] :is(th, td) { padding-block: 8px; }
+  .sill-table td > small { display: block; font: var(--sill-type-caption); color: var(--sill-ink-soft); }
+  .sill-table td > .sill-buttons { flex-wrap: nowrap; justify-content: flex-end; gap: var(--sill-space-2); margin-block: -6px; }
+  .sill-table .sill-button { white-space: nowrap; max-width: none; }
+  .sill-table td > .sill-buttons > .sill-button[data-kind="plain"]:last-child { margin-inline-end: -16px; }   /* its words line up with the figures, not its hidden edge */
+  /* a header you can sort by: <th aria-sort="descending"><button class="sill-sort">Amount</button></th> */
+  .sill-sort { display: inline-flex; align-items: baseline; gap: 6px; padding: 12px 8px; margin: -12px -8px; color: inherit; font: inherit; }
+  [data-num] > .sill-sort { flex-direction: row-reverse; }   /* the arrow stays on the inside, so figures and header end on one line */
+  .sill-sort::after { content: ""; align-self: center; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.75px 1.75px 0; border-radius: 1px; rotate: 45deg; translate: 0 -2px; opacity: 0; transition: rotate var(--sill-quick), opacity 120ms; }
+  @media (hover: hover) { .sill-sort:hover { color: var(--sill-ink); } .sill-sort:hover::after { opacity: 0.45; } }
+  [aria-sort="ascending"] > .sill-sort, [aria-sort="descending"] > .sill-sort { color: var(--sill-ink); }
+  [aria-sort="ascending"] > .sill-sort::after { opacity: 1; rotate: 225deg; translate: 0 2px; } [aria-sort="descending"] > .sill-sort::after { opacity: 1; }
+  /* on a narrow screen each line becomes a small card: name and figure on top, the rest below, by data-label */
+  .sill-table-wrap[data-stack] { container-type: inline-size; }
+  @container (max-width: 620px) {
+    .sill-table-wrap[data-stack] > .sill-table, .sill-table-wrap[data-stack] :is(tbody, tfoot) { display: block; }
+    .sill-table-wrap[data-stack] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sill-table-wrap[data-stack] tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 20px; }
+    .sill-table-wrap[data-stack] tr::before { content: ""; order: 1; flex: 0 0 100%; margin-top: -4px; }   /* the end of the top line */
+    .sill-table-wrap[data-stack] :is(td, th) { order: 2; padding: 0; white-space: normal; text-align: start; color: var(--sill-ink-soft); }
+    .sill-table-wrap[data-stack] tr > :first-child { order: 0; flex: 1 1 50%; min-width: 0; font: var(--sill-type-label); color: var(--sill-ink); }
+    .sill-table-wrap[data-stack] tr > [data-main] { order: 0; flex: none; font: var(--sill-type-label); color: var(--sill-ink); text-align: end; }
+    .sill-table-wrap[data-stack] td[data-label]:not(:first-child, [data-main])::before { content: attr(data-label) " "; color: var(--sill-ink-faint); }
+    .sill-table-wrap[data-stack] td:has(> .sill-buttons) { margin-inline-start: auto; align-self: center; }
+    .sill-table-wrap[data-stack] td > .sill-buttons > .sill-button[data-kind="plain"]:first-child { margin-inline-start: -16px; }
+  }
+  /* what sits above a list: a title, filters, a search field, all on one baseline */
+  .sill-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sill-space-3); }
+  .sill-filters > :is(h2, .sill-title-3) { margin-inline-end: auto; }
+  .sill-filters > .sill-field { flex: 0 1 260px; }
 
   /* ---- people */
   .sill-avatar { position: relative; display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: clip; background: linear-gradient(to top, var(--light-bright), var(--light-body) 40%, var(--light-shade)); color: #fff; font: 600 0.9375rem/1 var(--sill-font-text); }
@@ -692,6 +749,8 @@
   .sill-empty > p { max-width: 36ch; color: var(--sill-ink-soft); text-wrap: balance; }
   .sill-empty > .sill-button { margin-top: 16px; }
 
+  .sill-row[aria-busy="true"]::after { content: ""; height: 0.8em; width: var(--w, 46%); border-radius: 1em; background: color-mix(in oklab, var(--sill-ink) 12%, var(--sill-pane)); }
+  .sill-row[aria-busy="true"]:nth-child(3n + 2) { --w: 62%; } .sill-row[aria-busy="true"]:nth-child(3n) { --w: 34%; }
   .sill-skeleton { display: block; height: 1em; border-radius: 0.6em; background: var(--sill-well-hover); }
   .sill-divider { height: 1px; border: 0; margin: 0; background: var(--sill-line); }
   .sill-kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 7px; background: var(--sill-well); font: 500 0.8125rem/1 var(--sill-font-text); color: var(--sill-ink-soft); }
@@ -742,7 +801,7 @@
   @starting-style { :is(.sill-dialog, .sill-sheet)[open]::backdrop { opacity: 0; } }
 
   /* ---- toast: rises from the sill, says one thing, offers one way back */
-  .sill-toasts { position: fixed; inset: auto 0 calc(20px + var(--sill-bar-space, 0px) + env(safe-area-inset-bottom)); margin: 0 auto; border: 0; padding: 0 16px; background: none; width: min(480px, 100%); display: grid; justify-items: center; gap: 8px; overflow: visible; pointer-events: none; }
+  .sill-toasts { position: fixed; inset: auto 0 calc(12px + var(--sill-bar-space, 8px) + env(safe-area-inset-bottom)); margin: 0 auto; border: 0; padding: 0 16px; background: none; width: min(480px, 100%); display: grid; justify-items: center; gap: 8px; overflow: visible; pointer-events: none; }
   .sill-toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 10px 8px 18px; border-radius: 28px; background: var(--sill-solid); color: var(--sill-on-solid); font: 500 1rem/1.35 var(--sill-font-text); box-shadow: 0 18px 44px -14px color-mix(in oklab, var(--light-beam) 70%, rgb(6 6 18 / 0.5)); transition: opacity 200ms ease, translate var(--sill-settle), scale var(--sill-settle); }
   .sill-toast > svg { width: 22px; height: 22px; margin-inline-start: -4px; }
   .sill-toast > span { padding-inline-end: 8px; }
@@ -755,6 +814,9 @@
 @layer sill.components {
   /* ---- glass: floating controls only, never content */
   .sill-glass { background: var(--sill-glass); backdrop-filter: blur(26px) saturate(1.7); box-shadow: inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1)), inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.14)), 0 0 0 0.5px light-dark(rgb(20 20 40 / 0.14), rgb(0 0 0 / 0.6)), 0 14px 40px -12px rgb(6 6 18 / 0.4); }
+
+  /* pages and toasts keep clear of the bar by themselves */
+  :root:has(.sill-bar:not([data-static])) { --sill-bar-space: calc(var(--sill-bar) + 28px); }
 
   /* ---- the sill: the bar at the bottom that never moves and never changes its mind.
      Places to go on the left, the one thing to do on the right. The light sits under where you are. */
@@ -770,17 +832,18 @@
   .sill-bar nav > *:active > svg { scale: 0.88; }
   .sill-bar nav > [aria-current] { color: var(--sill-ink); }
   .sill-bar nav > *:focus-visible { outline-offset: -3px; }
-  .sill-bar nav::before { content: ""; position: absolute; z-index: -1; left: 5px; bottom: 0; width: calc((100% - 10px) / var(--_n)); height: 100%; translate: calc(var(--_i) * 100%) 0; transition: translate var(--sill-settle); background: radial-gradient(ellipse 50% 74% at 50% 104%, light-dark(color-mix(in oklab, var(--light-core) 95%, transparent), var(--light-bright)), light-dark(color-mix(in oklab, var(--light-core) 42%, transparent), color-mix(in oklab, var(--light-body) 52%, transparent)) 38%, light-dark(color-mix(in oklab, var(--light-core) 12%, transparent), color-mix(in oklab, var(--light-body) 14%, transparent)) 70%, transparent); }
-  .sill-bar nav::after { content: ""; position: absolute; left: 5px; bottom: 0; width: calc((100% - 10px) / var(--_n)); height: 3px; translate: calc(var(--_i) * 100%) 0; transition: translate var(--sill-settle); background: radial-gradient(ellipse 26% 100% at 50% 100%, light-dark(var(--light-fill), var(--light-core)) 60%, transparent); }
+  .sill-bar nav::before { content: ""; position: absolute; z-index: -1; inset-inline-start: 5px; bottom: 0; width: calc((100% - 10px) / var(--_n)); height: 100%; translate: calc(var(--_dir) * var(--_i) * 100%) 0; transition: translate var(--sill-settle); background: radial-gradient(ellipse 50% 74% at 50% 104%, light-dark(color-mix(in oklab, var(--light-core) 95%, transparent), var(--light-bright)), light-dark(color-mix(in oklab, var(--light-core) 42%, transparent), color-mix(in oklab, var(--light-body) 52%, transparent)) 38%, light-dark(color-mix(in oklab, var(--light-core) 12%, transparent), color-mix(in oklab, var(--light-body) 14%, transparent)) 70%, transparent); }
+  .sill-bar nav::after { content: ""; position: absolute; inset-inline-start: 5px; bottom: 0; width: calc((100% - 10px) / var(--_n)); height: 3px; translate: calc(var(--_dir) * var(--_i) * 100%) 0; transition: translate var(--sill-settle); background: radial-gradient(ellipse 26% 100% at 50% 100%, light-dark(var(--light-fill), var(--light-core)) 60%, transparent); }
   .sill-bar nav:has(> :nth-child(2):last-child) { --_n: 2; } .sill-bar nav:has(> :nth-child(3):last-child) { --_n: 3; } .sill-bar nav:has(> :nth-child(4):last-child) { --_n: 4; } .sill-bar nav:has(> :nth-child(5):last-child) { --_n: 5; }
   .sill-bar nav:has(> :nth-child(2)[aria-current]) { --_i: 1; } .sill-bar nav:has(> :nth-child(3)[aria-current]) { --_i: 2; } .sill-bar nav:has(> :nth-child(4)[aria-current]) { --_i: 3; } .sill-bar nav:has(> :nth-child(5)[aria-current]) { --_i: 4; }
-  .sill-bar > .sill-button { --_h: var(--sill-bar); }
+  .sill-bar > .sill-button { --_h: var(--sill-bar); flex: none; }
+  .sill-bar > .sill-button:only-child { min-width: min(320px, calc(100vw - 48px)); }   /* one action, no places */
   .sill-bar > .sill-prompt { width: min(620px, calc(100vw - 24px)); }
   .sill-prompt.sill-glass { background: var(--sill-glass); }
   @media (min-width: 720px) { .sill-bar nav > :is(a, button) { font-size: 0.75rem; padding-inline: 16px; } }
 
   /* ---- stage: one live thing fills the screen, one card at a time sits over it, the sill stays put */
-  .sill-stage { --sill-bar-space: calc(var(--sill-bar) + 28px); position: relative; isolation: isolate; min-height: 100dvh; display: grid; align-items: end; container-type: inline-size; overflow: clip; }
+  .sill-stage { position: relative; isolation: isolate; min-height: 100dvh; display: grid; align-items: end; container-type: inline-size; overflow: clip; }
   .sill-stage > .sill-canvas { position: absolute; inset: 0; z-index: -1; }
   .sill-stage > .sill-over { margin: 12px 12px calc(var(--sill-bar-space) + env(safe-area-inset-bottom)); max-height: calc(100dvh - 180px); overflow: auto; }
   /* wide: the card moves to the side and the sill runs the whole width, like a real one */
@@ -791,7 +854,7 @@
   }
 
   /* ---- page: a plain scrolling column */
-  .sill-page { width: min(100% - 32px, var(--sill-measure)); margin-inline: auto; padding: max(var(--sill-space-12), env(safe-area-inset-top)) 0 calc(var(--sill-bar) + 64px + env(safe-area-inset-bottom)); display: grid; gap: var(--sill-space-8); align-content: start; }
+  .sill-page { width: min(100% - 32px, var(--sill-measure)); margin-inline: auto; padding: max(var(--sill-space-12), env(safe-area-inset-top)) 0 calc(var(--sill-bar-space, 0px) + 40px + env(safe-area-inset-bottom)); display: grid; gap: var(--sill-space-8); align-content: start; }
   .sill-page[data-wide] { width: min(100% - 40px, 1120px); }
   .sill-stack { display: grid; gap: var(--sill-space-4); align-content: start; }
   .sill-stack[data-gap="2"] { gap: var(--sill-space-2); } .sill-stack[data-gap="6"] { gap: var(--sill-space-6); } .sill-stack[data-gap="8"] { gap: var(--sill-space-8); }

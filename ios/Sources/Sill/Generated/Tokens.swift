@@ -39,6 +39,16 @@ public struct SillColors: Sendable {
     /// The same, when transparency is reduced
     public let glassSolid = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.1176, green: 0.1176, blue: 0.1412, alpha: 1) : UIColor(red: 1, green: 1, blue: 1, alpha: 1) })
     public let scrim = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0, green: 0, blue: 0, alpha: 0.58) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.322) })
+    /// First of five chart series, in fixed order. Safe side by side for color-blind viewers. A single series uses the light instead
+    public let series1 = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.2431, green: 0.5647, blue: 1, alpha: 1) : UIColor(red: 0.1725, green: 0.5176, blue: 0.9686, alpha: 1) })
+    /// Chart series 2, always in this order
+    public let series2 = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 0.3569, blue: 0.0275, alpha: 1) : UIColor(red: 0.9176, green: 0.3176, blue: 0, alpha: 1) })
+    /// Chart series 3, always in this order
+    public let series3 = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0, green: 0.6745, blue: 0.6824, alpha: 1) : UIColor(red: 0, green: 0.5843, blue: 0.5922, alpha: 1) })
+    /// Chart series 4, always in this order
+    public let series4 = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.9725, green: 0.2863, blue: 0.5255, alpha: 1) : UIColor(red: 0.9412, green: 0.251, blue: 0.498, alpha: 1) })
+    /// Chart series 5, always in this order
+    public let series5 = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.5686, green: 0.4196, blue: 1, alpha: 1) : UIColor(red: 0.5686, green: 0.4196, blue: 1, alpha: 1) })
 }
 
 /// One color of light and everything needed to paint with it.

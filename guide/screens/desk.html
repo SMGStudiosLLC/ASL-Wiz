@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Invoices</title>
+<link rel="stylesheet" href="../css/sill.css">
+<style>
+  .sill-page { gap: 40px; }
+  .top { display: grid; gap: 16px; } @media (min-width: 860px) { .top { grid-template-columns: 3fr 2fr; } }
+  .next { display: grid; align-content: space-between; gap: 28px; min-height: 264px; }
+  .paid { display: grid; gap: 12px; align-content: space-between; }
+  .rows { display: grid; gap: 16px; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .find { width: 240px; }
+  @media (max-width: 620px) { .find { flex-basis: 100% !important; } }
+</style>
+</head>
+<body data-light="tide">
+<main class="sill-page" data-wide>
+  <h1 class="sill-readout">You are owed <b id="owed">$10,090</b>. <span id="late"></span></h1>
+
+  <div class="top">
+    <section class="sill-pane next" data-lit id="next" aria-live="polite">
+      <div class="sill-stack" data-gap="2"><h2 class="sill-title-2" id="next-title"></h2><p id="next-note" style="color:var(--sill-ink-soft)"></p></div>
+      <div class="sill-buttons" id="next-do"></div>
+    </section>
+    <section class="sill-pane paid"><p class="sill-readout" data-size="s">You were paid <b>$8,420</b> in <b id="month"></b></p><div id="chart"></div></section>
+  </div>
+
+  <section class="rows">
+    <div class="sill-filters"><h2 class="sill-title-3">Who owes you</h2>
+      <button class="sill-chip" aria-pressed="false" id="only">Late only</button>
+      <div class="sill-field find" data-quiet><label for="find">Find a client</label><input id="find" class="sill-input" type="search" placeholder="Find a client" autocomplete="off"></div></div>
+    <div class="sill-table-wrap" data-stack tabindex="0" role="group" aria-label="Unpaid invoices"><table class="sill-table" data-sort id="table">
+      <thead><tr><th><button class="sill-sort">Client</button></th><th aria-sort="ascending"><button class="sill-sort">Due</button></th><th>Status</th><th data-num><button class="sill-sort">Amount</button></th><th><span class="sill-visually-hidden">What you can do</span></th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+    <div class="sill-empty" id="none" hidden><h3 class="sill-title-3">No client by that name</h3><p>Try fewer letters, or show everyone.</p><button class="sill-button" id="all">Show everyone</button></div>
+  </section>
+</main>
+<div class="sill-bar"><nav class="sill-glass" aria-label="Main"><a href="#" aria-current="page"><svg data-icon="file"></svg>Invoices</a><a href="#"><svg data-icon="users"></svg>Clients</a><a href="#"><svg data-icon="chart-bars"></svg>Money</a></nav></div>
+<script type="module">
+import { light, toast, roll } from './screen.js';
+import { icon } from '../js/icons.js';
+import { chart } from '../js/chart.js';
+const $ = id => document.getElementById(id), day = 864e5, today = new Date().setHours(12, 0, 0, 0);
+const money = n => new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n), date = d => new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' }).format(d), month = back => new Intl.DateTimeFormat('en', { month: 'short' }).format(new Date(new Date().getFullYear(), new Date().getMonth() - back, 1));
+// samples: days until each one is due
+let bills = [['Northwind', 1042, -18, 3200], ['Marlow and Co', 1047, -4, 1150], ['Fern Studio', 1051, 3, 980], ['Harbor Books', 1052, 9, 2400], ['Ito Ceramics', 1053, 16, 640], ['Parkside School', 1055, 24, 1720]].map(([who, no, left, sum]) => ({ who, no, left, sum, asked: false }));
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const total = xs => xs.reduce((a, b) => a + b.sum, 0);
+
+const line = b => `<tr data-no="${b.no}"><td>${b.who}<small>Invoice ${b.no}</small></td><td data-label="Due" data-value="${b.left}">${date(today + b.left * day)}</td><td data-value="${b.left}">${b.left < 0 ? `<span class="sill-status" data-light="caution">${icon('clock')}${plural(-b.left, 'day')} late</span>` : `<span class="sill-status" data-light="moon">${icon('calendar')}In ${plural(b.left, 'day')}</span>`}</td><td data-num data-main data-value="${b.sum}">${money(b.sum)}</td><td><div class="sill-buttons"><button class="sill-button" data-size="s" data-kind="plain" data-paid>Mark as paid</button></div></td></tr>`;
+function rows() {
+  const q = $('find').value.trim().toLowerCase(), late = $('only').getAttribute('aria-pressed') === 'true', by = document.querySelector('th[aria-sort]');
+  const show = bills.filter(b => (!late || b.left < 0) && b.who.toLowerCase().includes(q)).sort((a, b) => a.left - b.left);
+  $('rows').innerHTML = show.map(line).join('');
+  document.querySelector('.sill-table-wrap').hidden = !show.length; $('none').hidden = !!show.length || !q;
+  if (by && by.cellIndex !== 1) { const d = by.getAttribute('aria-sort'); by.setAttribute('aria-sort', d === 'ascending' ? 'descending' : 'ascending'); by.firstElementChild.click(); }
+}
+function head(first) {
+  const late = bills.filter(b => b.left < 0), sum = total(bills), owed = total(late), n = late.find(b => !b.asked), pane = $('next');
+  first ? ($('owed').textContent = money(sum)) : roll($('owed'), sum, { format: x => money(Math.round(x)) });
+  $('late').innerHTML = late.length ? `<b>${money(owed)}</b> of it is <b>late</b>.` : 'None of it is <b>late</b>.';
+  if (n) { $('next-title').textContent = `${n.who} is ${plural(-n.left, 'day')} late with ${money(n.sum)}`; $('next-note').innerHTML = 'A friendly note is ready. <a href="#" data-read>Read it first</a>'; $('next-do').innerHTML = `<button class="sill-button" data-kind="solid" data-remind="${n.no}">Remind ${n.who}</button>`; light(pane, { color: 'caution', level: 0.22 + 0.5 * (owed / sum) }); }
+  else if (late.length) { $('next-title').textContent = 'Everyone who is late has been asked'; $('next-note').textContent = 'You will see it here when they pay.'; $('next-do').innerHTML = ''; light(pane, { color: 'tide', level: 0.3 }); }
+  else { $('next-title').textContent = bills.length ? 'Nothing needs you today' : 'Everyone has paid'; $('next-note').textContent = bills.length ? `Next is ${bills[0].who}, due ${date(today + bills[0].left * day)}.` : 'Your next invoice will show up here.'; $('next-do').innerHTML = ''; light(pane, { color: 'good', level: 0.45 }); }
+}
+head(true); rows();
+
+$('next-do').onclick = e => {
+  const r = e.target.closest('[data-remind]'); if (!r) return;
+  const b = bills.find(x => x.no === +r.dataset.remind); b.asked = true; head(); toast(`Reminder sent to ${b.who}`, { icon: 'check-circle', action: 'Undo', onAction: () => { b.asked = false; head(); } });
+};
+$('next-note').onclick = e => { if (!e.target.closest('[data-read]')) return; e.preventDefault(); toast('Hi, a quick note that your invoice is past due. Is anything holding it up?', { icon: 'mail', time: 9000 }); };
+$('rows').onclick = e => {
+  if (!e.target.closest('[data-paid]')) return; const no = +e.target.closest('tr').dataset.no, b = bills.find(x => x.no === no), keep = bills;
+  bills = bills.filter(x => x !== b); head(); rows(); toast(`${b.who} paid ${money(b.sum)}`, { icon: 'check-circle', action: 'Undo', onAction: () => { bills = keep; head(); rows(); } });
+};
+$('only').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); rows(); };
+$('find').oninput = rows; $('all').onclick = () => { $('find').value = ''; $('only').setAttribute('aria-pressed', 'false'); rows(); $('find').focus(); };
+document.querySelector('.sill-bar').onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (!a.hasAttribute('aria-current')) toast('This sample has one page'); };
+$('month').textContent = new Intl.DateTimeFormat('en', { month: 'long' }).format(new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1));
+chart($('chart'), { type: 'bars', label: 'Paid to you each month', labels: [6, 5, 4, 3, 2, 1].map(month), values: [5200, 6100, 4300, 7050, 6400, 8420], lit: 5, format: n => '$' + (n >= 1000 ? +(n / 1000).toFixed(1) + 'K' : n), height: 160 });
+</script>
+</body>
+</html>

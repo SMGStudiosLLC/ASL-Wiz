@@ -4,7 +4,7 @@
   "private": true,
   "description": "Sill for React. Thin, typed wrappers over the Sill stylesheet and native HTML.",
   "type": "module",
-  "sideEffects": ["**/*.css", "./dist/index.js"],
+  "sideEffects": ["**/*.css", "**/behavior.js"],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "./sill.css": "./dist/sill.css" },

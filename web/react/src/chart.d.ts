@@ -1,0 +1,1 @@
+export function chart(box: HTMLElement, options: { type?: 'bars' | 'line'; label: string; labels: string[]; values?: (number | null)[]; series?: { name: string; values: (number | null)[] }[]; lit?: number; target?: { name: string; value: number }; unit?: string; format?: (n: number) => string; height?: number }): { draw(): void; stop(): void };

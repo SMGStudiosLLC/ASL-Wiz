@@ -33,7 +33,7 @@ Web:
 </body>
 ```
 
-React: `npm install`, `npm run build -w web/react`, then `import { Instrument } from 'sill-ui'`.
+React: `npm install`, `npm run build -w web/react`, copy `web/react/dist` into your app as `src/sill`, then `import { Instrument } from './sill'`.
 
 iOS: in Xcode, File, Add Package Dependencies, Add Local, choose the `ios` folder.
 

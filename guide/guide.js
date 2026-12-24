@@ -1,4 +1,5 @@
 import { ICONS, icon } from './js/icons.js';
+import { chart } from './js/chart.js';
 import { light, toast, appearance, roll } from './js/sill.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -16,10 +17,10 @@ addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (
   const fit = () => (innerWidth < 520 ? 5 : innerWidth < 800 ? 7 : 9);
   let items = [], n = 0;
   const lay = () => { if (fit() === n) return; n = fit(); $('#ledge').innerHTML = (n === 5 ? ['plant', 'mug', 'camera', 'headphones', 'bell'] : names.slice(0, n)).map(x => object(x, 142, 0.5).replace('--_s:142px;', '').replace('loading="lazy"', 'fetchpriority="high"')).join(''); items = $$('#ledge .sill-object'); };
-  lay(); let to = { x: 0.24, y: 0.5 }, at = { ...to }, touched = 0, box, id;
+  lay(); let tick = false, to = { x: 0.24, y: 0.5 }, at = { ...to }, touched = 0, box, id;
   const measure = () => { box = win.getBoundingClientRect(); items.forEach(i => { const r = i.getBoundingClientRect(); i._x = ((r.left + r.width / 2 - box.left) / box.width - 0.5) * 2; }); };
   const paint = () => { win.style.setProperty('--lean', at.x.toFixed(4)); win.style.setProperty('--level', at.y.toFixed(4)); for (const i of items) { const d = Math.abs(i._x - at.x * 0.9); i.style.setProperty('--glow-level', (Math.min(1, 0.12 + at.y * 1.35 * Math.exp(-d * d * 3.2))).toFixed(3)); } };
-  const loop = t => { if (t - touched > 3500) to = { x: Math.sin(t / 5200) * 0.72, y: 0.5 + Math.sin(t / 3700) * 0.09 }; at.x += (to.x - at.x) * 0.055; at.y += (to.y - at.y) * 0.055; paint(); id = requestAnimationFrame(loop); };
+  const loop = t => { if (t - touched > 3500) to = { x: Math.sin(t / 5200) * 0.72, y: 0.5 + Math.sin(t / 3700) * 0.09 }; at.x += (to.x - at.x) * 0.055; at.y += (to.y - at.y) * 0.055; if (t - touched < 4500 || (tick = !tick)) paint(); id = requestAnimationFrame(loop); };
   const move = e => { if (still) return; const r = win.getBoundingClientRect(); touched = performance.now(); to = { x: Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2)), y: 0.3 + 0.55 * (1 - (e.clientY - r.top) / r.height) }; };
   win.addEventListener('pointermove', move); win.addEventListener('pointerdown', move);
   measure(); paint(); addEventListener('resize', () => { lay(); measure(); paint(); });
@@ -59,7 +60,9 @@ addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (
   const look = () => { const r = document.documentElement, a = r.dataset.appearance ?? r.dataset.theme; return a === 'dark' || a === 'light' ? a : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; };
   const S = [['drive', 'Drive. The light climbs and leans as the turn gets close'], ['weather', 'Weather. Drag through the day and watch the sky change'], ['today', 'Today. An assistant that shows its work and can be stopped'], ['make', 'Make. Build something by describing it'], ['timer', 'Timer. The light is the time you have left'], ['customize', 'Customize. Settings, with a light of your own']];
   $('#phones').innerHTML = S.map(([n, c]) => `<figure><div class="glass"><iframe src="screens/${n}.html#${look()}" title="${c.split('.')[0]}, a working example" loading="lazy"></iframe></div><figcaption>${c}</figcaption></figure>`).join('');
-  const sync = () => { const l = look(); $$('#phones iframe').forEach(f => { const u = f.getAttribute('src').split('#')[0] + '#' + l; if (f.getAttribute('src') !== u) f.setAttribute('src', u); }); $('#look').firstElementChild.dataset.icon = l === 'dark' ? 'sun' : 'moon'; };
+  { const box = $('#desk .screen'), f = box.firstElementChild; f.src = `screens/desk.html#${look()}`; new ResizeObserver(() => (f.style.scale = box.clientWidth / f.offsetWidth)).observe(box); }
+  $$('#phones iframe, #desk iframe').forEach(f => f.addEventListener('load', () => setTimeout(() => (f.dataset.ready = ''), 60)));
+  const sync = () => { const l = look(); $$('#phones iframe, #desk iframe').forEach(f => { const u = f.getAttribute('src').split('#')[0] + '#' + l; if (f.getAttribute('src') !== u) f.setAttribute('src', u); }); $('#look').firstElementChild.dataset.icon = l === 'dark' ? 'sun' : 'moon'; };
   new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-appearance', 'data-theme'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); sync();
   $('#look').onclick = () => appearance(look() === 'dark' ? 'light' : 'dark');
 }
@@ -94,7 +97,8 @@ const I = icon, A = [
   ['Progress', 'Real progress only. It never stalls near the end.', `<div class="sill-progress-line"><progress class="sill-progress" value="0.72" aria-label="Upload"></progress><span>18 of 25</span></div><progress class="sill-progress" aria-label="Looking"></progress><div class="sill-line"><div class="sill-ring" style="--v:.68" role="img" aria-label="68 percent"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="32"/><circle cx="36" cy="36" r="32" pathLength="100"/></svg>68%</div><dl class="sill-stat"><dt>This week</dt><dd id="b-stat">42.6 km</dd><dd class="sill-stat-note">6 more than last week</dd></dl></div>`],
   ['Steps', 'Shows what is really happening, as it happens.', `<ol class="sill-steps"><li data-state="done">${I('check')}<span>Read your 3 notes</span><time>2s</time></li><li data-state="now" aria-current="step"><span>Finding a table for four</span></li><li>${I('clock')}<span>Send the invite</span></li></ol>`],
   ['Menu, sheet, dialog, toast', 'Undo comes first. Ask only when there is no undo.', `<div class="sill-buttons"><button class="sill-button" data-size="s" popovertarget="m1" style="anchor-name:--m1">Menu</button><button class="sill-button" data-size="s" data-open="sh1">Sheet</button><button class="sill-button" data-size="s" data-open="dl1">Dialog</button><button class="sill-button" data-size="s" id="b-toast">Toast</button></div><div id="m1" popover class="sill-menu" style="position-anchor:--m1"><button>${I('edit')}Rename</button><button>${I('copy')}Make a copy</button><button>${I('share')}Share</button><hr><button data-alert>${I('trash')}Delete</button></div>`],
-  ['Table', 'Figures line up on the right.', `<div class="sill-table-wrap" tabindex="0" role="group" aria-label="Trips"><table class="sill-table"><thead><tr><th>Trip</th><th data-num>Distance</th><th data-num>Time</th></tr></thead><tbody><tr><td>Big Sur</td><td data-num>228 km</td><td data-num>3:10</td></tr><tr><td>Lake day</td><td data-num>64 km</td><td data-num>0:55</td></tr><tr><td>Airport</td><td data-num>31 km</td><td data-num>0:28</td></tr></tbody></table></div>`],
+  ['Chart', 'Only the bar the sentence is about is lit.', `<div class="sill-pane"><p class="sill-readout" data-size="s">You drove <b>9.4 km</b> on <b>Friday</b></p><div id="b-chart" style="margin-top:10px"></div></div>`],
+  ['Table', 'Figures line up on the right. Press a heading to sort.', `<div class="sill-table-wrap" tabindex="0" role="group" aria-label="Trips"><table class="sill-table" data-sort><thead><tr><th><button class="sill-sort">Trip</button></th><th data-num aria-sort="descending"><button class="sill-sort">Distance</button></th><th data-num><button class="sill-sort">Time</button></th></tr></thead><tbody><tr><td>Big Sur</td><td data-num>228 km</td><td data-num>3:10</td></tr><tr><td>Lake day</td><td data-num>64 km</td><td data-num>0:55</td></tr><tr><td>Airport</td><td data-num>31 km</td><td data-num>0:28</td></tr></tbody></table></div>`],
   ['Questions', 'Opens in place, one at a time.', `<div class="sill-list"><details class="sill-more" name="qa"><summary class="sill-row"><span class="sill-row-text">Can I use it offline?</span></summary><div>Yes. Trips you opened in the last week stay on your phone.</div></details><details class="sill-more" name="qa"><summary class="sill-row"><span class="sill-row-text">Who can see my trips?</span></summary><div>Only you, until you share one.</div></details></div>`],
   ['Empty', 'An object, a sentence, one thing to do.', `<div class="sill-pane"><div class="sill-empty" style="padding:8px 0">${object('package', 112, 0.8)}<h4 class="sill-title-3" style="margin:0">Nothing on the way</h4><p>Orders show up here the moment a shop sends them.</p><button class="sill-button" data-kind="solid">Track a parcel</button></div></div>`],
 ];
@@ -103,7 +107,8 @@ document.body.insertAdjacentHTML('beforeend', `<dialog id="sh1" class="sill-shee
 $$('[data-toggles]').forEach(g => (g.onclick = e => { const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }));
 $$('form[data-demo]').forEach(f => (f.onsubmit = e => { e.preventDefault(); const t = f.querySelector('textarea'); if (t.value.trim()) toast('On it', { icon: icon('check-circle') }); t.value = ''; }));
 $$('#bench a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
-$('#b-toast').onclick = () => toast('Trip archived', { icon: icon('archive'), action: 'Undo', onAction: () => {} });
+chart($('#b-chart'), { type: 'bars', label: 'Kilometers per day', labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], values: [4.2, 6.1, 3.3, 5.8, 9.4, 2.1, 1.2], lit: 4, unit: ' km', height: 170 });
+$('#b-toast').onclick = () => toast('Trip archived', { icon: 'archive', action: 'Undo', onAction: () => {} });
 $('#b-save').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); b.textContent = 'Saving'; setTimeout(() => { b.removeAttribute('aria-busy'); b.textContent = 'Saved'; setTimeout(() => (b.textContent = 'Save trip'), 1600); }, 1900); };
 
 /* ---- lights, type, springs */
@@ -131,8 +136,8 @@ $('#springs').onclick = e => { const b = e.target.closest('button'); if (!b) ret
     <svg data-icon="plus"></svg>New place
   </button>
 </body>`)}`,
-    react: `<p>Build web/react once, then import it like any package. Every piece is typed, and there are no dependencies besides React.</p>${block('c2', `import 'sill-ui/sill.css';
-import { Instrument, Readout, Button, Object3D } from 'sill-ui';
+    react: `<p>Build web/react once and copy its dist folder into your app as src/sill. Every piece is typed, and there is nothing else to install.</p>${block('c2', `import './sill/sill.css';
+import { Instrument, Readout, Button, Object3D } from './sill';
 
 export function Now({ temp, place, daylight }) {
   return (

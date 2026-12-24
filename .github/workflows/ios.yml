@@ -37,6 +37,12 @@ jobs:
             xcrun simctl launch --terminate-running-process $UDID app.sill.gallery -screen $s -look $look > /dev/null; sleep 3.5
             xcrun simctl io $UDID screenshot --type=png shots/$s-$look.png > /dev/null 2>&1
           done; done
+          xcrun simctl ui $UDID content_size accessibility-large
+          for s in weather today controls; do xcrun simctl launch --terminate-running-process $UDID app.sill.gallery -screen $s -look dark > /dev/null; sleep 3; xcrun simctl io $UDID screenshot --type=png shots/$s-largetext.png > /dev/null 2>&1; done
+          xcrun simctl ui $UDID content_size large; xcrun simctl shutdown $UDID
+          PAD=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];k=sorted(x for x in d if 'iOS' in x)[-1];print(next((x['udid'] for x in d[k] if 'iPad' in x['name'] and '11' in x['name']), ''))")
+          if [ -n "$PAD" ]; then xcrun simctl boot $PAD; xcrun simctl bootstatus $PAD -b > /dev/null; xcrun simctl install $PAD "$APP"; for s in drive today; do xcrun simctl launch --terminate-running-process $PAD app.sill.gallery -screen $s -look light > /dev/null; sleep 5; xcrun simctl io $PAD screenshot --type=png shots/$s-ipad.png > /dev/null 2>&1; done; fi
+          for f in shots/*.png; do sips -Z 1200 "$f" > /dev/null; done
           ls -la shots
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1,6 +1,7 @@
 @layer sill.base {
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--sill-line-strong) transparent; }
+  :root { --_dir: 1; } :dir(rtl) { --_dir: -1; }
   body { margin: 0; background: var(--sill-room); color: var(--sill-ink); font: var(--sill-type-body); accent-color: var(--light-fill); caret-color: var(--light-fill); }
   h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
   ul[class], ol[class] { list-style: none; }

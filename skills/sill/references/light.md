@@ -37,6 +37,11 @@ Find the number that answers the question. It becomes `level`.
 | Payment | off until ready, 0.45 when the total is final | 0 | work while paying, then `good` |
 | Reading, writing, settings | off | | |
 
+| Money owed | share of it that is late, `caution` while any is | 0 | rest |
+| A dose, a class, a bus | how soon, by the rule below | 0 | notice when it is time |
+
+**How soon, as a number.** Choose the window: the time in which a person would start getting ready. Four hours for a medicine, thirty minutes for a bus, a day for a deadline. Then `level = 0.22 + 0.5 * (1 - left / window)`, and 0.22 when it is further away than that. At the moment itself, 0.75 with one `notice`. After it, `caution`, and the words say how late. Never `alert` for lateness alone: danger is a different thing.
+
 Smooth a live signal before it reaches the light. It should move like weather, not like a meter.
 
 ```js

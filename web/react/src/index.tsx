@@ -1,12 +1,17 @@
-import { Fragment, createContext, forwardRef, useContext, useEffect, useId, useImperativeHandle, useRef } from 'react';
+import { Fragment, createContext, forwardRef, useContext, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ElementType, FormEvent, HTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import { iconData, type IconName } from './icon-data';
 import type { ObjectName } from './object-names';
 import type { LightName } from './tokens';
 import type { Pulse } from './behavior';
 import './behavior.js';
+import { chart as drawChart } from './chart.js';
 
-export { light, toast, appearance, roll } from './behavior.js';
+import { toast as rawToast } from './behavior.js';
+export { light, appearance, roll } from './behavior.js';
+const svg = (name: IconName) => `<svg class="sill-icon" viewBox="0 0 24 24" aria-hidden="true">${iconData[name]}</svg>`;
+/** Say one thing, offer one way back. Returns a function that closes it. */
+export const toast = (message: string, { icon, ...rest }: { icon?: IconName; action?: string; onAction?: () => void; light?: LightName; time?: number } = {}) => rawToast(message, { ...rest, icon: icon && svg(icon) });
 export { tokens } from './tokens';
 export type { IconName, ObjectName, LightName, Pulse };
 
@@ -68,11 +73,11 @@ export function Object3D({ name, size = 48, glow = 0, alt = '', className, style
 /* ------------------------------------------------------------------ words */
 
 /** Say a fact as a sentence. <b> marks the facts, the rest is glue. */
-export function Readout({ size = 'm', lines, busy, className, children, ...rest }: { size?: 's' | 'm' | 'l' | 'xl'; /** Each entry becomes its own line. */ lines?: ReactNode[]; busy?: boolean } & HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cx('sill-readout', className)} data-size={size} aria-busy={busy || undefined} {...rest}>{lines ? lines.map((l, i) => <Fragment key={i}>{i > 0 && <br />}<span>{l}</span></Fragment>) : busy ? <span>{children}</span> : children}</p>;
+export function Readout({ as: Tag = 'p', size = 'm', lines, busy, className, children, ...rest }: { /** Use h1 when it is the title of the page. */ as?: 'p' | 'h1' | 'h2' | 'div'; size?: 's' | 'm' | 'l' | 'xl'; /** Each entry becomes its own line. */ lines?: ReactNode[]; busy?: boolean } & HTMLAttributes<HTMLElement>) {
+  return <Tag className={cx('sill-readout', className)} data-size={size} aria-busy={busy || undefined} {...rest}>{lines ? lines.map((l, i) => <Fragment key={i}>{i > 0 && <br />}<span>{l}</span></Fragment>) : busy ? <span>{children}</span> : children}</Tag>;
 }
-export function Stat({ label, value, note, ...rest }: { label: ReactNode; value: ReactNode; note?: ReactNode } & HTMLAttributes<HTMLDivElement>) {
-  return <div className="sill-stat" {...rest}><span className="sill-stat-label">{label}</span><span className="sill-stat-value">{value}</span>{note && <span className="sill-stat-note">{note}</span>}</div>;
+export function Stat({ label, value, note, ...rest }: { label: ReactNode; value: ReactNode; note?: ReactNode } & HTMLAttributes<HTMLDListElement>) {
+  return <dl className="sill-stat" {...rest}><dt>{label}</dt><dd>{value}</dd>{note && <dd className="sill-stat-note">{note}</dd>}</dl>;
 }
 
 /* ------------------------------------------------------------------ actions */
@@ -125,10 +130,10 @@ export function Stepper({ label, value, onChange, min = 0, max = Infinity }: { l
 
 /* ------------------------------------------------------------------ fields */
 
-interface FieldText { label: ReactNode; optional?: boolean; hint?: ReactNode; error?: ReactNode }
-function useField(id: string | undefined, f: FieldText) { const auto = useId(), key = id ?? auto; return { id: key, wrap: (c: ReactNode) => <div className="sill-field"><label htmlFor={key}>{f.label}{f.optional && <small>Optional</small>}</label>{c}{f.error ? <p className="sill-error" id={key + 'e'}><Icon name="error" />{f.error}</p> : f.hint ? <p className="sill-hint" id={key + 'h'}>{f.hint}</p> : null}</div>, aria: { id: key, 'aria-invalid': f.error ? true : undefined, 'aria-describedby': f.error ? key + 'e' : f.hint ? key + 'h' : undefined } as const }; }
-export const Field = forwardRef<HTMLInputElement, FieldText & { icon?: IconName; suffix?: ReactNode } & InputHTMLAttributes<HTMLInputElement>>(function Field({ label, optional, hint, error, icon, suffix, className, id, ...rest }, ref) {
-  const f = useField(id, { label, optional, hint, error }), i = <input ref={ref} className={cx('sill-input', className)} {...f.aria} {...rest} />;
+interface FieldText { label: ReactNode; /** Keep the label for screen readers only. For a search field beside a heading that already says it. */ hideLabel?: boolean; optional?: boolean; hint?: ReactNode; error?: ReactNode }
+function useField(id: string | undefined, f: FieldText) { const auto = useId(), key = id ?? auto; return { id: key, wrap: (c: ReactNode) => <div className="sill-field" data-quiet={on(f.hideLabel)}><label htmlFor={key}>{f.label}{f.optional && <small>Optional</small>}</label>{c}{f.error ? <p className="sill-error" id={key + 'e'}><Icon name="error" />{f.error}</p> : f.hint ? <p className="sill-hint" id={key + 'h'}>{f.hint}</p> : null}</div>, aria: { id: key, 'aria-invalid': f.error ? true : undefined, 'aria-describedby': f.error ? key + 'e' : f.hint ? key + 'h' : undefined } as const }; }
+export const Field = forwardRef<HTMLInputElement, FieldText & { icon?: IconName; suffix?: ReactNode } & InputHTMLAttributes<HTMLInputElement>>(function Field({ label, hideLabel, optional, hint, error, icon, suffix, className, id, ...rest }, ref) {
+  const f = useField(id, { label, hideLabel, optional, hint, error }), i = <input ref={ref} className={cx('sill-input', className)} {...f.aria} {...rest} />;
   return f.wrap(icon || suffix ? <div className="sill-input-wrap">{icon && <Icon name={icon} />}{i}{suffix && <span className="sill-suffix">{suffix}</span>}</div> : i);
 });
 export const TextArea = forwardRef<HTMLTextAreaElement, FieldText & TextareaHTMLAttributes<HTMLTextAreaElement>>(function TextArea({ label, optional, hint, error, className, id, ...rest }, ref) { const f = useField(id, { label, optional, hint, error }); return f.wrap(<textarea ref={ref} className={cx('sill-input', className)} {...f.aria} {...rest} />); });
@@ -150,13 +155,25 @@ export function Row({ icon, object, title, detail, value, action, trailing, href
   const p = { className: 'sill-row', 'data-plain': on(plain) };
   return href ? <a {...p} href={href}>{inside}</a> : onClick ? <button type="button" {...p} onClick={onClick}>{inside}</button> : label ? <label {...p}>{inside}</label> : <div {...p}>{inside}</div>;
 }
+export interface Column<R> { key: string; label: string; /** Figures: lines up on the right. */ num?: boolean; /** On a phone this stays beside the name. */ main?: boolean; sort?: (a: R, b: R) => number; render?: (row: R) => ReactNode }
+/** Rows of figures. Sorts by its headers, and on a phone each line becomes a small card. */
+export function Table<R>({ label, columns, rows, rowKey, actions, foot, dense, initialSort }: { label: string; columns: Column<R>[]; rows: R[]; rowKey: (row: R) => string | number; /** Small buttons for one line. */ actions?: (row: R) => ReactNode; foot?: ReactNode; dense?: boolean; initialSort?: { key: string; down?: boolean } }) {
+  const [sort, setSort] = useState(initialSort), by = columns.find(c => c.key === sort?.key)?.sort, list = by ? [...rows].sort((a, b) => (sort?.down ? -1 : 1) * by(a, b)) : rows;
+  const cell = (c: Column<R>, r: R): ReactNode => (c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? ''));
+  return <div className="sill-table-wrap" data-stack="" tabIndex={0} role="group" aria-label={label}><table className="sill-table" data-dense={on(dense)}><thead><tr>
+    {columns.map(c => <th key={c.key} data-num={on(c.num)} aria-sort={c.sort ? (sort?.key === c.key ? (sort.down ? 'descending' : 'ascending') : 'none') : undefined}>{c.sort ? <button type="button" className="sill-sort" onClick={() => setSort(s => ({ key: c.key, down: s?.key === c.key ? !s.down : !!c.num }))}>{c.label}</button> : c.label}</th>)}{actions && <th><span className="sill-visually-hidden">Actions</span></th>}</tr></thead>
+    <tbody>{list.map(r => <tr key={rowKey(r)}>{columns.map((c, i) => <td key={c.key} data-num={on(c.num)} data-main={on(c.main)} data-label={i && !c.main ? c.label : undefined}>{cell(c, r)}</td>)}{actions && <td><Buttons>{actions(r)}</Buttons></td>}</tr>)}</tbody>{foot && <tfoot>{foot}</tfoot>}</table></div>;
+}
+/** Rows the size of real ones while a list loads. */
+export const ListLoading = ({ rows = 3, label = 'Loading' }: { rows?: number; label?: string }) => <div className="sill-list" role="status" aria-label={label}>{Array.from({ length: rows }, (_, i) => <div key={i} className="sill-row" aria-busy="true" />)}</div>;
+export const Filters = ({ className, ...rest }: Div) => <div className={cx('sill-filters', className)} {...rest} />;
 export const Disclosure = ({ title, icon, object, children, ...rest }: { title: ReactNode; icon?: IconName; object?: ObjectName; children: ReactNode; open?: boolean; name?: string }) => <details className="sill-more" {...rest}><summary className="sill-row">{object ? <Object3D name={object} size={28} /> : icon ? <Icon name={icon} /> : null}<span className="sill-row-text">{title}</span></summary><div>{children}</div></details>;
 
 /* ------------------------------------------------------------------ telling */
 
 const STATE = { good: 'check-circle', caution: 'warning', alert: 'error', info: 'info' } as const satisfies Record<string, IconName>;
 type State = keyof typeof STATE;
-const stateLight = (s: State): LightName | undefined => (s === 'info' ? undefined : s);
+const stateLight = (s: State): LightName => (s === 'info' ? 'moon' : s);
 /** Icon, word and color together. The word is required. */
 export const Status = ({ state, boxed, children, ...rest }: { state: State; boxed?: boolean; children: ReactNode } & HTMLAttributes<HTMLSpanElement>) => <span className="sill-status" data-light={stateLight(state)} data-boxed={on(boxed)} {...rest}><Icon name={STATE[state]} />{children}</span>;
 export const Notice = ({ state, title, actions, children, ...rest }: { state: State; title: ReactNode; actions?: ReactNode } & Omit<HTMLAttributes<HTMLDivElement>, 'title'>) => <div className="sill-notice" role={state === 'alert' ? 'alert' : 'status'} data-light={stateLight(state)} {...rest}><Icon name={STATE[state]} /><strong>{title}</strong>{children && <p>{children}</p>}{actions && <Buttons>{actions}</Buttons>}</div>;
@@ -168,6 +185,14 @@ export interface Step { text: ReactNode; state: 'done' | 'now' | 'next' | 'faile
 export const Steps = ({ steps }: { steps: Step[] }) => <ol className="sill-steps">{steps.map((s, i) => <li key={i} data-state={s.state} aria-current={s.state === 'now' ? 'step' : undefined}>{s.state !== 'now' && <Icon name={s.state === 'done' ? 'check' : s.state === 'failed' ? 'error' : 'clock'} label={s.state === 'done' ? 'Done' : s.state === 'failed' ? 'Failed' : 'Up next'} />}<span>{s.text}</span>{s.note && <time>{s.note}</time>}</li>)}</ol>;
 export const Empty = ({ object, title, children, action }: { object: ObjectName; title: ReactNode; children?: ReactNode; action?: ReactNode }) => <div className="sill-empty"><Object3D name={object} size={112} glow />{<h2 className="sill-title-3">{title}</h2>}{children && <p>{children}</p>}{action}</div>;
 export const Avatar = ({ name, src, light }: { name: string; src?: string; light?: LightName }) => <span className="sill-avatar" data-light={light} role="img" aria-label={name}>{src ? <img src={src} alt="" /> : name.split(/\s+/).map(w => w[0]).slice(0, 2).join('')}</span>;
+
+export interface ChartProps { type?: 'bars' | 'line'; /** What it shows, for the title of the table and for screen readers. */ label: string; labels: string[]; /** One series. */ values?: (number | null)[]; /** Up to five, each named. */ series?: { name: string; values: (number | null)[] }[]; /** The one the sentence is about. */ lit?: number; target?: { name: string; value: number }; unit?: string; format?: (n: number) => string; height?: number }
+/** Bars or lines. Say what they show in a readout above. */
+export function Chart(o: ChartProps) {
+  const ref = useRef<HTMLDivElement>(null), key = JSON.stringify(o);
+  useEffect(() => { const c = drawChart(ref.current!, { type: 'bars', ...o }); return () => c.stop(); }, [key]);
+  return <div ref={ref} />;
+}
 
 /* ------------------------------------------------------------------ overlays */
 

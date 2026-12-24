@@ -10,10 +10,31 @@ Start from the closest file in `guide/screens/`. Each is one self-contained page
 | An editor or builder | `make.html` | Stage, conversation as the card |
 | One number that changes | `timer.html` | Full-screen instrument |
 | Settings, profile, lists | `customize.html` | Page of lists |
+| Rows of figures, tracking work | `desk.html` | Desk |
 
 ## Home
 
 Readout first: what matters now, one sentence. Then the one lit pane, about the thing in progress. Then at most three groups. Nothing is on the home screen because there was room.
+
+## Desk: keeping track of things
+
+1. Readout: the total that matters and what is wrong with it. "You are owed **$10,090**. **$4,350** of it is **late**."
+2. One lit pane about the thing to do next, with its button: "Remind Northwind". When nothing needs doing, it says so and the light goes off.
+3. `Filters`: a title, at most three chips, a search field.
+4. `Table`, sorted by what needs attention first. One small action per line; more go in a menu.
+5. The bar holds places only. Actions depend on the line, so they live with the line.
+
+Marking something done is instant with Undo in a toast. The line leaves, the total counts down (`roll()`), and the light follows.
+
+## What is next today: reminders, doses, classes, chores
+
+1. Readout: the next thing and when. "**Metformin** in **40 minutes**". Do not repeat it below.
+2. The lit pane holds the details and the one button, "Mark as taken". The light climbs as the time comes (the rule in `light.md`).
+3. The rest of today as rows, done ones last. Late ones say how late, in a `caution` status, and stay on top.
+4. Marking it done swells once in `good`, moves on to the next thing, and offers Undo. The last one of the day gets an `Empty` with a plain, warm sentence.
+5. Say honestly what the app cannot do, such as remind while it is closed.
+
+For health, never advise. A missed dose says what happened and where to ask: "Missed at 8:00. Your pharmacist can say whether to take it now." No streaks, no `alert`, no blame.
 
 ## Something an AI does for you
 

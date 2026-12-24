@@ -18,6 +18,11 @@
     --sill-glass: light-dark(#ffffffc7, #1e1e24b8);
     --sill-glass-solid: light-dark(#ffffff, #1e1e24);
     --sill-scrim: light-dark(#14142852, #00000094);
+    --sill-series-1: light-dark(#2c84f7, #3e90ff);
+    --sill-series-2: light-dark(#ea5100, #ff5b07);
+    --sill-series-3: light-dark(#009597, #00acae);
+    --sill-series-4: light-dark(#f0407f, #f84986);
+    --sill-series-5: light-dark(#916bff, #916bff);
     --sill-space-0: 0px;
     --sill-space-1: 4px;
     --sill-space-2: 8px;

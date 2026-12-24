@@ -24,6 +24,7 @@ if (!target) {
       need(`${m} control edge on ${s}`, on('lineStrong', b), b, 3);
       for (const n of names) { need(`${m} ${n} words on ${s}`, L[n][m === 'dark' ? 'inkDark' : 'inkLight'].$value.hex, b, 4.5); need(`${m} ${n} marks on ${s}`, L[n][m === 'dark' ? 'beam' : 'fillLight'].$value.hex, b, 3); }
     }
+    for (let i = 1; i < 6; i++) need(`${m} chart series ${i}`, hex('series' + i), hex('pane'), 3);
     need(`${m} solid button`, hex('onSolid'), hex('solid'), 7);
     // the button's label also has to survive the light on its lower edge (label sits above the lowest quarter, where the edge is at most 42 percent)
     for (const n of names) need(`${m} solid button lit by ${n}`, hex('onSolid'), over(L[n][m === 'dark' ? 'core' : 'bright'].$value.hex, 0.3, hex('solid')), 4.5);

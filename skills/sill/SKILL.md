@@ -20,12 +20,12 @@ Never use these words in copy a person reads. They are for us.
 
 Work in this order. Each step takes a line or two of thought, and skipping one shows.
 
-1. **The question.** Write the question the person has when they open this screen, in their words. "When do I have to leave?" A screen that answers two questions is two screens.
+1. **The question.** Write the question the person has when they open this screen, in their words. "When do I have to leave?" If the brief has several, the one they ask most is the readout, and the others become sections below it in the order they are asked. If two are asked equally often by different people, make two screens.
 2. **The answer.** Write it as one sentence with the facts marked. "Home by **6:40** if you leave in **10 minutes**." That is the readout. If one number is the whole answer, set it alone and large.
 3. **The light.** Decide what it measures here (table below). If nothing on the screen can be measured, the light rests on one pane at 0.45, or stays off. Decorating with it teaches people to ignore it.
 4. **The shape.** Stage, page or instrument (see Shapes).
 5. **The one action.** The solid button. Name it for what happens: "Leave now". Everything else is quiet, plain, or in a menu.
-6. **The states.** Before building, write one line each for: empty, loading, working, done, failed, offline, very long text, and nothing left to do.
+6. **The states.** Before building, write one line each for: empty, loading, working, done, failed, offline, very long text, and nothing left to do. Give each an address while you build, like `?state=empty`, so it can be seen and checked.
 7. **Build** from the closest example screen in `guide/screens/`, using only Sill parts and tokens.
 8. **Cut one thing.** There is always one: a caption repeating a title, an icon next to a word that needs none, a second button.
 9. **Check.** Run the gate and look at every screen (end of this file).
@@ -56,9 +56,15 @@ More, with worked choices for 20 kinds of app: `references/light.md`.
 - **Page.** A single column to read or work down, 640 wide at most. Lists, settings, articles, a conversation. `Page` / `ScrollView` / `.sill-page`.
 - **Instrument.** One fact, full screen or a card: a timer, the weather, a score. `Instrument` / `SillInstrument` / `.sill-instrument`.
 
-On wide screens a stage's card moves to the side and the bar runs the full width. A page stays narrow. Do not stretch either to fill the space.
+- **Desk.** A wide page, 1120 at most, for work that is mostly rows: invoices, orders, people. Readout, then one lit pane about what needs doing, then a line of filters, then the table. On a phone the table folds into a list by itself. `<Page wide>` / `.sill-page[data-wide]` / `NavigationSplitView`. Start from `guide/screens/desk.html`.
 
-The bar never scrolls away and what is on it never moves. Places to go on the left, the one action on the right, five things at most. On iOS use a native `TabView` for places: it moves to the side by itself on a folding iPhone and on iPad.
+On wide screens a stage's card moves to the side and the bar runs the full width. A page stays narrow; reading does not get better by being wider.
+
+The bar never scrolls away and what is on it never moves. Places to go on the left, the one action on the right, five things at most.
+
+Which button goes in the bar? If the main action is always the same (New trip), it goes in the bar. If it depends on what is on the screen (Remind Northwind), it goes in the pane it is about, and the bar holds only places. A single screen with no other places needs no bar, or a bar with one button: `<div class="sill-bar"><button class="sill-button" data-kind="solid">Mark as taken</button></div>`.
+
+Pages and toasts leave room for the bar by themselves. On iOS use a native `TabView` for places: it moves to the side by itself on a folding iPhone and on iPad.
 
 Recipes for common screens: `references/patterns.md`.
 
@@ -93,6 +99,7 @@ If you see one of these, you have drifted:
 ## Before you say it is done
 
 ```bash
+npm install                                # once, in the sill folder
 node tools/check.mjs path/to/your/code     # raw values, unlabeled controls, drift
 node tools/look.mjs http://localhost:3000  # opens it: dark, light, phone, laptop, large text, right to left
 ```
@@ -117,4 +124,5 @@ Say plainly what you did not check, such as a real device or VoiceOver by ear.
 - `references/words.md`: how the interface talks
 - `references/feel.md`: motion, haptics and sound
 - `references/platforms.md`: web and iOS specifics, browser support, fallbacks
+- `references/names.md`: every icon and object name
 - `references/why.md`: the evidence, what is a bet, what was tried and dropped

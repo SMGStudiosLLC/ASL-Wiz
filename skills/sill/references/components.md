@@ -25,11 +25,13 @@ SillPane { ... }   SillPane(level: 0.4, pulse: .work) { ... }.sillLight(.sky)
 <section class="sill-instrument" data-light="ember" style="--level: .6; --lean: .8"><i class="sill-grain"></i>...</section>
 ```
 
+**Page**: `<main class="sill-page">`, `data-wide` for a desk. **Stack**: `<div class="sill-stack" data-gap="2|4|6|8">`. **Line**: `<div class="sill-line" data-spread>`. **Tiles**: `<div class="sill-tiles" style="--tile: 240px">`.
+
 Do not put an instrument inside a pane, or a pane inside a pane. Use space, or a `well` background, to group inside one.
 
 ## Words and pictures
 
-**Readout**: `data-size` s, m (default), l, xl. Bold is a fact.
+**Readout**: `data-size` s, m (default), l, xl. Bold is a fact. With nothing bold, the whole sentence is the fact and shows bright. As the page's title, make it the heading: `<h1 class="sill-readout">`, `<Readout as="h1">`. If the readout already names the thing, the pane below does not repeat it.
 
 ```html
 <p class="sill-readout"><b>21°</b> now in <b>Baku</b></p>
@@ -128,27 +130,66 @@ List { NavigationLink { Trips() } label: { SillRow("Trips", detail: "Next: Frida
 
 Links and buttons get a chevron by themselves; `data-plain` removes it. `data-spaced` on the list makes each row its own pane, for a short list of big choices (`SillChoice` in SwiftUI). `<details class="sill-more">` opens in place.
 
-**Table**: `<div class="sill-table-wrap" tabindex="0"><table class="sill-table">`, `data-num` on number cells and their headers. SwiftUI: native `Table` on iPad, rows on iPhone.
+**Table**: for rows of figures. With `data-sort`, `sill.js` sorts it when a header is pressed, and a cell can carry its real value in `data-value`. `<Table>` in React sorts by itself. With `data-stack` each line becomes a small card on a phone: the first cell and the `data-main` cell on top, the rest below, named by `data-label`. Put a line of filters above it.
+
+```html
+<div class="sill-filters"><h2 class="sill-title-3">Who owes you</h2><button class="sill-chip" aria-pressed="false">Late only</button>
+  <div class="sill-field" data-quiet><label for="q">Find a client</label><input id="q" class="sill-input" type="search" placeholder="Find a client"></div></div>
+<div class="sill-table-wrap" data-stack tabindex="0" role="group" aria-label="Invoices"><table class="sill-table" data-sort>
+  <thead><tr><th>Client</th><th>Due</th><th data-num aria-sort="descending"><button class="sill-sort">Amount</button></th></tr></thead>
+  <tbody><tr><td>Northwind<small>Invoice 1042</small></td><td data-label="Due">Dec 3</td><td data-num data-main>$3,200</td></tr></tbody></table></div>
+```
+```tsx
+<Filters><h2 className="sill-title-3">Who owes you</h2><Chip pressed={late} onClick={toggle}>Late only</Chip><Field label="Find a client" hideLabel type="search" /></Filters>
+<Table label="Invoices" rows={rows} rowKey={r => r.id} initialSort={{ key: 'amount', down: true }}
+  columns={[{ key: 'client', label: 'Client' }, { key: 'due', label: 'Due', sort: byDue }, { key: 'amount', label: 'Amount', num: true, main: true, sort: byAmount, render: r => money(r.amount) }]}
+  actions={r => <Button size="s" onClick={() => remind(r)}>Remind</Button>} />
+```
+
+`data-dense` (`dense`) for many short lines. Add up in a `<tfoot>`. Past 100 lines, load more as the person scrolls; do not number pages. Late rows get a `Status`, not a colored row. SwiftUI: native `Table` on iPad and Mac, a `List` of `SillRow` on iPhone.
+
+**While a list loads**: `<div class="sill-list"><div class="sill-row" aria-busy="true"></div>...` with about as many rows as will arrive. `<ListLoading rows={4} />`. SwiftUI: `.redacted(reason: .placeholder)`.
 
 **Strip**: `<div class="sill-strip">` a sideways line that fades where there is more. Holds `sill-moment` columns for hours or days.
 
 ## Telling
 
-**Status**: icon, word and color. `<span class="sill-status" data-light="good"><svg data-icon="check-circle"></svg>Backed up</span>`, `<Status state="good">Backed up</Status>`, `SillStatus(.good, "Backed up")`. `data-boxed` for a pill.
+**Status**: icon, word and color. `<span class="sill-status" data-light="good"><svg data-icon="check-circle"></svg>Backed up</span>`, `<Status state="good">Backed up</Status>`, `SillStatus(.good, "Backed up")`. States: good, caution, alert, and info, which is gray because nothing is wrong. `data-light="moon"` in HTML. `data-boxed` for a pill.
 
-**Notice**: stays in the page until dealt with. `<Notice state="caution" title actions>`, `SillNotice(.caution, title:, message:) { Button... }`.
+**Notice**: stays in the page until dealt with.
 
-**Toast**: passes by, offers Undo. `toast('Trip archived', { action: 'Undo', onAction })`, `.sillToast($toast)` with `SillToast("Trip archived", action: "Undo") { }`. Never for an error someone has to act on.
+```html
+<div class="sill-notice" role="status" data-light="caution"><svg data-icon="warning"></svg><strong>Your card expires in March</strong><p>Add a new one so your trips keep going.</p><div class="sill-buttons"><button class="sill-button" data-size="s">Update card</button></div></div>
+```
+
+`<Notice state="caution" title actions>`, `SillNotice(.caution, title:, message:) { Button... }`.
+
+**Toast**: passes by, offers Undo. `toast('Trip archived', { icon: 'archive', action: 'Undo', onAction, light: 'good', time: 6000 })` from `sill.js` or `sill-ui`; everything but the words is optional, and it returns a function that closes it. SwiftUI: `.sillToast($toast)` with `SillToast("Trip archived", action: "Undo") { }`. Never for an error someone has to act on.
 
 **Progress**: `<progress class="sill-progress" value=".7">`, `<Progress value label note />`, `SillProgress(0.7)`. Leave out `value` when it is unknown. **Ring**: `<Ring value label>`, `SillRing(0.68) { Text("68%") }`.
 
+**Chart**: bars or a line, with the sentence it proves above it. In one series only the bar the sentence is about is lit (`lit`), the rest stay quiet. Up to five series take `series-1` to `series-5` in order and get names above. Reads out by pointer and arrow keys, and carries a hidden table.
+
+```html
+<p class="sill-readout" data-size="s">You drove <b>9.4 km</b> on <b>Friday</b></p>
+<div id="week"></div>
+<script type="module">import { chart } from './js/chart.js';
+chart(week, { type: 'bars', label: 'Kilometers per day', labels: days, values: km, lit: 4, unit: ' km' });</script>
+```
+```tsx
+<Chart type="line" label="Savings" labels={months} values={saved} target={{ name: 'Goal', value: 500 }} format={n => '$' + n} />
+```
+```swift
+SillBars([.init("Mon", 4.2), .init("Tue", 6.1)], lit: "Tue", unit: " km")
+```
+
 **Steps**: `<ol class="sill-steps"><li data-state="done|now|next|failed">`, `<Steps steps={[{ text, state, note }]} />`, `SillSteps([.init(id: 1, "Read your notes", .done, note: "2s")])`.
 
-**Empty**: `<Empty object="package" title action>`, `SillEmpty(.package, title:, message:) { Button... }`. **Badge**, **Avatar**, **Skeleton**, **Kbd** as named.
+**Empty**: `<div class="sill-empty"><span class="sill-object">...</span><h2 class="sill-title-3">Nothing on the way</h2><p>...</p><button ...></button></div>`, `<Empty object="package" title action>`, `SillEmpty(.package, title:, message:) { Button... }`. **Badge**, **Avatar**, **Skeleton**, **Kbd** as named.
 
 ## Over the page
 
-**Sheet**: a side task, dragged away or closed. `<dialog class="sill-sheet" closedby="any">` with a `sill-grab` and `sill-sheet-head`; open with `data-open="id"`. `<Sheet open onClose title>`. SwiftUI: native `.sheet` with detents.
+**Sheet**: a side task, dragged away or closed. `<dialog class="sill-sheet" closedby="any">` with `<span class="sill-grab" aria-hidden="true"></span><header class="sill-sheet-head"><h2 class="sill-title-2">Title</h2><button class="sill-button" data-icon data-size="s" data-close aria-label="Close">...</button></header>` first; open with `data-open="id"`. `<Sheet open onClose title>`. SwiftUI: native `.sheet` with detents.
 
 **Dialog**: one question that has no undo. `<dialog class="sill-dialog" data-must>`, `<Dialog must actions>`. SwiftUI: native `.alert` or `.confirmationDialog`. The safe choice gets the focus.
 

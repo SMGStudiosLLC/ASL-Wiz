@@ -32,7 +32,7 @@
   @starting-style { :is(.sill-dialog, .sill-sheet)[open]::backdrop { opacity: 0; } }
 
   /* ---- toast: rises from the sill, says one thing, offers one way back */
-  .sill-toasts { position: fixed; inset: auto 0 calc(20px + var(--sill-bar-space, 0px) + env(safe-area-inset-bottom)); margin: 0 auto; border: 0; padding: 0 16px; background: none; width: min(480px, 100%); display: grid; justify-items: center; gap: 8px; overflow: visible; pointer-events: none; }
+  .sill-toasts { position: fixed; inset: auto 0 calc(12px + var(--sill-bar-space, 8px) + env(safe-area-inset-bottom)); margin: 0 auto; border: 0; padding: 0 16px; background: none; width: min(480px, 100%); display: grid; justify-items: center; gap: 8px; overflow: visible; pointer-events: none; }
   .sill-toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 10px 8px 18px; border-radius: 28px; background: var(--sill-solid); color: var(--sill-on-solid); font: 500 1rem/1.35 var(--sill-font-text); box-shadow: 0 18px 44px -14px color-mix(in oklab, var(--light-beam) 70%, rgb(6 6 18 / 0.5)); transition: opacity 200ms ease, translate var(--sill-settle), scale var(--sill-settle); }
   .sill-toast > svg { width: 22px; height: 22px; margin-inline-start: -4px; }
   .sill-toast > span { padding-inline-end: 8px; }

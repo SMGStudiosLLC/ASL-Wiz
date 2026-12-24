@@ -143,6 +143,51 @@
         "alpha": 0.322,
         "hex": "#141428"
       }
+    },
+    "series1": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1725, 0.5176, 0.9686],
+        "alpha": 1,
+        "hex": "#2c84f7"
+      },
+      "$description": "First of five chart series, in fixed order. Safe side by side for color-blind viewers. A single series uses the light instead"
+    },
+    "series2": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9176, 0.3176, 0],
+        "alpha": 1,
+        "hex": "#ea5100"
+      },
+      "$description": "Chart series 2, always in this order"
+    },
+    "series3": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.5843, 0.5922],
+        "alpha": 1,
+        "hex": "#009597"
+      },
+      "$description": "Chart series 3, always in this order"
+    },
+    "series4": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9412, 0.251, 0.498],
+        "alpha": 1,
+        "hex": "#f0407f"
+      },
+      "$description": "Chart series 4, always in this order"
+    },
+    "series5": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5686, 0.4196, 1],
+        "alpha": 1,
+        "hex": "#916bff"
+      },
+      "$description": "Chart series 5, always in this order"
     }
   }
 }

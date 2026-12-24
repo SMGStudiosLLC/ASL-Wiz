@@ -28,7 +28,8 @@ export function appearance(mode) {
 }
 try { const m = localStorage.getItem('sill-appearance'); if (m) document.documentElement.dataset.appearance = m; } catch {}
 
-/** Say one thing. toast('Trip saved', { action: 'Undo', onAction }) */
+/** Say one thing. toast('Trip saved', { icon: 'check-circle', action: 'Undo', onAction }). Returns a function that closes it.
+ *  icon is a line icon's name (needs icons.js) or SVG markup. time is in milliseconds; leave it out and it lasts long enough to read twice. */
 let shelf;
 export function toast(message, { action, onAction, icon = '', light: color, time } = {}) {
   if (!shelf?.isConnected) { shelf = document.createElement('div'); shelf.className = 'sill-toasts'; shelf.setAttribute('role', 'status'); shelf.setAttribute('aria-live', 'polite'); shelf.popover = 'manual'; document.body.append(shelf); }
@@ -36,7 +37,7 @@ export function toast(message, { action, onAction, icon = '', light: color, time
   shelf.showPopover?.();
   while (shelf.children.length > 1) shelf.firstElementChild.remove();
   const t = document.createElement('div'); t.className = 'sill-toast'; if (color) t.dataset.light = color;
-  t.innerHTML = icon; const s = document.createElement('span'); s.textContent = message; t.append(s);
+  t.innerHTML = icon && !icon.includes('<') ? `<svg class="sill-icon" data-icon="${icon}"></svg>` : icon; const s = document.createElement('span'); s.textContent = message; t.append(s);
   const leave = () => { t.dataset.leaving = ''; setTimeout(() => { t.remove(); if (!shelf.children.length) shelf.hidePopover?.(); }, still() ? 160 : 260); };
   if (action) { const b = document.createElement('button'); b.type = 'button'; b.textContent = action; b.onclick = () => { onAction?.(); leave(); }; t.append(b); }
   shelf.append(t);
@@ -78,11 +79,22 @@ if (typeof document !== 'undefined' && !document._sill) {
     if (e.target.matches?.('dialog.sill-sheet, dialog.sill-dialog:not([data-must])') && !('closedBy' in HTMLDialogElement.prototype)) { const r = e.target.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) e.target.close(); }
     // choosing from a menu closes it
     const item = $(e.target, '.sill-menu > :is(button, a)'); if (item && !item.hasAttribute('data-stay')) item.parentElement.hidePopover?.();
+    // sorting, when a table asks for it: <table class="sill-table" data-sort> with <th><button class="sill-sort">Amount</button></th>
+    const th = $(e.target, '.sill-sort') && $(e.target, '.sill-table[data-sort] th'); if (th) sortBy(th);
     // tabs
     const tab = $(e.target, '[role="tab"]'); if (tab) selectTab(tab);
     // steppers: <div class="sill-stepper"><button data-step="-1"><output>1</output><button data-step="1">
     const st = $(e.target, '[data-step]'); if (st) { const w = $(st, '.sill-stepper'), out = w?.querySelector('output'); if (out) { const lo = +(w.dataset.min ?? -Infinity), hi = +(w.dataset.max ?? Infinity), v = Math.min(hi, Math.max(lo, +out.value + +st.dataset.step)); if (v !== +out.value) { out.value = v; w.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: v })); } w.querySelectorAll('[data-step]').forEach(b => (b.disabled = +b.dataset.step < 0 ? v <= lo : v >= hi)); } }
   });
+
+  /** Text sorts A to Z first, numbers largest first. A cell can carry its real value: <td data-value="2026-12-03">Dec 3</td> */
+  const sortBy = th => {
+    const table = $(th, 'table'), i = th.cellIndex, was = th.getAttribute('aria-sort'), num = th.hasAttribute('data-num'), down = was ? was === 'ascending' : num;
+    table.querySelectorAll('th[aria-sort]').forEach(h => h.removeAttribute('aria-sort')); th.setAttribute('aria-sort', down ? 'descending' : 'ascending');
+    const value = r => { const c = r.cells[i], v = c?.dataset.value ?? c?.textContent.trim() ?? ''; return num && !c?.dataset.value ? v.replace(/[^\d.-]/g, '') : v; };
+    const order = (a, b) => { const x = value(a), y = value(b), d = x !== '' && y !== '' && !isNaN(x) && !isNaN(y) ? x - y : x.localeCompare(y, undefined, { numeric: true }); return down ? -d : d; };
+    for (const body of table.tBodies) body.append(...[...body.rows].sort(order));
+  };
 
   const selectTab = tab => { const list = $(tab, '[role="tablist"]'); if (!list || tab.getAttribute('aria-selected') === 'true') return; list.querySelectorAll('[role="tab"]').forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; const p = document.getElementById(t.getAttribute('aria-controls')); if (p) p.hidden = !on; }); tab.dispatchEvent(new CustomEvent('sill:select', { bubbles: true })); };
 

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 <title>Drive</title>
 <link rel="stylesheet" href="../css/sill.css">
 <style>
@@ -25,7 +26,7 @@
 </head>
 <body data-light="ember">
 <main class="sill-stage">
-  <div class="sill-canvas"><svg class="map" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map with your route"><g id="world"></g>
+  <div class="sill-canvas"><svg class="map" role="img" aria-label="Map with your route"><g id="world"></g>
     <g id="car" filter="drop-shadow(0 0 12px var(--light-beam))"><path d="M0-27 23 21 0 12-23 21z" fill="var(--light-core)" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g></svg></div>
   <div class="sill-over">
     <section class="sill-instrument" id="card" aria-live="off"><i class="sill-grain"></i>
@@ -48,17 +49,19 @@ let d = 'M' + legs[0]; const turns = [];
 for (let i = 1; i < legs.length - 1; i++) { const [a, b, c] = [legs[i - 1], legs[i], legs[i + 1]], u = [Math.sign(a[0] - b[0]), Math.sign(a[1] - b[1])], v = [Math.sign(c[0] - b[0]), Math.sign(c[1] - b[1])]; d += ` L${b[0] + u[0] * R},${b[1] + u[1] * R} Q${b} ${b[0] + v[0] * R},${b[1] + v[1] * R}`; turns.push({ side: Math.sign(-u[0] * v[1] + u[1] * v[0]) }); }
 d += ' L' + legs.at(-1);
 const w = $('world'); let html = '';
-for (let y = 200; y > -3200; y -= 184) for (let x = -920; x < 1100; x += 184) { const h = Math.abs(Math.sin(x * 12.9 + y * 78.2)) ; html += `<rect class="${h > 0.93 ? 'park' : h > 0.88 ? 'water' : 'block'}" x="${x + 14}" y="${y + 14}" width="156" height="156" rx="26"/>`; }
+for (let y = 752; y > -3700; y -= 184) for (let x = -1656; x < 2024; x += 184) { const h = Math.abs(Math.sin(x * 12.9 + y * 78.2)) ; html += `<rect class="${h > 0.93 ? 'park' : h > 0.88 ? 'water' : 'block'}" x="${x + 14}" y="${y + 14}" width="156" height="156" rx="26"/>`; }
 w.innerHTML = html;
 w.append(el('path', { d, class: 'edge', 'stroke-width': 98 }), el('path', { d, class: 'road', 'stroke-width': 94 }));
 const past = el('path', { d, class: 'route done' }), route = el('path', { d, class: 'route' }); w.append(past, route);
 const L = route.getTotalLength(); let at = 0; { let len = 0; for (let i = 0; i < turns.length; i++) { len += Math.hypot(legs[i + 1][0] - legs[i][0], legs[i + 1][1] - legs[i][1]) - (i ? 2 * R : R); turns[i].start = len; len += R * 1.623; turns[i].end = len; turns[i].name = names[i % names.length]; } }
 let s = 270, ang = 0, shown = -1;
+let cx = 196, cy = 560; const map = document.querySelector('.map');
+const fit = () => { const W = innerWidth, H = innerHeight; map.setAttribute('viewBox', `0 0 ${W} ${H}`); cx = W >= 860 ? (W + 420) / 2 : W / 2; cy = H * 0.66; }; fit(); addEventListener('resize', () => { fit(); if (still) draw(0); });
 function draw(dt) {
   s += 62 * dt; if (s > L - 420) { s = 40; ang = 0; }
   const p = route.getPointAtLength(s), q = route.getPointAtLength(s + 34), aim = Math.atan2(q.x - p.x, -(q.y - p.y)) * 180 / Math.PI; ang += (aim - ang) * Math.min(1, dt * 5 || 1);
-  w.setAttribute('transform', `translate(196 560) scale(1.16) rotate(${-ang}) translate(${-p.x} ${-p.y})`);
-  $('car').setAttribute('transform', `translate(196 560) rotate(${aim - ang})`);
+  w.setAttribute('transform', `translate(${cx} ${cy}) scale(1.16) rotate(${-ang}) translate(${-p.x} ${-p.y})`);
+  $('car').setAttribute('transform', `translate(${cx} ${cy}) rotate(${aim - ang})`);
   route.setAttribute('stroke-dasharray', `0 ${s} ${L}`);
   const i = turns.findIndex(t => s < t.end), t = turns[i]; if (!t) return;
   const left = Math.max(0, t.start - s), near = 1 - Math.min(1, left / 520);

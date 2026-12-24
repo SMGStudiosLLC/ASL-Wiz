@@ -1,14 +1,15 @@
 @layer sill.components {
   /* ---- readout: say it as a sentence. <b> marks the facts, the rest is glue. */
-  .sill-readout { font: var(--sill-type-readout-m); letter-spacing: var(--sill-track-readout-m); color: var(--sill-ink-glue); text-wrap: balance; }
+  .sill-readout { font: var(--sill-type-readout-m); letter-spacing: var(--sill-track-readout-m); color: var(--sill-ink-glue); text-wrap: balance; overflow-wrap: break-word; min-width: 0; font-size: min(2.5rem, 13vw); }
+  .sill-readout:not(:has(b)) { color: var(--sill-ink); }   /* nothing marked: the whole sentence is the fact */
   .sill-readout > b, .sill-readout > span > b { font-weight: inherit; color: var(--sill-ink); }
   .sill-readout > svg, .sill-readout b > svg { display: inline-block; width: 0.98em; height: 0.98em; vertical-align: -0.14em; margin-inline-end: 0.12em; }
-  .sill-readout[data-size="s"] { font-size: 1.5rem; line-height: 1.24; letter-spacing: -0.015em; }
+  .sill-readout[data-size="s"] { font-size: min(1.5rem, 9vw); line-height: 1.24; letter-spacing: -0.015em; }
   .sill-readout[data-size="l"] { font: 400 clamp(2.75rem, 11cqi, 4rem)/1.04 var(--sill-font-display); letter-spacing: -0.03em; }
   .sill-readout[data-size="xl"] { font: 300 clamp(4.5rem, 24cqi, 6.5rem)/0.94 var(--sill-font-display); letter-spacing: -0.04em; color: var(--sill-ink); }
   /* while it loads, the words are bars of the same length, so nothing jumps */
   .sill-readout[aria-busy="true"] { color: transparent; pointer-events: none; }
-  .sill-readout[aria-busy="true"] > span { --_c: color-mix(in oklab, var(--sill-ink) 13%, var(--sill-pane)); --_h: 0.74em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: radial-gradient(circle at 100% 50%, var(--_c) calc(var(--_h) / 2 - 0.5px), transparent calc(var(--_h) / 2)) left center / calc(var(--_h) / 2) var(--_h) no-repeat, radial-gradient(circle at 0 50%, var(--_c) calc(var(--_h) / 2 - 0.5px), transparent calc(var(--_h) / 2)) right center / calc(var(--_h) / 2) var(--_h) no-repeat, linear-gradient(var(--_c) 0 0) center / calc(100% - var(--_h) + 1px) var(--_h) no-repeat; }
+  .sill-readout[aria-busy="true"] > span { --_c: color-mix(in oklab, var(--sill-ink) 13%, var(--sill-pane)); --_h: 0.74em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: radial-gradient(circle at 100% 50%, var(--_c) calc(var(--_h) / 2 - 0.5px), transparent calc(var(--_h) / 2)) left center / calc(var(--_h) / 2) var(--_h) no-repeat, radial-gradient(circle at 0 50%, var(--_c) calc(var(--_h) / 2 - 0.5px), transparent calc(var(--_h) / 2)) right center / calc(var(--_h) / 2) var(--_h) no-repeat, linear-gradient(var(--_c) 0 0) center / calc(100% - var(--_h) + 4px) var(--_h) no-repeat; }
   .sill-readout[aria-busy="true"] :is(b, svg) { color: transparent; }
   .sill-numeral { font-family: var(--sill-font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   .sill-overline { font: var(--sill-type-caption); letter-spacing: 0.02em; color: var(--sill-ink-soft); }
@@ -33,13 +34,13 @@
   .sill-row > svg:first-child, .sill-row > .sill-icon:first-child { width: 28px; height: 28px; padding: 2px; color: var(--sill-ink-soft); }
   .sill-row > .sill-object { --_s: 28px; }
   .sill-row:has(> :is(svg, .sill-object, .sill-avatar):first-child) { --_lead: 42px; }
-  .sill-row + .sill-row::before, li + li > .sill-row::before, * + .sill-more > .sill-row::before { content: ""; position: absolute; top: 0; left: calc(20px + var(--_lead)); right: 0; height: 1px; background: var(--sill-line); }
+  .sill-row + .sill-row::before, li + li > .sill-row::before, * + .sill-more > .sill-row::before { content: ""; position: absolute; top: 0; inset-inline: calc(20px + var(--_lead)) 0; height: 1px; background: var(--sill-line); }
   .sill-row > .sill-row-text { flex: 1; min-width: 0; display: grid; gap: 1px; overflow-wrap: anywhere; }
   .sill-row-text > small { font: var(--sill-type-small); font-size: 0.875rem; color: var(--sill-ink-soft); }
   .sill-row > .sill-row-value { color: var(--sill-ink-soft); margin-inline-start: auto; text-align: end; font-variant-numeric: tabular-nums; }
   .sill-row > .sill-row-value[data-action] { color: var(--light-ink); font-weight: 500; }
   :is(a, button, label).sill-row { cursor: pointer; }
-  :is(a, button).sill-row:not([data-plain])::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline: 0 2px; border: solid var(--sill-ink-faint); border-width: 2px 2px 0 0; border-radius: 1.5px; rotate: 45deg; }
+  :is(a, button).sill-row:not([data-plain])::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline: 0 2px; border: solid var(--sill-ink-faint); border-width: 2px 2px 0 0; border-radius: 1.5px; rotate: calc(var(--_dir) * 90deg - 45deg); }
   @media (hover: hover) { :is(a, button, label).sill-row:hover { background: var(--sill-well); } }
   :is(a, button, label).sill-row:active { background: var(--sill-well-hover); }
   .sill-row:focus-visible { outline-offset: -4px; border-radius: 20px; }
@@ -58,9 +59,10 @@
   .sill-stat > .sill-stat-note { font: var(--sill-type-small); color: var(--sill-ink-soft); }
 
   /* ---- status: icon, word, light. Never the light alone. */
-  .sill-status { display: inline-flex; align-items: center; gap: 7px; font: 500 0.9375rem/1.35 var(--sill-font-text); color: var(--light-ink); }
-  .sill-status > svg { width: 19px; height: 19px; }
-  .sill-status[data-boxed] { min-height: 30px; padding: 0 12px 0 9px; border-radius: 99px; background: color-mix(in oklab, var(--light-beam) 14%, var(--sill-pane)); }
+  .sill-status { display: inline-flex; align-items: baseline; gap: 7px; font: 500 0.9375rem/1.35 var(--sill-font-text); color: var(--light-ink); }
+  .sill-status > svg { width: 19px; height: 19px; align-self: center; }
+  .sill-status[data-light="moon"] { color: var(--sill-ink-soft); }
+  .sill-status[data-boxed] { align-items: center; min-height: 30px; padding: 0 12px 0 9px; border-radius: 99px; background: color-mix(in oklab, var(--light-beam) 14%, var(--sill-pane)); }
   .sill-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 99px; background: var(--sill-solid); color: var(--sill-on-solid); font: 600 0.8125rem/1 var(--sill-font-text); font-variant-numeric: tabular-nums; }
 
   /* ---- notice: something the person should know, in the flow of the page */
@@ -83,6 +85,22 @@
   .sill-ring circle { fill: none; stroke-width: 7; stroke: var(--sill-well-hover); }
   .sill-ring circle + circle { stroke: var(--light-fill); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--v) * 100); transition: stroke-dashoffset var(--sill-settle); filter: drop-shadow(0 0 4px color-mix(in oklab, var(--light-beam) 65%, transparent)); }
 
+  /* ---- chart: see web/js/chart.js */
+  .sill-chart { display: grid; gap: 12px; min-width: 0; }
+  .sill-chart-plot { position: relative; padding-top: 34px; border-radius: 12px; touch-action: pan-y; }
+  .sill-chart svg { display: block; overflow: visible; font: 500 0.75rem/1 var(--sill-font-text); font-variant-numeric: tabular-nums; }
+  .sill-chart text { fill: var(--sill-ink-soft); } .sill-chart text.on { fill: var(--sill-ink); font-weight: 600; }
+  .sill-chart .grid { stroke: var(--sill-line); } .sill-chart .base { stroke: var(--sill-line-strong); }
+  .sill-chart .bar { fill: var(--c); transition: opacity 120ms ease; } .sill-chart .bar:not(.quiet) { filter: drop-shadow(0 0 7px color-mix(in oklab, var(--c) 45%, transparent)); }
+  .sill-chart .bar.quiet { fill: color-mix(in oklab, var(--sill-ink) 30%, transparent); } .sill-chart .bar.dim { opacity: 0.45; }
+  .sill-chart .line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .sill-chart .wash { fill: var(--c); opacity: 0.11; } .sill-chart .dot { fill: var(--c); stroke: var(--sill-pane); stroke-width: 2; }
+  .sill-chart .cross { stroke: var(--sill-ink-faint); } .sill-chart .target { stroke: var(--sill-ink-soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .sill-chart-tip { position: absolute; left: 0; top: 0; display: flex; gap: 10px; align-items: baseline; padding: 5px 12px; border-radius: 99px; background: var(--sill-solid); color: var(--sill-on-solid); font: 600 0.875rem/1.4 var(--sill-font-text); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+  .sill-chart-tip > small { font: inherit; font-weight: 500; opacity: 0.72; }
+  .sill-chart-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font: var(--sill-type-caption); color: var(--sill-ink-soft); }
+  .sill-chart-key > span { display: inline-flex; align-items: center; gap: 7px; } .sill-chart-key > span::before, .sill-chart-tip > span[style]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-inline-end: 6px; } .sill-chart-key > span::before { margin: 0; }
+
   /* ---- strip: a line of small things that runs past the edge */
   .sill-strip { display: flex; gap: var(--sill-space-6); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; padding-block: 4px; mask: linear-gradient(to right, transparent, #000 var(--_l, 0px), #000 calc(100% - var(--_r, 40px)), transparent); }
   .sill-strip::-webkit-scrollbar { display: none; }
@@ -99,6 +117,38 @@
   .sill-table tbody tr { border-top: 1px solid var(--sill-line); }
   .sill-table :is([data-num], .sill-num) { text-align: end; font-variant-numeric: tabular-nums; }
   @media (hover: hover) { .sill-table tbody tr:hover { background: var(--sill-well); } }
+
+  .sill-table tfoot tr { border-top: 1px solid var(--sill-line-strong); font-weight: 600; }
+  .sill-table[data-dense] :is(th, td) { padding-block: 8px; }
+  .sill-table td > small { display: block; font: var(--sill-type-caption); color: var(--sill-ink-soft); }
+  .sill-table td > .sill-buttons { flex-wrap: nowrap; justify-content: flex-end; gap: var(--sill-space-2); margin-block: -6px; }
+  .sill-table .sill-button { white-space: nowrap; max-width: none; }
+  .sill-table td > .sill-buttons > .sill-button[data-kind="plain"]:last-child { margin-inline-end: -16px; }   /* its words line up with the figures, not its hidden edge */
+  /* a header you can sort by: <th aria-sort="descending"><button class="sill-sort">Amount</button></th> */
+  .sill-sort { display: inline-flex; align-items: baseline; gap: 6px; padding: 12px 8px; margin: -12px -8px; color: inherit; font: inherit; }
+  [data-num] > .sill-sort { flex-direction: row-reverse; }   /* the arrow stays on the inside, so figures and header end on one line */
+  .sill-sort::after { content: ""; align-self: center; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.75px 1.75px 0; border-radius: 1px; rotate: 45deg; translate: 0 -2px; opacity: 0; transition: rotate var(--sill-quick), opacity 120ms; }
+  @media (hover: hover) { .sill-sort:hover { color: var(--sill-ink); } .sill-sort:hover::after { opacity: 0.45; } }
+  [aria-sort="ascending"] > .sill-sort, [aria-sort="descending"] > .sill-sort { color: var(--sill-ink); }
+  [aria-sort="ascending"] > .sill-sort::after { opacity: 1; rotate: 225deg; translate: 0 2px; } [aria-sort="descending"] > .sill-sort::after { opacity: 1; }
+  /* on a narrow screen each line becomes a small card: name and figure on top, the rest below, by data-label */
+  .sill-table-wrap[data-stack] { container-type: inline-size; }
+  @container (max-width: 620px) {
+    .sill-table-wrap[data-stack] > .sill-table, .sill-table-wrap[data-stack] :is(tbody, tfoot) { display: block; }
+    .sill-table-wrap[data-stack] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sill-table-wrap[data-stack] tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 20px; }
+    .sill-table-wrap[data-stack] tr::before { content: ""; order: 1; flex: 0 0 100%; margin-top: -4px; }   /* the end of the top line */
+    .sill-table-wrap[data-stack] :is(td, th) { order: 2; padding: 0; white-space: normal; text-align: start; color: var(--sill-ink-soft); }
+    .sill-table-wrap[data-stack] tr > :first-child { order: 0; flex: 1 1 50%; min-width: 0; font: var(--sill-type-label); color: var(--sill-ink); }
+    .sill-table-wrap[data-stack] tr > [data-main] { order: 0; flex: none; font: var(--sill-type-label); color: var(--sill-ink); text-align: end; }
+    .sill-table-wrap[data-stack] td[data-label]:not(:first-child, [data-main])::before { content: attr(data-label) " "; color: var(--sill-ink-faint); }
+    .sill-table-wrap[data-stack] td:has(> .sill-buttons) { margin-inline-start: auto; align-self: center; }
+    .sill-table-wrap[data-stack] td > .sill-buttons > .sill-button[data-kind="plain"]:first-child { margin-inline-start: -16px; }
+  }
+  /* what sits above a list: a title, filters, a search field, all on one baseline */
+  .sill-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sill-space-3); }
+  .sill-filters > :is(h2, .sill-title-3) { margin-inline-end: auto; }
+  .sill-filters > .sill-field { flex: 0 1 260px; }
 
   /* ---- people */
   .sill-avatar { position: relative; display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: clip; background: linear-gradient(to top, var(--light-bright), var(--light-body) 40%, var(--light-shade)); color: #fff; font: 600 0.9375rem/1 var(--sill-font-text); }
@@ -126,6 +176,8 @@
   .sill-empty > p { max-width: 36ch; color: var(--sill-ink-soft); text-wrap: balance; }
   .sill-empty > .sill-button { margin-top: 16px; }
 
+  .sill-row[aria-busy="true"]::after { content: ""; height: 0.8em; width: var(--w, 46%); border-radius: 1em; background: color-mix(in oklab, var(--sill-ink) 12%, var(--sill-pane)); }
+  .sill-row[aria-busy="true"]:nth-child(3n + 2) { --w: 62%; } .sill-row[aria-busy="true"]:nth-child(3n) { --w: 34%; }
   .sill-skeleton { display: block; height: 1em; border-radius: 0.6em; background: var(--sill-well-hover); }
   .sill-divider { height: 1px; border: 0; margin: 0; background: var(--sill-line); }
   .sill-kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 7px; background: var(--sill-well); font: 500 0.8125rem/1 var(--sill-font-text); color: var(--sill-ink-soft); }

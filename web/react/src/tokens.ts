@@ -64,6 +64,26 @@ export const tokens = {
     "scrim": {
       "light": "#14142852",
       "dark": "#00000094"
+    },
+    "series1": {
+      "light": "#2c84f7",
+      "dark": "#3e90ff"
+    },
+    "series2": {
+      "light": "#ea5100",
+      "dark": "#ff5b07"
+    },
+    "series3": {
+      "light": "#009597",
+      "dark": "#00acae"
+    },
+    "series4": {
+      "light": "#f0407f",
+      "dark": "#f84986"
+    },
+    "series5": {
+      "light": "#916bff",
+      "dark": "#916bff"
     }
   },
   "light": {

@@ -188,6 +188,7 @@ struct ControlsScreen: View {
                     }
                 }
                 HStack(spacing: 20) { SillRing(value) { Text(value, format: .percent.precision(.fractionLength(0))).font(.subheadline.weight(.medium)) }; SillStat("This week", value: "42.6 km", note: "6 more than last week") }
+                SillPane { VStack(alignment: .leading, spacing: 18) { SillReadout("You drove **9.4 km** on **Friday**", type: .title3); SillBars([.init("Mon", 4.2), .init("Tue", 6.1), .init("Wed", 3.3), .init("Thu", 5.8), .init("Fri", 9.4), .init("Sat", 2.1), .init("Sun", 1.2)], lit: "Fri", unit: " km") } }
                 VStack(alignment: .leading, spacing: 10) { SillStatus(.good, "Backed up"); SillStatus(.caution, "Low battery", boxed: true); SillStatus(.alert, "Offline", boxed: true) }
                 ScrollView(.horizontal) { HStack(spacing: 14) { ForEach(SillLight.all) { l in SillInstrument(level: 0.6, padding: 14) { Text(l.id).font(.subheadline.weight(.medium)).foregroundStyle(.white).frame(width: 76, height: 110, alignment: .topLeading) }.sillLight(l).fixedSize() } }.padding(.vertical, 30) }.scrollIndicators(.hidden).scrollClipDisabled()
                 SillEmpty(.package, title: "Nothing on the way", message: "Orders show up here the moment a shop sends them.") { Button("Track a parcel") {}.buttonStyle(.sillSolid) }

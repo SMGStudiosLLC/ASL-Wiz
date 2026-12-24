@@ -25,7 +25,7 @@ extension SillStatus.State {
         case .good: .good
         case .caution: .caution
         case .alert: .alert
-        case .info: home
+        case .info: .moon
         }
     }
     var icon: SillIcon {

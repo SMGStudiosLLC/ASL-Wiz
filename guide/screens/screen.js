@@ -2,6 +2,7 @@
 import '../js/icons.js';
 export * from '../js/sill.js';
 const look = () => { const h = location.hash.slice(1); if (h === 'dark' || h === 'light') document.documentElement.dataset.appearance = h; };
+if (self !== top) document.documentElement.style.scrollbarWidth = 'none';
 look(); addEventListener('hashchange', look);
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Run only while the screen can be seen. */
