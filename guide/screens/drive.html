@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drive</title>
+<link rel="stylesheet" href="../css/sill.css">
+<style>
+  .sill-stage { align-items: start; }
+  .sill-over { margin-top: max(56px, env(safe-area-inset-top)) !important; overflow: visible !important; }
+  @container (min-width: 860px) { .sill-over { margin-top: 20px !important; } }
+  svg.map { width: 100%; height: 100%; }
+  .block { fill: var(--sill-pane); } .water { fill: light-dark(#d5e2f1, #10161f); } .park { fill: light-dark(#dcebdc, #111a14); }
+  .road { fill: none; stroke: light-dark(#fff, #26262d); stroke-linejoin: round; stroke-linecap: round; }
+  .edge { fill: none; stroke: light-dark(#cfd4de, #3a3a43); stroke-linejoin: round; stroke-linecap: round; }
+  .route { fill: none; stroke: var(--light-beam); stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 9px var(--light-beam)); }
+  .done { stroke-opacity: 0.28; filter: none; }
+  .turn { display: grid; grid-template-columns: 68px 1fr; gap: 18px; align-items: center; }
+  .turn > span { width: 68px; height: 68px; display: grid; place-items: center; border-radius: 22px; background: rgb(255 255 255 / 0.12); }
+  .turn > span svg { width: 40px; height: 40px; stroke-width: 2.3; }
+  .eta { display: grid; padding: 0 20px 0 6px; line-height: 1.2; } .eta b { font-variant-numeric: tabular-nums; } .eta small { font: var(--sill-type-caption); color: var(--sill-ink-soft); white-space: nowrap; }
+  .sill-instrument { padding: 22px 24px 26px; }
+</style>
+</head>
+<body data-light="ember">
+<main class="sill-stage">
+  <div class="sill-canvas"><svg class="map" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map with your route"><g id="world"></g>
+    <g id="car" filter="drop-shadow(0 0 12px var(--light-beam))"><path d="M0-27 23 21 0 12-23 21z" fill="var(--light-core)" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g></svg></div>
+  <div class="sill-over">
+    <section class="sill-instrument" id="card" aria-live="off"><i class="sill-grain"></i>
+      <div class="turn"><span><svg data-icon="turn-right" id="arrow"></svg></span>
+        <div><div class="sill-overline" id="say">Turn right onto</div><h1 class="sill-title-2" id="street">Sunset Blvd</h1>
+          <div class="sill-progress-line" style="margin-top:10px"><progress class="sill-progress" id="bar" max="1" value="0.4" aria-label="Distance to the turn"></progress><span id="dist">350 m</span></div></div></div>
+    </section>
+  </div>
+  <div class="sill-bar"><div class="sill-bar-part sill-glass"><button class="sill-button" data-kind="plain" data-icon aria-label="Search along the way"><svg data-icon="search"></svg></button><div class="eta"><b id="eta">6:40</b><small>18 min, 7 km</small></div><button class="sill-button" data-kind="plain" data-icon aria-label="Voice guidance" aria-pressed="true"><svg data-icon="volume"></svg></button></div>
+    <button class="sill-button" data-kind="solid">End trip</button></div>
+</main>
+<script type="module">
+import { light, still, whileVisible } from './screen.js';
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+// a loop of streets, 1 unit = 1 meter on screen
+const legs = [[0, 0], [0, -620], [420, -620], [420, -1180], [-160, -1180], [-160, -1720], [330, -1720], [330, -2300], [0, -2300], [0, -2900]];
+const names = ['Sunset Blvd', 'Alder Street', 'Ocean Avenue', 'Mill Road', 'Pine Street', 'Harbor Drive', 'Fifth Avenue', 'Grand Avenue'];
+const R = 64, el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+let d = 'M' + legs[0]; const turns = [];
+for (let i = 1; i < legs.length - 1; i++) { const [a, b, c] = [legs[i - 1], legs[i], legs[i + 1]], u = [Math.sign(a[0] - b[0]), Math.sign(a[1] - b[1])], v = [Math.sign(c[0] - b[0]), Math.sign(c[1] - b[1])]; d += ` L${b[0] + u[0] * R},${b[1] + u[1] * R} Q${b} ${b[0] + v[0] * R},${b[1] + v[1] * R}`; turns.push({ side: Math.sign(-u[0] * v[1] + u[1] * v[0]) }); }
+d += ' L' + legs.at(-1);
+const w = $('world'); let html = '';
+for (let y = 200; y > -3200; y -= 184) for (let x = -920; x < 1100; x += 184) { const h = Math.abs(Math.sin(x * 12.9 + y * 78.2)) ; html += `<rect class="${h > 0.93 ? 'park' : h > 0.88 ? 'water' : 'block'}" x="${x + 14}" y="${y + 14}" width="156" height="156" rx="26"/>`; }
+w.innerHTML = html;
+w.append(el('path', { d, class: 'edge', 'stroke-width': 98 }), el('path', { d, class: 'road', 'stroke-width': 94 }));
+const past = el('path', { d, class: 'route done' }), route = el('path', { d, class: 'route' }); w.append(past, route);
+const L = route.getTotalLength(); let at = 0; { let len = 0; for (let i = 0; i < turns.length; i++) { len += Math.hypot(legs[i + 1][0] - legs[i][0], legs[i + 1][1] - legs[i][1]) - (i ? 2 * R : R); turns[i].start = len; len += R * 1.623; turns[i].end = len; turns[i].name = names[i % names.length]; } }
+let s = 270, ang = 0, shown = -1;
+function draw(dt) {
+  s += 62 * dt; if (s > L - 420) { s = 40; ang = 0; }
+  const p = route.getPointAtLength(s), q = route.getPointAtLength(s + 34), aim = Math.atan2(q.x - p.x, -(q.y - p.y)) * 180 / Math.PI; ang += (aim - ang) * Math.min(1, dt * 5 || 1);
+  w.setAttribute('transform', `translate(196 560) scale(1.16) rotate(${-ang}) translate(${-p.x} ${-p.y})`);
+  $('car').setAttribute('transform', `translate(196 560) rotate(${aim - ang})`);
+  route.setAttribute('stroke-dasharray', `0 ${s} ${L}`);
+  const i = turns.findIndex(t => s < t.end), t = turns[i]; if (!t) return;
+  const left = Math.max(0, t.start - s), near = 1 - Math.min(1, left / 520);
+  if (i !== shown) { shown = i; $('street').textContent = t.name; $('say').textContent = `Turn ${t.side > 0 ? 'right' : 'left'} onto`; $('arrow').dataset.icon = t.side > 0 ? 'turn-right' : 'turn-left'; light($('card'), { pulse: 'notice' }); }
+  const m = left > 100 ? Math.round(left / 50) * 50 : Math.round(left / 10) * 10; $('dist').textContent = left < 6 ? 'Now' : m + ' m'; $('bar').value = near;
+  light($('card'), { level: 0.26 + near * 0.5, lean: t.side * near * 0.95 });
+}
+draw(0); if (!still) whileVisible(draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today</title>
+<link rel="stylesheet" href="../css/sill.css">
+<style>
+  .sill-page { gap: 28px; padding-top: max(64px, env(safe-area-inset-top)); width: min(100% - 32px, 560px); padding-bottom: 150px; }
+  .work { display: grid; gap: 14px; }
+  .sill-list-title { padding-inline: 6px; }
+</style>
+</head>
+<body data-light="ember">
+<main class="sill-page">
+  <h1 class="sill-readout" style="font-size:2rem">Good morning, <b>Ana</b>. Dinner is at <b>7:30</b> and you still need <b>a table</b>.</h1>
+  <section class="sill-pane work" data-lit data-light="iris" data-pulse="work" id="job" style="--level:.4">
+    <h2 class="sill-title-3" id="title">Finding a table for four</h2>
+    <ol class="sill-steps" id="steps"></ol>
+    <div class="sill-buttons"><button class="sill-button" data-size="s" id="take">Take over</button><button class="sill-button" data-size="s" data-kind="plain" id="stop">Stop</button></div>
+  </section>
+  <section><h2 class="sill-list-title">You could also</h2>
+    <div class="sill-list" data-spaced id="ideas">
+      <button class="sill-row" data-plain data-say="Birthdays are on your Sunday list"><span class="sill-object" style="--_s:32px;--glow:url('../objects/gift.glow.webp')"><img src="../objects/gift.webp" alt=""></span><span class="sill-row-text">Plan ahead for birthdays</span></button>
+      <button class="sill-row" data-plain data-say="Watching for concerts near you"><span class="sill-object" style="--_s:32px;--glow:url('../objects/ticket.glow.webp')"><img src="../objects/ticket.webp" alt=""></span><span class="sill-row-text">Find concerts I would love</span></button>
+      <button class="sill-row" data-plain data-say="First lesson is tomorrow at 8"><span class="sill-object" style="--_s:32px;--glow:url('../objects/chat.glow.webp')"><img src="../objects/chat.webp" alt=""></span><span class="sill-row-text">Help me learn a language</span></button>
+      <button class="sill-row" data-plain data-say="Budget starts on the 1st"><span class="sill-object" style="--_s:32px;--glow:url('../objects/chart.glow.webp')"><img src="../objects/chart.webp" alt=""></span><span class="sill-row-text">Set up my monthly budget</span></button>
+    </div></section>
+</main>
+<div class="sill-bar"><form class="sill-prompt sill-glass" id="ask"><button type="button" class="sill-button" data-kind="plain" data-icon aria-label="Add a file"><svg data-icon="plus"></svg></button><textarea rows="1" placeholder="Ask or describe anything" aria-label="Ask or describe anything"></textarea><button class="sill-button" data-kind="solid" data-icon aria-label="Send"><svg data-icon="arrow-up"></svg></button></form></div>
+<script type="module">
+import { light, toast, still } from './screen.js';
+import { icon } from '../js/icons.js';
+const $ = id => document.getElementById(id), job = $('job');
+const plan = ['Read your notes about dinner', 'Checked who eats what', 'Calling Lupa on 5th', 'Send everyone the address'], took = ['2s', '1s', '24s', '1s'];
+let now = 2, timer;
+const draw = () => { $('steps').innerHTML = plan.map((p, i) => i < now ? `<li data-state="done">${icon('check')}<span>${i === 2 ? 'Booked Lupa on 5th for 7:30' : i === 3 ? 'Sent everyone the address' : p}</span><time>${took[i]}</time></li>` : i === now ? `<li data-state="now" aria-current="step"><span>${p}</span></li>` : `<li>${icon('clock')}<span>${p}</span></li>`).join(''); };
+const go = () => { now++; draw(); light(job, { level: 0.4 + now * 0.06 }); if (now === plan.length) { $('title').textContent = 'You have a table at Lupa, 7:30'; light(job, { color: 'good', level: 0.6, pulse: 'notice' }); $('take').textContent = 'Directions'; $('stop').textContent = 'Undo'; } else timer = setTimeout(go, 2600); };
+draw(); timer = setTimeout(go, still ? 9000 : 6500);
+$('stop').onclick = () => { clearTimeout(timer); if (now === plan.length) { now = 2; $('title').textContent = 'Finding a table for four'; $('take').textContent = 'Take over'; $('stop').textContent = 'Stop'; light(job, { color: 'iris', level: 0.4, pulse: 'work' }); draw(); timer = setTimeout(go, 5000); toast('Booking canceled'); } else { light(job, { level: 0.1, pulse: 'rest' }); $('title').textContent = 'Stopped. Nothing was booked.'; } };
+$('ideas').onclick = e => { const b = e.target.closest('[data-say]'); if (b) toast(b.dataset.say, { icon: icon('check-circle'), action: 'Undo' }); };
+$('ask').onsubmit = e => { e.preventDefault(); const t = e.target.querySelector('textarea'); if (t.value.trim()) toast('On it', { icon: icon('check-circle'), action: 'Undo' }); t.value = ''; };
+</script>
+</body>
+</html>

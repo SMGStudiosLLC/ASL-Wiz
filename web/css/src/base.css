@@ -1,0 +1,32 @@
+@layer sill.base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--sill-line-strong) transparent; }
+  body { margin: 0; background: var(--sill-room); color: var(--sill-ink); font: var(--sill-type-body); accent-color: var(--light-fill); caret-color: var(--light-fill); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+  ul[class], ol[class] { list-style: none; }
+  img, svg, video, canvas { display: block; max-width: 100%; }
+  button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  b, strong { font-weight: 600; }
+  ::selection { background: color-mix(in oklab, var(--light-beam) 34%, transparent); }
+  ::placeholder { color: var(--sill-ink-faint); opacity: 1; }
+  :focus-visible { outline: 2.5px solid var(--sill-ink); outline-offset: 3px; }
+  :focus:not(:focus-visible) { outline: none; }
+  [hidden] { display: none !important; }
+
+  /* type roles */
+  .sill-title-1 { font: var(--sill-type-title-1); letter-spacing: var(--sill-track-title-1); text-wrap: balance; }
+  .sill-title-2 { font: var(--sill-type-title-2); letter-spacing: var(--sill-track-title-2); text-wrap: balance; }
+  .sill-title-3 { font: var(--sill-type-title-3); letter-spacing: var(--sill-track-title-3); text-wrap: balance; }
+  .sill-body-l { font: var(--sill-type-body-l); letter-spacing: var(--sill-track-body-l); color: var(--sill-ink-soft); text-wrap: pretty; }
+  .sill-body { font: var(--sill-type-body); text-wrap: pretty; }
+  .sill-label { font: var(--sill-type-label); }
+  .sill-small { font: var(--sill-type-small); letter-spacing: var(--sill-track-small); }
+  .sill-caption { font: var(--sill-type-caption); letter-spacing: var(--sill-track-caption); }
+  .sill-soft { color: var(--sill-ink-soft); }
+  .sill-faint { color: var(--sill-ink-faint); }
+  .sill-lit-text { color: var(--light-ink); }
+  .sill-num { font-variant-numeric: tabular-nums; }
+  .sill-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

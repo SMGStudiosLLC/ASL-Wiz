@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weather</title>
+<link rel="stylesheet" href="../css/sill.css">
+<style>
+  .sill-page { gap: 14px; padding-top: max(60px, env(safe-area-inset-top)); width: min(100% - 28px, 560px); }
+  .sill-instrument { padding: 30px 28px 24px; display: grid; gap: 22px; }
+  .top { display: grid; grid-template-columns: 1fr auto; } .top .sill-object { margin: -8px -10px 0 0; transition: opacity 300ms; }
+  .sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+  .hour { display: grid; gap: 2px; } .hour .sill-progress-line { grid-template-columns: auto 1fr auto; color: rgb(255 255 255 / 0.72); font-size: 0.875rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .two .sill-pane { padding: 20px; }
+</style>
+</head>
+<body data-light="sky">
+<main class="sill-page">
+  <section class="sill-instrument" id="day" style="--level:.55"><i class="sill-grain"></i>
+    <div class="top"><p class="sill-readout"><span id="line1"><b>21°</b> now</span><br>in <b>Baku</b><br>feels <b id="feels">17°</b></p><span class="sill-object" style="--_s:116px;--glow:url('../objects/sun-cloud.glow.webp')"><img src="../objects/sun-cloud.webp" alt=""><i></i></span></div>
+    <p class="sill-readout" data-size="s" id="next"><b>Windy</b> for the next <b>3 hours</b></p>
+    <div class="sill-strip" id="strip" tabindex="0" role="group" aria-label="Hour by hour"></div>
+    <div class="hour"><input type="range" class="sill-slider" id="hour" min="0" max="23" step="1" value="13" aria-label="Hour of the day"><div class="sill-progress-line"><span>Midnight</span><b id="when" style="text-align:center;color:#fff">1 PM</b><span>11 PM</span></div></div>
+  </section>
+  <div class="two">
+    <section class="sill-pane"><dl class="sill-stat"><dt>Wind</dt><dd id="wind">34</dd><small>km/h from the north</small></dl></section>
+    <section class="sill-pane" data-lit data-light="ember" style="--level:.32"><dl class="sill-stat"><dt>Sunset</dt><dd>5:58</dd><small id="until">in 5 hours</small></dl></section>
+  </div>
+  <div class="sill-notice" data-light="caution"><svg data-icon="warning"></svg><strong>Gusts up to 60 km/h after 2 PM</strong><p>Bring in anything loose from the balcony.</p></div>
+</main>
+<div class="sill-bar"><nav class="sill-glass" aria-label="Main"><a href="#" aria-current="page"><svg data-icon="sun-cloud"></svg>Today</a><a href="#"><svg data-icon="calendar"></svg>Week</a><a href="#"><svg data-icon="map"></svg>Map</a></nav></div>
+<script type="module">
+import { light } from './screen.js';
+document.querySelectorAll('nav a').forEach(a => a.onclick = e => { e.preventDefault(); a.parentElement.querySelector('[aria-current]').removeAttribute('aria-current'); a.setAttribute('aria-current', 'page'); });
+const $ = id => document.getElementById(id), T = [14,14,13,13,12,12,13,14,16,17,19,20,21,21,22,20,19,19,18,17,16,16,15,15], W = [8,8,7,6,6,8,10,14,18,22,26,30,32,34,42,46,40,30,20,16,12,10,9,8];
+const kind = h => h < 6 || h > 19 ? 'moon' : W[h] > 31 ? 'wind' : h > 16 ? 'sun' : h < 9 ? 'sun' : 'sun-cloud', word = { moon: 'Clear', wind: 'Windy', sun: 'Clear', 'sun-cloud': 'Some cloud' };
+const label = h => h === 0 ? '12 AM' : h === 12 ? '12 PM' : h < 12 ? h + ' AM' : h - 12 + ' PM';
+$('strip').innerHTML = T.map((t, h) => `<div class="sill-moment" data-h="${h}"><small>${label(h)}</small><svg data-icon="${kind(h)}"></svg>${t}°</div>`).join('');
+const sun = h => Math.max(0, Math.sin((h - 6) / 12.6 * Math.PI)), day = $('day'), strip = $('strip');
+function show(h, first) {
+  const k = kind(h), color = h < 6 || h > 18 ? 'iris' : h < 8 || h > 15 ? 'ember' : 'sky'; let run = 1; while (run < 12 && kind((h + run) % 24) === k) run++;
+  $('line1').innerHTML = `<b>${T[h]}°</b> ${h === 13 ? 'now' : 'at ' + label(h)}`; $('feels').textContent = T[h] - Math.round(W[h] / 9) + '°'; $('wind').textContent = W[h]; $('when').textContent = label(h); $('hour').setAttribute('aria-valuetext', label(h) + ', ' + T[h] + ' degrees');
+  $('next').innerHTML = `<b>${word[k]}</b> ${run > 1 ? 'for the next <b>' + run + ' hours</b>' : 'for the next <b>hour</b>'}`; $('until').textContent = h < 18 ? `in ${18 - h} hour${h === 17 ? '' : 's'}` : 'already set';
+  light(day, { color, level: 0.26 + 0.46 * sun(h), lean: (h - 12) / 12 * 0.95, ...(first && { pulse: 'rest' }) });
+  const m = strip.children[h]; strip.scrollTo({ left: m.offsetLeft - strip.offsetLeft - 2, behavior: first ? 'instant' : 'smooth' });
+}
+$('hour').oninput = e => show(+e.target.value); show(13, true);
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+@layer sill.components {
+  /* ---- button. One solid button per view: the brightest object in a dark room, the darkest in a light one,
+     with the light catching its lower edge. */
+  .sill-button {
+    --_h: var(--sill-control-m); --_bg: var(--sill-well); --_fg: var(--sill-ink);
+    position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: var(--_h); min-width: var(--_h); padding: 0 calc(var(--_h) * 0.46); border-radius: var(--sill-radius-full);
+    background: var(--_bg); color: var(--_fg); font: var(--sill-type-label); text-decoration: none; white-space: nowrap; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: scale var(--sill-press), background-color 160ms ease, box-shadow 260ms ease, opacity 160ms ease;
+  }
+  .sill-button > svg { width: 22px; height: 22px; flex: none; margin-inline: -3px; }
+  .sill-button[data-size="s"] { --_h: var(--sill-control-s); font: 500 0.9375rem/1.3 var(--sill-font-text); }
+  .sill-button[data-size="s"] > svg { width: 19px; height: 19px; }
+  .sill-button[data-size="s"]::after, .sill-button[data-icon]::after { content: ""; position: absolute; inset: calc((var(--_h) - var(--sill-hit)) / 2); inset: min(0px, calc((var(--_h) - var(--sill-hit)) / 2)); }
+  .sill-button[data-size="l"] { --_h: var(--sill-control-l); font: 600 1.125rem/1.3 var(--sill-font-text); }
+  .sill-button[data-wide] { width: 100%; }
+  .sill-button[data-icon] { padding: 0; width: var(--_h); }
+  .sill-button[data-icon] > svg { margin: 0; }
+  .sill-button:active { scale: 0.965; }
+  .sill-button[data-wide]:active { scale: 0.985; }
+
+  .sill-button[data-kind="solid"] {
+    --_bg: var(--sill-solid); --_fg: var(--sill-on-solid);
+    --_edge: light-dark(var(--light-bright), color-mix(in oklab, var(--light-core) 82%, white));
+    background:
+      radial-gradient(ellipse 62% 46% at 50% 108%, var(--_edge), transparent) no-repeat,
+      linear-gradient(to top, color-mix(in oklab, var(--_edge) 42%, transparent), transparent 46%) no-repeat, var(--_bg);
+    box-shadow: 0 10px 26px -10px color-mix(in oklab, var(--light-beam) 62%, transparent), 0 2px 8px -3px color-mix(in oklab, var(--light-beam) 50%, transparent);
+  }
+  .sill-button[data-kind="plain"] { --_bg: transparent; color: var(--sill-ink); }
+  .sill-button[data-kind="alert"] { --_fg: light-dark(#b63230, #ee8077); }
+  .sill-button[data-kind="alert"][data-confirm] { --_bg: light-dark(#c22a2f, #c22a2f); --_fg: #fff; }
+  @media (hover: hover) {
+    .sill-button:hover { --_bg: var(--sill-well-hover); }
+    .sill-button[data-kind="solid"]:hover { --_bg: var(--sill-solid); box-shadow: 0 14px 34px -10px color-mix(in oklab, var(--light-beam) 80%, transparent), 0 3px 10px -3px color-mix(in oklab, var(--light-beam) 66%, transparent); }
+    .sill-button[data-kind="alert"][data-confirm]:hover { --_bg: #ab2025; }
+  }
+  .sill-button:disabled, .sill-button[aria-disabled="true"] { opacity: 0.42; pointer-events: none; box-shadow: none; }
+  /* busy: the label stays, the light walks along the lower edge */
+  .sill-button[aria-busy="true"] { pointer-events: none; overflow: clip; }
+  .sill-button[aria-busy="true"]::before { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 42%; border-radius: 9px; background: var(--light-fill); filter: drop-shadow(0 0 6px var(--light-beam)); animation: sill-walk 1.35s cubic-bezier(0.5, 0, 0.4, 1) infinite alternate; }
+  .sill-instrument .sill-button[aria-busy="true"]::before, .sill-button[data-kind="solid"][aria-busy="true"]::before { background: var(--light-beam); }
+  @keyframes sill-walk { from { translate: -20% 0; } to { translate: 158% 0; } }
+
+  .sill-buttons { display: flex; flex-wrap: wrap; gap: var(--sill-space-3); align-items: center; }
+
+  /* ---- switch: turning it on turns on a light */
+  .sill-switch { appearance: none; position: relative; flex: none; width: 54px; height: 32px; border-radius: 99px; background: var(--sill-well-hover); box-shadow: inset 0 0 0 1.5px var(--sill-line-strong); cursor: pointer; transition: background-color var(--sill-quick), box-shadow var(--sill-quick); }
+  .sill-switch::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 24px; border-radius: 99px; background: var(--sill-ink); opacity: 0.86; transition: translate var(--sill-quick), width var(--sill-press), background-color var(--sill-quick), opacity var(--sill-quick); }
+  .sill-switch::after { content: ""; position: absolute; inset: -6px; }
+  .sill-switch:checked { background: var(--light-fill); box-shadow: 0 5px 18px -4px color-mix(in oklab, var(--light-beam) 78%, transparent); }
+  .sill-switch:checked::before { translate: 22px 0; background: #fff; opacity: 1; box-shadow: 0 1px 4px rgb(0 0 0 / 0.28); }
+  .sill-switch:active::before { width: 28px; }
+  .sill-switch:checked:active::before { translate: 18px 0; }
+  .sill-switch:disabled { opacity: 0.42; cursor: default; }
+
+  /* ---- check and radio */
+  .sill-check, .sill-radio { appearance: none; position: relative; flex: none; width: 24px; height: 24px; border-radius: 8px; corner-shape: var(--sill-corner, round); box-shadow: inset 0 0 0 1.75px var(--sill-line-strong); cursor: pointer; transition: background-color var(--sill-press), box-shadow var(--sill-press), scale var(--sill-press); }
+  .sill-radio { border-radius: 50%; corner-shape: round; }
+  .sill-check::after, .sill-radio::after { content: ""; position: absolute; inset: -10px; }
+  .sill-check:active, .sill-radio:active { scale: 0.9; }
+  .sill-check:checked, .sill-check:indeterminate, .sill-radio:checked { background: var(--sill-solid); box-shadow: 0 4px 14px -4px color-mix(in oklab, var(--light-beam) 80%, transparent); }
+  .sill-check::before { content: ""; position: absolute; inset: 0; background: var(--sill-on-solid); clip-path: polygon(24% 51%, 32% 43%, 44% 55%, 69% 30%, 77% 38%, 44% 71%); scale: 0.4; opacity: 0; transition: scale var(--sill-quick), opacity 90ms; }
+  .sill-check:indeterminate::before { clip-path: inset(44% 27% round 2px); }
+  .sill-radio::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--sill-on-solid); scale: 0.3; opacity: 0; transition: scale var(--sill-quick), opacity 90ms; }
+  :is(.sill-check:checked, .sill-check:indeterminate, .sill-radio:checked)::before { scale: 1; opacity: 1; }
+  :is(.sill-check, .sill-radio):disabled { opacity: 0.42; }
+  .sill-option { display: flex; align-items: flex-start; gap: var(--sill-space-3); min-height: var(--sill-hit); padding-block: 10px; cursor: pointer; }
+  .sill-option > :is(.sill-check, .sill-radio) { margin-top: 0.5px; }
+
+  /* ---- segments: 2 to 5 choices that swap one view */
+  .sill-segments { --_n: 2; --_i: 0; position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border: 0; margin: 0; min-inline-size: 0; border-radius: 99px; background: var(--sill-well); }
+  .sill-segments::before { content: ""; position: absolute; z-index: -1; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--_n)); border-radius: 99px; background: light-dark(#fff, #3b3b44); box-shadow: 0 1px 3px rgb(10 10 25 / 0.16), 0 0 0 0.5px var(--sill-line); translate: calc(var(--_i) * 100%) 0; transition: translate var(--sill-quick); }
+  .sill-segments > * { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 99px; font: 500 0.9375rem/1.3 var(--sill-font-text); color: var(--sill-ink-soft); cursor: pointer; text-align: center; transition: color 160ms ease; -webkit-tap-highlight-color: transparent; }
+  .sill-segments > *:is([aria-selected="true"], [aria-pressed="true"], :has(input:checked)) { color: var(--sill-ink); }
+  .sill-segments input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .sill-segments > :has(input:focus-visible) { outline: 2.5px solid var(--sill-ink); outline-offset: -1px; }
+  .sill-segments svg { width: 19px; height: 19px; }
+  .sill-segments:has(> :nth-child(3)) { --_n: 3; } .sill-segments:has(> :nth-child(4)) { --_n: 4; } .sill-segments:has(> :nth-child(5)) { --_n: 5; }
+  .sill-segments:has(> :nth-child(2):is([aria-selected="true"], [aria-pressed="true"], :has(input:checked))) { --_i: 1; }
+  .sill-segments:has(> :nth-child(3):is([aria-selected="true"], [aria-pressed="true"], :has(input:checked))) { --_i: 2; }
+  .sill-segments:has(> :nth-child(4):is([aria-selected="true"], [aria-pressed="true"], :has(input:checked))) { --_i: 3; }
+  .sill-segments:has(> :nth-child(5):is([aria-selected="true"], [aria-pressed="true"], :has(input:checked))) { --_i: 4; }
+
+  /* ---- slider. The filled part is lit. sill.js keeps --v in step; without it the thumb still works. */
+  .sill-slider { appearance: none; width: 100%; height: var(--sill-hit); background: none; cursor: pointer; touch-action: pan-y; --_t: 8px; --v: 0; }
+  .sill-slider::-webkit-slider-runnable-track { height: var(--_t); border-radius: 99px; background: linear-gradient(to right, var(--light-fill) calc(14px + var(--v) * (100% - 28px)), var(--sill-well-hover) 0); box-shadow: 0 4px 16px -4px color-mix(in oklab, var(--light-beam) calc(var(--v) * 70%), transparent); }
+  .sill-slider::-moz-range-track { height: var(--_t); border-radius: 99px; background: var(--sill-well-hover); }
+  .sill-slider::-moz-range-progress { height: var(--_t); border-radius: 99px; background: var(--light-fill); }
+  .sill-slider::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: calc((var(--_t) - 28px) / 2); border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(10 10 25 / 0.16), 0 2px 8px rgb(10 10 25 / 0.3); transition: scale var(--sill-press); }
+  .sill-slider::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(10 10 25 / 0.16), 0 2px 8px rgb(10 10 25 / 0.3); }
+  .sill-slider:active::-webkit-slider-thumb { scale: 1.14; }
+  .sill-slider:focus-visible { outline: none; }
+  .sill-slider:focus-visible::-webkit-slider-thumb { outline: 2.5px solid var(--sill-ink); outline-offset: 3px; }
+  .sill-slider:focus-visible::-moz-range-thumb { outline: 2.5px solid var(--sill-ink); outline-offset: 3px; }
+  .sill-slider:disabled { opacity: 0.42; }
+
+  /* ---- stepper */
+  .sill-stepper { display: inline-flex; align-items: center; border-radius: 99px; background: var(--sill-well); }
+  .sill-stepper > button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 99px; transition: scale var(--sill-press), background-color 160ms; }
+  .sill-stepper > button:active { scale: 0.92; background: var(--sill-well-hover); }
+  .sill-stepper > button:disabled { opacity: 0.36; }
+  .sill-stepper svg { width: 20px; height: 20px; }
+  .sill-stepper > output { min-width: 3.2ch; text-align: center; font: var(--sill-type-label); font-variant-numeric: tabular-nums; }
+
+  /* ---- chip: a small choice that can be on or off, or a filter */
+  .sill-chip { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border-radius: 99px; background: var(--sill-well); font: 500 0.9375rem/1.3 var(--sill-font-text); white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color 160ms, color 160ms, scale var(--sill-press); }
+  .sill-chip::after { content: ""; position: absolute; inset: -4px 0; }
+  .sill-chip svg { width: 18px; height: 18px; margin-inline-start: -3px; }
+  .sill-chip:active { scale: 0.965; }
+  .sill-chip:is([aria-pressed="true"], [aria-selected="true"], :has(input:checked)) { background: var(--sill-solid); color: var(--sill-on-solid); }
+  .sill-chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .sill-chip:has(input:focus-visible) { outline: 2.5px solid var(--sill-ink); outline-offset: 3px; }
+  .sill-chips { display: flex; flex-wrap: wrap; gap: var(--sill-space-2); }
+}

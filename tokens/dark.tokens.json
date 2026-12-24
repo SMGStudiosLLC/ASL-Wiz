@@ -1,0 +1,139 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "$description": "Dark appearance. Graphite with a breath of violet, never channel-equal gray.",
+    "room": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0471, 0.0471, 0.0588],
+        "alpha": 1,
+        "hex": "#0c0c0f"
+      },
+      "$description": "Behind everything"
+    },
+    "pane": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.102, 0.102, 0.1216],
+        "alpha": 1,
+        "hex": "#1a1a1f"
+      },
+      "$description": "Grouped content"
+    },
+    "raised": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1451, 0.1451, 0.1686],
+        "alpha": 1,
+        "hex": "#25252b"
+      },
+      "$description": "Menus, dialogs, a pane on a pane"
+    },
+    "well": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.078,
+        "hex": "#ffffff"
+      },
+      "$description": "Fields, quiet buttons, tracks"
+    },
+    "wellHover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.122,
+        "hex": "#ffffff"
+      }
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.09,
+        "hex": "#ffffff"
+      },
+      "$description": "Dividers and edges"
+    },
+    "lineStrong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.439,
+        "hex": "#ffffff"
+      },
+      "$description": "Edges that identify a control, 3:1"
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9647, 0.9647, 0.9765],
+        "alpha": 1,
+        "hex": "#f6f6f9"
+      },
+      "$description": "Text, icons"
+    },
+    "inkSoft": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6706, 0.6745, 0.7176],
+        "alpha": 1,
+        "hex": "#abacb7"
+      },
+      "$description": "Supporting text"
+    },
+    "inkFaint": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5529, 0.5569, 0.6039],
+        "alpha": 1,
+        "hex": "#8d8e9a"
+      },
+      "$description": "Hints, units, the connecting words in a readout. Still 4.5:1"
+    },
+    "solid": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9843, 0.9843, 0.9922],
+        "alpha": 1,
+        "hex": "#fbfbfd"
+      },
+      "$description": "The primary button"
+    },
+    "onSolid": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0667, 0.0667, 0.0863],
+        "alpha": 1,
+        "hex": "#111116"
+      }
+    },
+    "glass": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1176, 0.1176, 0.1412],
+        "alpha": 0.722,
+        "hex": "#1e1e24"
+      },
+      "$description": "The sill bar and floating controls, over blur"
+    },
+    "glassSolid": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1176, 0.1176, 0.1412],
+        "alpha": 1,
+        "hex": "#1e1e24"
+      },
+      "$description": "The same, when transparency is reduced"
+    },
+    "scrim": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0, 0],
+        "alpha": 0.58,
+        "hex": "#000000"
+      }
+    }
+  }
+}

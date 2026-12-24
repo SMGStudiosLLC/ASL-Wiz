@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Customize</title>
+<link rel="stylesheet" href="../css/sill.css">
+<style>
+  .sill-page { gap: 30px; padding-top: max(58px, env(safe-area-inset-top)); width: min(100% - 32px, 560px); padding-bottom: 130px; }
+  header { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; text-align: center; }
+  .lights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .lights label { position: relative; display: grid; gap: 8px; justify-items: center; font: var(--sill-type-caption); cursor: pointer; }
+  .lights input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .lights .sill-instrument { width: 100%; aspect-ratio: 0.84; border-radius: 22px; padding: 0; --level: 0.34; }
+  .lights :checked + .sill-instrument { --level: 0.8; outline: 2.5px solid var(--sill-ink); outline-offset: 3px; }
+  .lights :focus-visible + .sill-instrument { outline-style: dashed; }
+</style>
+</head>
+<body data-light="ember">
+<main class="sill-page">
+  <header><button class="sill-button" data-icon aria-label="Menu"><svg data-icon="menu"></svg></button><h1 class="sill-title-3">Customize</h1><button class="sill-button" data-icon aria-label="More" popovertarget="more" style="anchor-name:--more"><svg data-icon="more"></svg></button></header>
+  <div class="sill-list">
+    <button class="sill-row" data-open="light"><span class="sill-object" style="--_s:28px;--glow:url('../objects/palette.glow.webp')"><img src="../objects/palette.webp" alt=""></span><span class="sill-row-text">Your light</span><span class="sill-row-value" id="which">Ember</span></button>
+    <a class="sill-row" href="#"><span class="sill-object" style="--_s:28px;--glow:url('../objects/open-book.glow.webp')"><img src="../objects/open-book.webp" alt=""></span><span class="sill-row-text">Memory</span></a>
+    <a class="sill-row" href="#"><span class="sill-object" style="--_s:28px;--glow:url('../objects/chat.glow.webp')"><img src="../objects/chat.webp" alt=""></span><span class="sill-row-text">Personality</span><span class="sill-row-value">Friendly</span></a>
+  </div>
+  <section><h2 class="sill-list-title">Your things</h2><div class="sill-list">
+    <button class="sill-row" data-connect><span class="sill-object" style="--_s:28px;--glow:url('../objects/envelope.glow.webp')"><img src="../objects/envelope.webp" alt=""></span><span class="sill-row-text">Email</span><span class="sill-row-value" data-action>Connect</span></button>
+    <button class="sill-row" data-connect><span class="sill-object" style="--_s:28px;--glow:url('../objects/calendar.glow.webp')"><img src="../objects/calendar.webp" alt=""></span><span class="sill-row-text">Calendar</span><span class="sill-row-value" data-action>Connect</span></button>
+    <a class="sill-row" href="#"><span class="sill-object" style="--_s:28px;--glow:url('../objects/lock.glow.webp')"><img src="../objects/lock.webp" alt=""></span><span class="sill-row-text">Passwords</span><span class="sill-row-value">12 saved</span></a>
+    <button class="sill-row" data-connect><span class="sill-object" style="--_s:28px;--glow:url('../objects/heart.glow.webp')"><img src="../objects/heart.webp" alt=""></span><span class="sill-row-text">Health</span><span class="sill-row-value" data-action>Connect</span></button>
+    <a class="sill-row" href="#"><span class="sill-object" style="--_s:28px;--glow:url('../objects/pin.glow.webp')"><img src="../objects/pin.webp" alt=""></span><span class="sill-row-text">Location<small>While you are using the app</small></span></a>
+  </div><p class="sill-list-note">Nothing here is shared until you connect it, and you can disconnect it here too.</p></section>
+  <section><h2 class="sill-list-title">Tonight</h2><div class="sill-list">
+    <label class="sill-row"><span class="sill-object" style="--_s:28px;--glow:url('../objects/moon.glow.webp')"><img src="../objects/moon.webp" alt=""></span><span class="sill-row-text">Sleep mode<small>10 PM to 7 AM</small></span><input type="checkbox" role="switch" class="sill-switch" checked></label>
+    <label class="sill-row"><span class="sill-object" style="--_s:28px;--glow:url('../objects/bell.glow.webp')"><img src="../objects/bell.webp" alt=""></span><span class="sill-row-text">Send news in batches<small>Three times a day</small></span><input type="checkbox" role="switch" class="sill-switch" checked></label>
+  </div></section>
+</main>
+<div id="more" popover class="sill-menu" style="position-anchor:--more"><button><svg data-icon="share"></svg>Share this setup</button><button><svg data-icon="undo"></svg>Undo last change</button><hr><button data-alert><svg data-icon="trash"></svg>Reset everything</button></div>
+<dialog id="light" class="sill-sheet" closedby="any" aria-labelledby="lt"><span class="sill-grab" aria-hidden="true"></span><header class="sill-sheet-head" style="display:flex"><h2 class="sill-title-2" id="lt">Your light</h2><button class="sill-button" data-icon data-size="s" data-close aria-label="Close"><svg data-icon="close"></svg></button></header><div class="lights" id="lights"></div></dialog>
+<div class="sill-bar"><nav class="sill-glass" aria-label="Main"><a href="#"><svg data-icon="home"></svg>Today</a><a href="#"><svg data-icon="chat"></svg>Talk</a><a href="#" aria-current="page"><svg data-icon="settings"></svg>Yours</a></nav></div>
+<script type="module">
+import { toast } from './screen.js';
+import { icon } from '../js/icons.js';
+document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (a.closest('.sill-bar')) { a.parentElement.querySelector('[aria-current]').removeAttribute('aria-current'); a.setAttribute('aria-current', 'page'); } }));
+document.querySelectorAll('[data-connect]').forEach(b => b.onclick = () => { const v = b.querySelector('.sill-row-value'), was = v.textContent; const on = was === 'Connect'; v.textContent = on ? 'On' : 'Connect'; v.toggleAttribute('data-action', !on); toast(b.querySelector('.sill-row-text').textContent + (on ? ' connected' : ' disconnected'), { icon: icon('check-circle'), action: 'Undo', onAction: () => { v.textContent = was; v.toggleAttribute('data-action', on); } }); });
+const box = document.getElementById('lights'), names = ['ember', 'honey', 'leaf', 'tide', 'sky', 'iris', 'rose', 'moon'], T = s => s[0].toUpperCase() + s.slice(1);
+box.innerHTML = names.map(n => `<label data-light="${n}"><input type="radio" name="l" value="${n}" ${n === 'ember' ? 'checked' : ''}><span class="sill-instrument"></span>${T(n)}</label>`).join('');
+box.onchange = e => { document.body.dataset.light = e.target.value; document.getElementById('which').textContent = T(e.target.value); };
+</script>
+</body>
+</html>

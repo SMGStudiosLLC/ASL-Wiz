@@ -1,23 +1,43 @@
 name: ios
 on:
   push:
-    branches: ["claude/peaceful-lovelace-x95v4s"]
     paths: [".github/workflows/ios.yml", "ios/**"]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  probe:
+  build:
     runs-on: macos-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Toolchain
+      - name: Pick a simulator
         run: |
-          sw_vers; uname -m
-          ls -d /Applications/Xcode*.app
-          xcodebuild -version; swift --version
-          xcrun simctl list runtimes
-          xcrun simctl list devices available | head -60
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];k=sorted(x for x in d if 'iOS' in x)[-1];print(next(x['udid'] for x in d[k] if x['name']=='iPhone 17 Pro'))")
+          echo "UDID=$UDID" >> $GITHUB_ENV; xcrun simctl boot $UDID; xcodebuild -version
+      - name: Build the gallery
+        run: |
+          set -o pipefail
+          xcodebuild build -project ios/Gallery/Gallery.xcodeproj -scheme Gallery -destination "id=$UDID" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|warning: .*Sources/Sill" build.log | sort -u | head -60; tail -5 build.log; exit 1; }
+          grep -E "warning:" build.log | grep -E "ios/(Sources|Gallery)" | sort -u | head -30 || true
+      - name: Test the package
+        run: |
+          set -o pipefail
+          cd ios && xcodebuild test -scheme Sill -destination "id=$UDID" -derivedDataPath ../dd CODE_SIGNING_ALLOWED=NO > ../test.log 2>&1 || { grep -E "error:|failed|recorded an issue" ../test.log | sort -u | head -40; tail -5 ../test.log; exit 1; }
+          grep -E "Test run|passed" ../test.log | tail -6
+      - name: Photograph every screen
+        if: always()
+        run: |
+          mkdir -p shots; APP=$(find dd/Build/Products -name "Gallery.app" -maxdepth 2 | head -1); [ -d "$APP" ] || exit 0
+          xcrun simctl install $UDID "$APP"; xcrun simctl status_bar $UDID override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          for look in dark light; do for s in weather drive today make settings controls objects; do
+            xcrun simctl launch --terminate-running-process $UDID app.sill.gallery -screen $s -look $look > /dev/null; sleep 3.5
+            xcrun simctl io $UDID screenshot --type=png shots/$s-$look.png > /dev/null 2>&1
+          done; done
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: shots, retention-days: 14 }

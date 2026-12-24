@@ -1,0 +1,71 @@
+/* The light. Four things you can say with it, and each means one thing everywhere:
+     data-light   which color      what this is about, or the state it is in
+     --level      0 to 1           how much, how far along, how soon
+     --lean       -1 to 1          which side: a turn, a tab, a choice
+     data-pulse   how it moves     rest (still), breathe (listening), work (busy), notice (once, look here)
+   Light never says anything alone. The same fact is always there in words. */
+@property --sill-lv { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sill-ln { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sill-sway { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+@layer sill.light {
+  .sill-pane, .sill-instrument {
+    position: relative; isolation: isolate;
+    border-radius: var(--sill-radius-pane); corner-shape: var(--sill-corner, round);
+    background: var(--sill-pane); color: var(--sill-ink);
+    padding: var(--sill-space-6);
+  }
+  .sill-pane[data-flush], .sill-instrument[data-flush] { padding: 0; }
+
+  .sill-pane[data-lit], .sill-instrument {
+    --sill-lv: var(--level, 0.45); --sill-ln: var(--lean, 0);
+    transition: --sill-lv var(--sill-swell), --sill-ln var(--sill-swell), box-shadow var(--sill-swell);
+    --_x: calc(50% + (var(--sill-ln) + var(--sill-sway)) * 34%);
+    --_on: min(1, var(--sill-lv) * 8);
+    /* color stops: emitted light in the dark, stained daylight in the light */
+    --_core: light-dark(color-mix(in oklab, var(--light-core) 92%, transparent), var(--light-core));
+    --_a: light-dark(color-mix(in oklab, var(--light-core) 78%, transparent), var(--light-bright));
+    --_b: light-dark(color-mix(in oklab, var(--light-core) 46%, transparent), var(--light-body));
+    --_c: light-dark(color-mix(in oklab, var(--light-core) 20%, transparent), var(--light-shade));
+    --_d: light-dark(color-mix(in oklab, var(--light-core) 7%, transparent), var(--light-deep));
+    /* light that leaves the pane replaces the drop shadow */
+    box-shadow:
+      0 calc(var(--sill-lv) * 72px) calc(var(--sill-lv) * 92px) calc(var(--sill-lv) * -56px) color-mix(in oklab, var(--light-body) calc(var(--_on) * 78%), transparent),
+      0 calc(var(--sill-lv) * 26px) calc(var(--sill-lv) * 44px) calc(var(--sill-lv) * -28px) color-mix(in oklab, var(--light-beam) calc(var(--_on) * 62%), transparent);
+  }
+  .sill-pane[data-lit]::before, .sill-instrument::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    border-radius: inherit; corner-shape: inherit; opacity: var(--_on);
+    --sill-lv: inherit; --sill-ln: inherit; --sill-sway: inherit;
+    background:
+      radial-gradient(ellipse calc(48% + var(--sill-lv) * 26%) calc(var(--sill-lv) * 34%) at var(--_x) 100%, var(--_core), color-mix(in oklab, var(--_core) 62%, transparent) 30%, color-mix(in oklab, var(--_core) 24%, transparent) 62%, color-mix(in oklab, var(--_core) 6%, transparent) 84%, transparent) no-repeat,
+      linear-gradient(to top in oklab, var(--_a) 0, var(--_b) calc(var(--sill-lv) * 15%), var(--_c) calc(var(--sill-lv) * 37%), var(--_d) calc(var(--sill-lv) * 62%), transparent calc(var(--sill-lv) * 104%)) no-repeat,
+      radial-gradient(ellipse 64% calc(var(--sill-lv) * 92%) at calc(50% + (var(--sill-ln) + var(--sill-sway)) * 22%) calc(100% - var(--sill-lv) * 62%), color-mix(in oklab, var(--_d) 62%, transparent), transparent 74%) no-repeat;
+  }
+
+  /* An instrument is always dark glass, in either appearance: an object in the room, like a watch on a table. */
+  .sill-instrument {
+    color-scheme: dark; --level: 0.45;
+    --sill-ink-soft: rgb(255 255 255 / 0.72); --sill-ink-faint: rgb(255 255 255 / 0.62);
+    border-radius: var(--sill-radius-sheet);
+    background:
+      linear-gradient(to bottom, rgb(255 255 255 / 0.27), rgb(255 255 255 / 0.115) 3.2%, rgb(255 255 255 / 0.03) 8%, transparent 13%),
+      linear-gradient(to bottom, #1c1c23, #111114 40%, #0e0e10);
+  }
+  .sill-instrument::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; corner-shape: inherit;
+    /* the edge catches the sky at the top and the light at the bottom */
+    border: 1px solid transparent; --sill-lv: inherit;
+    background: linear-gradient(to top, color-mix(in oklab, var(--light-core) 88%, white) 0, var(--light-body) calc(var(--sill-lv) * 46%), rgb(255 255 255 / 0.07) calc(var(--sill-lv) * 100%), rgb(255 255 255 / 0.09) 80%, rgb(255 255 255 / 0.34)) border-box;
+    mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); opacity: 0.9;
+  }
+  /* grain, only where there is a gradient to break up */
+  .sill-grain, .sill-instrument > .sill-grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; corner-shape: inherit; opacity: 0.2; background: url("data:image/png;base64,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"); }
+
+  [data-pulse="breathe"]::before { animation: sill-breathe var(--sill-time-breath) ease-in-out infinite; }
+  [data-pulse="work"] { animation: sill-work var(--sill-time-work) cubic-bezier(0.5, 0, 0.4, 1) infinite; }
+  [data-pulse="notice"]::before { animation: sill-notice 1.5s cubic-bezier(0.2, 0.9, 0.3, 1) 1; }
+  @keyframes sill-breathe { 0%, 100% { opacity: 0.55; } 45% { opacity: 1; } }
+  @keyframes sill-work { 0%, 100% { --sill-sway: -0.62; } 28% { --sill-sway: 0.28; } 41% { --sill-sway: 0.06; } 72% { --sill-sway: 0.74; } }
+  @keyframes sill-notice { 0% { opacity: 0.25; filter: brightness(1); } 14% { opacity: 1; filter: brightness(1.55); } 100% { opacity: 1; filter: brightness(1); } }
+}

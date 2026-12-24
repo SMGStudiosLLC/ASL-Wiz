@@ -1,0 +1,47 @@
+@layer sill.components {
+  /* ---- glass: floating controls only, never content */
+  .sill-glass { background: var(--sill-glass); backdrop-filter: blur(26px) saturate(1.7); box-shadow: inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1)), inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.14)), 0 0 0 0.5px light-dark(rgb(20 20 40 / 0.14), rgb(0 0 0 / 0.6)), 0 14px 40px -12px rgb(6 6 18 / 0.4); }
+
+  /* ---- the sill: the bar at the bottom that never moves and never changes its mind.
+     Places to go on the left, the one thing to do on the right. The light sits under where you are. */
+  .sill-bar { --_i: 0; --_n: 4; position: fixed; z-index: 10; inset: auto 0 calc(14px + env(safe-area-inset-bottom)); margin-inline: auto; width: fit-content; max-width: calc(100% - 24px); display: flex; align-items: center; gap: 10px; }
+  .sill-bar[data-static] { position: relative; inset: auto; }
+  /* the page dims into the room before it reaches the bar, so nothing has to be read through glass */
+  .sill-bar:not([data-static])::before { content: ""; position: fixed; z-index: -1; inset: auto 0 0; height: calc(var(--sill-bar) + 56px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--sill-room) 22%, color-mix(in oklab, var(--sill-room) 84%, transparent) 56%, transparent); pointer-events: none; }
+  :is(.sill-stage, .sill-instrument) .sill-bar::before, .sill-instrument ~ .sill-bar::before { display: none; }
+  .sill-bar > nav, .sill-bar > .sill-bar-part { position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(68px, 1fr); height: var(--sill-bar); padding: 5px; border-radius: 99px; overflow: clip; }
+  .sill-bar > .sill-bar-part { display: flex; align-items: center; gap: 4px; }
+  .sill-bar nav > :is(a, button) { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 0 10px; border-radius: 99px; text-decoration: none; font: 500 0.6875rem/1.2 var(--sill-font-text); letter-spacing: 0.01em; color: var(--sill-ink-soft); transition: color 160ms ease; -webkit-tap-highlight-color: transparent; }
+  .sill-bar nav > * > svg { width: 24px; height: 24px; transition: scale var(--sill-press); }
+  .sill-bar nav > *:active > svg { scale: 0.88; }
+  .sill-bar nav > [aria-current] { color: var(--sill-ink); }
+  .sill-bar nav > *:focus-visible { outline-offset: -3px; }
+  .sill-bar nav::before { content: ""; position: absolute; z-index: -1; left: 5px; bottom: 0; width: calc((100% - 10px) / var(--_n)); height: 100%; translate: calc(var(--_i) * 100%) 0; transition: translate var(--sill-settle); background: radial-gradient(ellipse 50% 74% at 50% 104%, light-dark(color-mix(in oklab, var(--light-core) 95%, transparent), var(--light-bright)), light-dark(color-mix(in oklab, var(--light-core) 42%, transparent), color-mix(in oklab, var(--light-body) 52%, transparent)) 38%, light-dark(color-mix(in oklab, var(--light-core) 12%, transparent), color-mix(in oklab, var(--light-body) 14%, transparent)) 70%, transparent); }
+  .sill-bar nav::after { content: ""; position: absolute; left: 5px; bottom: 0; width: calc((100% - 10px) / var(--_n)); height: 3px; translate: calc(var(--_i) * 100%) 0; transition: translate var(--sill-settle); background: radial-gradient(ellipse 26% 100% at 50% 100%, light-dark(var(--light-fill), var(--light-core)) 60%, transparent); }
+  .sill-bar nav:has(> :nth-child(2):last-child) { --_n: 2; } .sill-bar nav:has(> :nth-child(3):last-child) { --_n: 3; } .sill-bar nav:has(> :nth-child(4):last-child) { --_n: 4; } .sill-bar nav:has(> :nth-child(5):last-child) { --_n: 5; }
+  .sill-bar nav:has(> :nth-child(2)[aria-current]) { --_i: 1; } .sill-bar nav:has(> :nth-child(3)[aria-current]) { --_i: 2; } .sill-bar nav:has(> :nth-child(4)[aria-current]) { --_i: 3; } .sill-bar nav:has(> :nth-child(5)[aria-current]) { --_i: 4; }
+  .sill-bar > .sill-button { --_h: var(--sill-bar); }
+  .sill-bar > .sill-prompt { width: min(620px, calc(100vw - 24px)); }
+  .sill-prompt.sill-glass { background: var(--sill-glass); }
+  @media (min-width: 720px) { .sill-bar nav > :is(a, button) { font-size: 0.75rem; padding-inline: 16px; } }
+
+  /* ---- stage: one live thing fills the screen, one card at a time sits over it, the sill stays put */
+  .sill-stage { --sill-bar-space: calc(var(--sill-bar) + 28px); position: relative; isolation: isolate; min-height: 100dvh; display: grid; align-items: end; container-type: inline-size; overflow: clip; }
+  .sill-stage > .sill-canvas { position: absolute; inset: 0; z-index: -1; }
+  .sill-stage > .sill-over { margin: 12px 12px calc(var(--sill-bar-space) + env(safe-area-inset-bottom)); max-height: calc(100dvh - 180px); overflow: auto; }
+  /* wide: the card moves to the side and the sill runs the whole width, like a real one */
+  @container (min-width: 860px) {
+    .sill-stage > .sill-over { width: var(--sill-card); margin: 20px 0 calc(var(--sill-bar-space) + 2px) 20px; }
+    .sill-stage > .sill-bar { inset-inline: 20px; width: auto; max-width: none; justify-content: space-between; }
+    .sill-stage > .sill-bar > .sill-prompt { width: var(--sill-card); }
+  }
+
+  /* ---- page: a plain scrolling column */
+  .sill-page { width: min(100% - 32px, var(--sill-measure)); margin-inline: auto; padding: max(var(--sill-space-12), env(safe-area-inset-top)) 0 calc(var(--sill-bar) + 64px + env(safe-area-inset-bottom)); display: grid; gap: var(--sill-space-8); align-content: start; }
+  .sill-page[data-wide] { width: min(100% - 40px, 1120px); }
+  .sill-stack { display: grid; gap: var(--sill-space-4); align-content: start; }
+  .sill-stack[data-gap="2"] { gap: var(--sill-space-2); } .sill-stack[data-gap="6"] { gap: var(--sill-space-6); } .sill-stack[data-gap="8"] { gap: var(--sill-space-8); }
+  .sill-line { display: flex; align-items: center; gap: var(--sill-space-3); flex-wrap: wrap; }
+  .sill-line[data-spread] { justify-content: space-between; }
+  .sill-tiles { display: grid; gap: var(--sill-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tile, 280px)), 1fr)); }
+}

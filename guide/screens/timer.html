@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timer</title>
+<link rel="stylesheet" href="../css/sill.css">
+<style>
+  body { height: 100dvh; overflow: hidden; }
+  .sill-instrument { height: 100dvh; border-radius: 0; corner-shape: round; padding: max(76px, env(safe-area-inset-top)) 28px 0; box-shadow: none; display: grid; align-content: start; gap: 8px; }
+  .sill-instrument::after { display: none; }
+  .sill-readout[data-size="xl"] { font-variant-numeric: tabular-nums; font-size: clamp(5.5rem, 27vw, 8.5rem); margin-left: -4px; }
+  .sill-object { margin: 0 0 10px -6px; }
+  .done-by { color: rgb(255 255 255 / 0.76); }
+</style>
+</head>
+<body data-light="honey" data-appearance="dark">
+<main class="sill-instrument" id="pane" style="--level:.9"><i class="sill-grain"></i>
+  <span class="sill-object" style="--_s:72px;--glow:url('../objects/mug.glow.webp')"><img src="../objects/mug.webp" alt=""><i></i></span>
+  <h1 class="sill-title-3">Steep the tea</h1>
+  <p class="sill-readout" data-size="xl" id="time" role="timer">3:42</p>
+  <p class="sill-body-l done-by" id="by">Ready at 9:45</p>
+</main>
+<div class="sill-bar" data-appearance="dark"><button class="sill-button sill-glass" id="more">1 more minute</button><button class="sill-button" data-kind="solid" id="play"><svg data-icon="pause"></svg><span>Pause</span></button></div>
+<script type="module">
+import { light, still, whileVisible } from './screen.js';
+const $ = id => document.getElementById(id), pane = $('pane'); let total = 240, left = 222, run = true, said = '';
+const draw = () => { const s = Math.ceil(left), t = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (t !== said) { said = t; $('time').textContent = t; pane.style.setProperty('--level', (left / total * 0.98).toFixed(3)); } };
+const label = (i, t) => { $('play').innerHTML = `<svg data-icon="${i}"></svg><span>${t}</span>`; };
+$('play').onclick = () => { if (left <= 0) { left = total = 240; light(pane, { color: 'honey', pulse: 'rest' }); $('by').textContent = 'Ready in 4 minutes'; run = true; } else run = !run; label(run ? 'pause' : 'play', run ? 'Pause' : 'Go on'); $('by').textContent = run ? 'Ready at 9:45' : 'Paused'; draw(); };
+$('more').onclick = () => { left += 60; total = Math.max(total, left); $('by').textContent = 'Ready at 9:46'; draw(); };
+draw(); const speed = 4; whileVisible(dt => { if (!run || left <= 0) return; left = Math.max(0, left - dt * speed); draw(); if (left === 0) { $('by').textContent = 'Your tea is ready'; label('refresh', 'Again'); light(pane, { color: 'good', level: 0.7 }); run = false; } });
+</script>
+</body>
+</html>

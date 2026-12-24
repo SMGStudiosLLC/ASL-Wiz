@@ -1,0 +1,30 @@
+@layer sill.modes {
+  /* Less motion: nothing travels, nothing loops. Changes still show, as a short fade. */
+  @media (prefers-reduced-motion: reduce) {
+    :root { --sill-press: 90ms ease; --sill-quick: 90ms ease; --sill-settle: 160ms ease; --sill-lively: 160ms ease; --sill-swell: 200ms linear; }
+    [data-pulse]::before, [data-pulse], .sill-steps > li::before { animation: none !important; }
+    .sill-sheet, .sill-sheet[open] { translate: none; }
+    .sill-toast, .sill-toast[data-leaving] { translate: none; scale: none; }
+    .sill-button[aria-busy="true"]::before { animation-duration: 3.2s; }
+  }
+  [data-motion="less"] { --sill-press: 90ms ease; --sill-quick: 90ms ease; --sill-settle: 160ms ease; --sill-swell: 200ms linear; }
+  [data-motion="less"] :is([data-pulse]::before, [data-pulse]) { animation: none; }
+
+  /* Less transparency. Only Chromium reports the setting, so apps also offer their own switch. */
+  @media (prefers-reduced-transparency: reduce) { .sill-glass { background: var(--sill-glass-solid); backdrop-filter: none; } }
+  [data-transparency="less"] .sill-glass { background: var(--sill-glass-solid); backdrop-filter: none; }
+  @supports not (backdrop-filter: blur(1px)) { .sill-glass { background: var(--sill-glass-solid); } }
+
+  /* More contrast */
+  @media (prefers-contrast: more) {
+    :root { --sill-ink-soft: var(--sill-ink); --sill-ink-faint: light-dark(#3a3b46, #cfd0da); --sill-line: light-dark(#14142866, #ffffff66); --sill-line-strong: var(--sill-ink); --sill-glass: var(--sill-glass-solid); }
+    .sill-pane, .sill-list, .sill-instrument { outline: 1px solid var(--sill-line-strong); outline-offset: -1px; }
+  }
+  /* Windows high contrast */
+  @media (forced-colors: active) {
+    .sill-button, .sill-chip, .sill-pane, .sill-list, .sill-instrument, .sill-switch, .sill-check, .sill-radio, .sill-input, .sill-glass { border: 1px solid CanvasText; }
+    .sill-switch:checked, .sill-check:checked, .sill-radio:checked { background: Highlight; forced-color-adjust: none; }
+    .sill-pane[data-lit]::before, .sill-instrument::before, .sill-instrument::after { display: none; }
+  }
+  @media print { .sill-bar, .sill-toasts { display: none; } .sill-instrument { color-scheme: light; background: none; box-shadow: none; outline: 1px solid; } }
+}

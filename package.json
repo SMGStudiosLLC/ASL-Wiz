@@ -1,0 +1,12 @@
+{
+  "name": "sill",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A design system for web and iOS where light carries the meaning.",
+  "type": "module",
+  "workspaces": ["web/react"],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs"
+  }
+}

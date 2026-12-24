@@ -1,0 +1,44 @@
+@layer sill.components {
+  .sill-field { display: grid; gap: 7px; min-width: 0; }
+  .sill-field > label, .sill-field > .sill-field-label { font: 500 0.9375rem/1.35 var(--sill-font-text); color: var(--sill-ink); }
+  .sill-field > label > small { font: inherit; font-weight: 400; color: var(--sill-ink-faint); margin-inline-start: 6px; }
+  .sill-input {
+    appearance: none; width: 100%; min-height: var(--sill-control-m); padding: 11px 16px; border: 0; border-radius: var(--sill-radius-m); corner-shape: var(--sill-corner, round);
+    background: light-dark(#fff, var(--sill-well)); color: var(--sill-ink); font: 400 1.0625rem/1.5 var(--sill-font-text); box-shadow: inset 0 0 0 1.25px var(--sill-line-strong);
+    transition: box-shadow 180ms ease, background-color 180ms ease;
+  }
+  .sill-pane .sill-input { background: light-dark(#f5f6fa, var(--sill-well)); }
+  /* typing turns the light on under the words */
+  .sill-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--sill-ink), 0 12px 26px -14px color-mix(in oklab, var(--light-beam) 90%, transparent); }
+  textarea.sill-input { min-height: 104px; resize: vertical; field-sizing: content; max-height: 40vh; }
+  .sill-input:disabled { opacity: 0.5; }
+  .sill-input[readonly] { box-shadow: inset 0 0 0 1px var(--sill-line); }
+  .sill-input[aria-invalid="true"], .sill-input:user-invalid { box-shadow: inset 0 0 0 2px light-dark(#b63230, #ee8077); }
+  .sill-hint { font: var(--sill-type-small); font-size: 0.875rem; color: var(--sill-ink-soft); }
+  .sill-error { display: flex; gap: 6px; align-items: flex-start; font: 500 0.875rem/1.4 var(--sill-font-text); color: light-dark(#b63230, #ee8077); }
+  .sill-error > svg { width: 18px; height: 18px; flex: none; margin-top: 0.5px; }
+
+  .sill-input-wrap { position: relative; display: grid; align-items: center; }
+  .sill-input-wrap > svg { position: absolute; left: 14px; width: 21px; height: 21px; color: var(--sill-ink-soft); pointer-events: none; }
+  .sill-input-wrap > svg ~ .sill-input { padding-inline-start: 44px; }
+  .sill-input-wrap > :is(.sill-suffix, .sill-button) { position: absolute; right: 6px; }
+  .sill-suffix { right: 16px !important; color: var(--sill-ink-faint); pointer-events: none; }
+
+  .sill-select { padding-inline-end: 44px; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, currentColor 0), linear-gradient(-45deg, transparent 50%, currentColor 0) !important; background-size: 0; }
+  .sill-select-wrap { position: relative; display: block; }
+  .sill-select-wrap::after { content: ""; position: absolute; right: 19px; top: 50%; width: 8px; height: 8px; border: solid var(--sill-ink-soft); border-width: 0 2px 2px 0; border-radius: 1.5px; translate: 0 -70%; rotate: 45deg; pointer-events: none; }
+  .sill-select-wrap > select { background-image: none !important; }
+
+  /* one-time code: one real field, drawn as cells */
+  .sill-code { --_n: 6; font: 500 1.75rem/1 var(--sill-font-display); font-variant-numeric: tabular-nums; letter-spacing: 1.05ch; padding: 0 0 0 0.62ch; width: calc(var(--_n) * (1ch + 1.05ch) + 0.1ch); min-height: 60px; background: repeating-linear-gradient(to right, var(--sill-well-hover) 0 calc(1ch + 0.72ch), transparent 0 calc(1ch + 1.05ch)) 0 0 / 100% 100% no-repeat !important; box-shadow: none; border-radius: 14px; overflow: hidden; }
+
+  .sill-drop { display: grid; justify-items: center; gap: 6px; padding: var(--sill-space-8) var(--sill-space-6); border-radius: var(--sill-radius-l); corner-shape: var(--sill-corner, round); border: 1.75px dashed var(--sill-line-strong); text-align: center; cursor: pointer; transition: background-color 160ms, border-color 160ms; }
+  .sill-drop:is(:hover, [data-over]) { background: var(--sill-well); }
+  .sill-drop[data-over] { border-style: solid; border-color: var(--light-fill); }
+
+  /* the prompt: where you say what you want */
+  .sill-prompt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 6px; padding: 8px; border-radius: 32px; background: var(--sill-raised); box-shadow: 0 0 0 1px var(--sill-line), 0 16px 40px -20px rgb(10 10 25 / 0.35); transition: box-shadow 260ms ease; }
+  .sill-prompt:focus-within { box-shadow: 0 0 0 1.5px var(--sill-line-strong), 0 18px 44px -18px color-mix(in oklab, var(--light-beam) 85%, transparent); }
+  .sill-prompt textarea { appearance: none; border: 0; background: none; resize: none; field-sizing: content; min-height: 48px; max-height: 38vh; padding: 12px 4px; font: 400 1.0625rem/1.42 var(--sill-font-text); outline: none; }
+  .sill-prompt > textarea:first-child { grid-column: 1 / 3; padding-inline-start: 16px; }
+}

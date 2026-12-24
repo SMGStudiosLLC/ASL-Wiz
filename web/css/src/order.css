@@ -1,0 +1,3 @@
+/* Sill 1.0. One stylesheet, no build step, no dependencies.
+   Everything lives in cascade layers, so any plain CSS you write wins without a fight. */
+@layer sill.tokens, sill.base, sill.light, sill.components, sill.modes;

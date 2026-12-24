@@ -1,0 +1,7 @@
+{
+  "version": "2025.10",
+  "name": "Sill",
+  "sets": { "foundation": { "sources": [{ "$ref": "core.tokens.json" }, { "$ref": "lights.tokens.json" }] } },
+  "modifiers": { "appearance": { "contexts": { "dark": [{ "$ref": "dark.tokens.json" }], "light": [{ "$ref": "light.tokens.json" }] }, "default": "dark" } },
+  "resolutionOrder": [{ "$ref": "#/sets/foundation" }, { "$ref": "#/modifiers/appearance" }]
+}
