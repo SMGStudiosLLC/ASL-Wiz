@@ -25,7 +25,7 @@ SillPane { ... }   SillPane(level: 0.4, pulse: .work) { ... }.sillLight(.sky)
 <section class="sill-instrument" data-light="ember" style="--level: .6; --lean: .8"><i class="sill-grain"></i>...</section>
 ```
 
-**Page**: `<main class="sill-page">`, `data-wide` for a desk. **Stack**: `<div class="sill-stack" data-gap="2|4|6|8">`. **Line**: `<div class="sill-line" data-spread>`. **Tiles**: `<div class="sill-tiles" style="--tile: 240px">`.
+**Page**: `<main class="sill-page">`, `data-wide` for a desk. **Stack**: `<div class="sill-stack" data-gap="2|4|6|8">`. **Line**: `<div class="sill-line" data-spread>`. **Tiles**: `<div class="sill-tiles" style="--tile: 240px">`. SwiftUI: `SillPage { }`, `VStack(spacing: SillSpace.s4)`, `HStack`, `SillTiles { }` for panes of equal height. Buttons side by side go in `SillButtons { }`, which stacks them when the text is large. To hold something at the bottom while the page scrolls, `.sillDock { SillPrompt(...) }`.
 
 Do not put an instrument inside a pane, or a pane inside a pane. Use space, or a `well` background, to group inside one.
 

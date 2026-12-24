@@ -6,6 +6,7 @@ public struct SillPane<Content: View>: View {
     @Environment(\.sillLight) private var light
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var still
+    @Environment(\.sillFills) private var fills
 
     /// - Parameters:
     ///   - level: How high the light stands, 0 to 1. Use a real measurement when there is one.
@@ -16,7 +17,7 @@ public struct SillPane<Content: View>: View {
 
     public var body: some View {
         let shape = RoundedRectangle.sill(radius)
-        content.padding(padding).frame(maxWidth: .infinity, alignment: .leading)
+        content.padding(padding).frame(maxWidth: .infinity, maxHeight: fills ? .infinity : nil, alignment: .topLeading)
             .background { if level > 0 { LivingLight(level: level, lean: lean, pulse: pulse, light: light, emitted: scheme == .dark).clipShape(shape) } }
             .background(Color.sill.pane, in: shape)
             .containerShape(shape)
@@ -72,7 +73,34 @@ private struct Spill: View {
     @Environment(\.sillLight) private var light
     var body: some View {
         if level > 0.01 {
-            RoundedRectangle.sill(radius).fill(light.body).padding(.horizontal, 26).offset(y: 34 * level).blur(radius: 6 + 34 * level).opacity(min(1, level * 8) * 0.62).allowsHitTesting(false).accessibilityHidden(true)
+            RoundedRectangle.sill(radius).fill(light.body).padding(.horizontal, 26).padding(.top, 52).offset(y: 30 * level).blur(radius: 5 + 24 * level).opacity(min(1, level * 8) * 0.62).allowsHitTesting(false).accessibilityHidden(true)
         }
+    }
+}
+
+extension EnvironmentValues { @Entry var sillFills = false }
+
+/// Panes next to each other, all as tall as the tallest. With very large text they stack.
+public struct SillTiles<Content: View>: View {
+    let content: Content
+    @Environment(\.dynamicTypeSize) private var type
+    public init(@ViewBuilder content: () -> Content) { self.content = content() }
+    public var body: some View {
+        if type.isAccessibilitySize {
+            VStack(spacing: SillSpace.s4) { content }
+        } else {
+            HStack(alignment: .top, spacing: SillSpace.s4) { content }.fixedSize(horizontal: false, vertical: true).environment(\.sillFills, true)
+        }
+    }
+}
+
+/// A single column to read or work down. It stays 640 wide on iPad, because wider lines are harder to read.
+public struct SillPage<Content: View>: View {
+    let spacing: CGFloat, content: Content
+    public init(spacing: CGFloat = SillSpace.s6, @ViewBuilder content: () -> Content) { self.spacing = spacing; self.content = content() }
+    public var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: spacing) { content }.frame(maxWidth: 640).padding(SillSpace.s4).frame(maxWidth: .infinity)
+        }.sillRoom()
     }
 }

@@ -36,9 +36,20 @@ extension View {
     /// The floating-control material: Liquid Glass on iOS 26 and later, a system material before.
     public func sillGlass(interactive: Bool = false) -> some View { sillGlass(in: Capsule(), interactive: interactive) }
 
-    @ViewBuilder public func sillGlass<S: Shape>(in shape: S, interactive: Bool = false) -> some View {
-        if #available(iOS 26, *) { glassEffect(interactive ? .regular.interactive() : .regular, in: shape) }
+    /// - Parameter tint: Makes the glass more solid. Use it under anything a person has to read, such as a text field.
+    @ViewBuilder public func sillGlass<S: Shape>(in shape: S, interactive: Bool = false, tint: Color? = nil) -> some View {
+        if #available(iOS 26, *) { glassEffect(.regular.tint(tint).interactive(interactive), in: shape) }
         else { background(.regularMaterial, in: shape).overlay { shape.stroke(Color.sill.line, lineWidth: 1).allowsHitTesting(false) } }
+    }
+}
+
+extension View {
+    /// Keeps something on the sill while the page scrolls behind it. What passes underneath softens, so nothing has to be read through glass.
+    @ViewBuilder public func sillDock<Dock: View>(@ViewBuilder _ dock: () -> Dock) -> some View {
+        let held = dock().frame(maxWidth: 640).padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 6)
+        if #available(iOS 26, *) { safeAreaBar(edge: .bottom, spacing: 0) { held } } else {
+            safeAreaInset(edge: .bottom, spacing: 0) { held.background { LinearGradient(colors: [Color.sill.room.opacity(0), Color.sill.room], startPoint: .top, endPoint: .center).ignoresSafeArea() } }
+        }
     }
 }
 
@@ -57,7 +68,8 @@ public struct SillPrompt: View {
                 .frame(width: 44, height: 44).background { Circle().fill(Color.sill.solid).overlay { EllipticalGradient(colors: [light.core, light.core.opacity(0)], center: UnitPoint(x: 0.5, y: 1.08), startRadiusFraction: 0, endRadiusFraction: 0.55).clipShape(.circle) } }
                 .contentShape(.circle).padding(2).opacity(text.isEmpty ? 0.4 : 1).disabled(text.isEmpty || busy)
         }
-        .padding(6).sillGlass(in: RoundedRectangle.sill(31))
+        .multilineTextAlignment(.leading)
+        .padding(6).sillGlass(in: RoundedRectangle.sill(31), tint: Color.sill.glass)
         .shadow(color: focused ? light.beam.opacity(0.35) : .clear, radius: 18, y: 8)
         .animation(.sill.quick, value: focused)
     }

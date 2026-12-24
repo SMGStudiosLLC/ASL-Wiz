@@ -12,15 +12,17 @@ public struct SillButtonStyle: ButtonStyle {
     @Environment(\.sillBusy) private var busy
     @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
 
-    private var height: CGFloat { (size == .small || size == .mini ? SillSize.controlS : size == .large || size == .extraLarge ? SillSize.controlL : SillSize.controlM) * min(scale, 1.5) }
+    // whole points: a fraction here leaves the words a hair short of room, and they wrap
+    private var height: CGFloat { ((size == .small || size == .mini ? SillSize.controlS : size == .large || size == .extraLarge ? SillSize.controlL : SillSize.controlM) * min(scale, 1.5)).rounded() }
 
     public func makeBody(configuration: Configuration) -> some View {
         let small = size == .small || size == .mini, large = size == .large || size == .extraLarge
         configuration.label
             .labelStyle(SillLabelStyle())
             .font(.system(small ? .subheadline : .body, weight: large ? .semibold : .medium))
+            .multilineTextAlignment(.center)
             .foregroundStyle(foreground)
-            .padding(.horizontal, round ? 0 : height * 0.46)
+            .padding(.horizontal, round ? 0 : (height * 0.46).rounded())
             .frame(minWidth: height, maxWidth: wide ? .infinity : nil, minHeight: height)
             .frame(width: round ? height : nil)
             .background { surface }
@@ -97,4 +99,16 @@ extension ButtonStyle where Self == SillButtonStyle {
     /// Icon only. Give the button a text label anyway, for VoiceOver.
     public static var sillRound: SillButtonStyle { .init(kind: .quiet, wide: false, round: true) }
     public static var sillRoundSolid: SillButtonStyle { .init(kind: .solid, wide: false, round: true) }
+}
+
+/// Buttons side by side. When they do not fit, because the text is large or the words are long, they stack.
+public struct SillButtons<Content: View>: View {
+    let content: Content
+    public init(@ViewBuilder content: () -> Content) { self.content = content() }
+    public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: SillSpace.s3) { content }
+            VStack(alignment: .leading, spacing: SillSpace.s2) { content }
+        }
+    }
 }

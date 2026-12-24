@@ -3,15 +3,16 @@ import SwiftUI
 /// A state: icon, word and light together. There is no way to make one without the word.
 public struct SillStatus: View {
     public enum State: Sendable { case good, caution, alert, info }
-    let state: State, text: LocalizedStringKey, boxed: Bool
+    let state: State, text: LocalizedStringKey, icon: SillIcon?, boxed: Bool
     @Environment(\.colorScheme) private var scheme
     @Environment(\.sillLight) private var home
-    public init(_ state: State, _ text: LocalizedStringKey, boxed: Bool = false) { self.state = state; self.text = text; self.boxed = boxed }
+    /// - Parameter icon: Leave it out for the usual one, or say it more exactly: a clock for late, a calendar for a date.
+    public init(_ state: State, _ text: LocalizedStringKey, icon: SillIcon? = nil, boxed: Bool = false) { self.state = state; self.text = text; self.icon = icon; self.boxed = boxed }
 
     private var light: SillLight { state.light(home) }
 
     public var body: some View {
-        HStack(spacing: 6) { Image(sill: state.icon).accessibilityHidden(true); Text(text) }
+        HStack(spacing: 6) { Image(sill: icon ?? state.icon).accessibilityHidden(true); Text(text) }
             .font(.subheadline.weight(.medium)).foregroundStyle(light.ink(scheme))
             .padding(.horizontal, boxed ? 11 : 0).padding(.vertical, boxed ? 5 : 0)
             .background { if boxed { Capsule().fill(light.beam.opacity(0.14)) } }

@@ -40,30 +40,29 @@ struct Home: View {
 // MARK: - Weather: the light is the sky, and it follows the hour
 struct WeatherScreen: View {
     private let hours: [(String, SillIcon, Int)] = [("Now", .cloud, 21), ("1 PM", .cloud, 22), ("2 PM", .wind, 22), ("3 PM", .wind, 20), ("4 PM", .cloud, 19), ("5 PM", .moon, 18), ("6 PM", .moon, 17)]
-    @State private var picked = 0
+    @Environment(\.dynamicTypeSize) private var type
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                SillInstrument(level: 0.5, padding: 28) {
-                    VStack(alignment: .leading, spacing: 22) {
-                        HStack(alignment: .top) { SillReadout("**21°** now\nin **Baku**\nfeels **17°**"); SillObject(.sunCloud, size: 96, glow: 0.8) }
-                        SillReadout("**Windy** for the next 3 hours", type: .title3)
-                        ScrollView(.horizontal) {
-                            HStack(spacing: 20) {
-                                ForEach(hours.indices, id: \.self) { i in
-                                    VStack(spacing: 8) { Text(hours[i].0).font(.caption.weight(.medium)).opacity(0.75); Image(sill: hours[i].1).font(.title3).frame(height: 24); Text("\(hours[i].2)°").font(.body.weight(.medium)).monospacedDigit() }.frame(minWidth: 44)
-                                }
-                            }.foregroundStyle(.white)
-                        }.scrollIndicators(.hidden)
-                    }
-                }.sillLight(.sky)
-                HStack(spacing: 16) {
-                    SillPane { SillStat("Wind", value: "34", note: "km/h from the north") }
-                    SillPane(level: 0.3) { SillStat("Sunset", value: "17:58", note: "in 5 hours") }.sillLight(.ember)
+        SillPage(spacing: 16) {
+            SillInstrument(level: 0.5, padding: 28) {
+                VStack(alignment: .leading, spacing: 22) {
+                    if type.isAccessibilitySize { SillObject(.sunCloud, size: 72, glow: 0.8); SillReadout("**21°** now in **Baku**, feels **17°**") }
+                    else { HStack(alignment: .top) { SillReadout("**21°** now\nin **Baku**\nfeels **17°**"); SillObject(.sunCloud, size: 96, glow: 0.8) } }
+                    SillReadout("**Windy** for the next 3 hours", type: .title3)
+                    ScrollView(.horizontal) {
+                        HStack(spacing: 20) {
+                            ForEach(hours.indices, id: \.self) { i in
+                                VStack(spacing: 8) { Text(hours[i].0).font(.caption.weight(.medium)).opacity(0.75); Image(sill: hours[i].1).font(.title3).frame(height: 24); Text("\(hours[i].2)°").font(.body.weight(.medium)).monospacedDigit() }.frame(minWidth: 44)
+                            }
+                        }.foregroundStyle(.white)
+                    }.scrollIndicators(.hidden)
                 }
-                SillNotice(.caution, title: "Gusts up to 60 km/h", message: "Bring in anything loose from the balcony before 2 PM.")
-            }.padding(16)
-        }.sillRoom()
+            }.sillLight(.sky)
+            SillTiles {
+                SillPane { SillStat("Wind", value: "34", note: "km/h from the north") }
+                SillPane(level: 0.3) { SillStat("Sunset", value: "17:58", note: "in 5 hours") }.sillLight(.ember)
+            }
+            SillNotice(.caution, title: "Gusts up to 60 km/h", message: "Bring in anything loose from the balcony before 2 PM.")
+        }
     }
 }
 
@@ -117,26 +116,25 @@ struct TodayScreen: View {
     @State private var text = ""
     @State private var toast: SillToast?
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                SillReadout("Good morning, **Ana**. Dinner is at **7:30** and you still need **a table**.").padding(.horizontal, 4)
-                SillPane(level: 0.42, pulse: .work) {
-                    VStack(alignment: .leading, spacing: 18) {
-                        Text("Finding a table for four").sillType(.title3)
-                        SillSteps([.init(id: 1, "Read your notes about dinner", .done, note: "2s"), .init(id: 2, "Checked who eats what", .done, note: "1s"), .init(id: 3, "Calling Lupa on 5th", .now), .init(id: 4, "Send everyone the address", .next)])
-                        HStack { Button("Take over") {}.buttonStyle(.sillQuiet); Button("Stop") {}.buttonStyle(.sillPlain) }.controlSize(.small)
-                    }
-                }.sillLight(.iris)
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("You could also").font(.headline).padding(.leading, 6)
-                    SillChoice("Plan ahead for birthdays", object: .gift) { toast = SillToast("Added to Sunday", icon: .checkCircle, action: "Undo") {} }
-                    SillChoice("Find concerts I would love", object: .ticket) {}
-                    SillChoice("Help me learn a language", object: .chat) {}
+        SillPage {
+            SillReadout("Good morning, **Ana**. Dinner is at **7:30** and you still need **a table**.").padding(.horizontal, 4)
+            SillPane(level: 0.42, pulse: .work) {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text("Finding a table for four").sillType(.title3)
+                    SillSteps([.init(id: 1, "Read your notes about dinner", .done, note: "2s"), .init(id: 2, "Checked who eats what", .done, note: "1s"), .init(id: 3, "Calling Lupa on 5th", .now), .init(id: 4, "Send everyone the address", .next)])
+                    SillButtons { Button("Take over") {}.buttonStyle(.sillQuiet); Button("Stop") {}.buttonStyle(.sillPlain) }.controlSize(.small)
                 }
-            }.padding(16).padding(.top, 8)
+            }.sillLight(.iris)
+            VStack(alignment: .leading, spacing: 10) {
+                Text("You could also").font(.headline).padding(.leading, 6)
+                SillChoice("Plan ahead for birthdays", object: .gift) { toast = SillToast("Added to Sunday", icon: .checkCircle, action: "Undo") {} }
+                SillChoice("Find concerts I would love", object: .ticket) {}
+                SillChoice("Help me learn a language", object: .chat) {}
+            }
         }
-        .safeAreaInset(edge: .bottom) { SillPrompt("Ask or describe anything", text: $text, attach: {}) { text = "" }.padding(.horizontal, 12).padding(.bottom, 6) }
-        .sillRoom().sillToast($toast).sillLight(.ember)
+        .sillToast($toast)
+        .sillDock { SillPrompt("Ask or describe anything", text: $text, attach: {}) { text = "" } }
+        .sillLight(.ember)
     }
 }
 
@@ -174,22 +172,23 @@ struct InvoicesScreen: View {
     var body: some View {
         List {
             Section {
-                VStack(alignment: .leading, spacing: 24) {
-                    SillReadout(late > 0 ? "You are owed **\(money(total))**. **\(money(late))** of it is **late**." : "You are owed **\(money(total))**. None of it is **late**.")
-                    if let first = bills.first { next(first) }
-                }
-            }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
-            Section("Who owes you") {
                 ForEach(bills) { bill in
                     SillRow(LocalizedStringKey(bill.who), detail: LocalizedStringKey("Invoice \(String(bill.id))")) {
                         VStack(alignment: .trailing, spacing: 2) {
                             Text(money(bill.amount)).monospacedDigit().foregroundStyle(Color.sill.ink)
-                            SillStatus(bill.left < 0 ? .caution : .info, LocalizedStringKey(bill.due))
+                            SillStatus(bill.left < 0 ? .caution : .info, LocalizedStringKey(bill.due), icon: bill.left < 0 ? .clock : .calendar)
                         }
                     }
                     .swipeActions(edge: .trailing, allowsFullSwipe: true) { Button("Paid", systemImage: SillIcon.check.symbol) { paid(bill) }.tint(SillLight.good.beam) }
                     .contextMenu { Button("Mark as paid", systemImage: SillIcon.check.symbol) { paid(bill) } }
                 }
+            } header: {
+                // a list cuts off light that spills out of a row, but not out of a header
+                VStack(alignment: .leading, spacing: 24) {
+                    SillReadout(late > 0 ? "You are owed **\(money(total))**. **\(money(late))** of it is **late**." : "You are owed **\(money(total))**. None of it is **late**.")
+                    if let first = bills.first { next(first) }
+                    Text("Who owes you").font(.headline).foregroundStyle(Color.sill.ink)
+                }.textCase(nil).padding(.bottom, 8).listRowInsets(EdgeInsets())
             }
         }
         .sillList().navigationBarTitleDisplayMode(.inline).sillToast($toast).sillLight(.tide)
@@ -201,7 +200,7 @@ struct InvoicesScreen: View {
                 Text(bill.left < 0 ? "\(bill.who) is \(-bill.left) days late with \(money(bill.amount))" : "Nothing needs you today").sillType(.title3).foregroundStyle(Color.sill.ink)
                 if bill.left < 0 { Button("Remind \(bill.who)") { toast = SillToast("Reminder sent to \(bill.who)", icon: .checkCircle, action: "Undo") {} }.buttonStyle(.sillSolid) }
             }
-        }.sillLight(bill.left < 0 ? .caution : .good).padding(.bottom, 20)
+        }.sillLight(bill.left < 0 ? .caution : .good)
     }
 
     private func paid(_ bill: Invoice) {
@@ -236,9 +235,9 @@ struct ControlsScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                HStack { Button("Start driving") {}.buttonStyle(.sillSolid); Button("Later") {}.buttonStyle(.sillQuiet) }.controlSize(.large)
-                HStack { Button("New task", systemImage: SillIcon.plus.symbol) {}.buttonStyle(.sillSolid); Button("Share", systemImage: SillIcon.share.symbol) {}.buttonStyle(.sillQuiet); Button("Skip") {}.buttonStyle(.sillPlain) }
-                HStack { Button("Save") {}.buttonStyle(.sillSolid).sillBusy(true); Button("Delete") {}.buttonStyle(.sillAlert); Button("Off") {}.buttonStyle(.sillQuiet).disabled(true) }.controlSize(.small)
+                SillButtons { Button("Start driving") {}.buttonStyle(.sillSolid); Button("Later") {}.buttonStyle(.sillQuiet) }.controlSize(.large)
+                SillButtons { Button("New task", systemImage: SillIcon.plus.symbol) {}.buttonStyle(.sillSolid); Button("Share", systemImage: SillIcon.share.symbol) {}.buttonStyle(.sillQuiet); Button("Skip") {}.buttonStyle(.sillPlain) }
+                SillButtons { Button("Save") {}.buttonStyle(.sillSolid).sillBusy(true); Button("Delete") {}.buttonStyle(.sillAlert); Button("Off") {}.buttonStyle(.sillQuiet).disabled(true) }.controlSize(.small)
                 SillPane {
                     VStack(spacing: 18) {
                         Toggle("Sleep mode", isOn: $on)

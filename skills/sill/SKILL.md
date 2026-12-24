@@ -53,7 +53,7 @@ More, with worked choices for 20 kinds of app: `references/light.md`.
 ## Shapes
 
 - **Stage.** One live thing fills the screen: a map, a camera, a canvas, the app someone is making. One card at a time sits over it, and the bar stays put. The live thing never leaves. `Stage` / `SillStage` / `.sill-stage`.
-- **Page.** A single column to read or work down, 640 wide at most. Lists, settings, articles, a conversation. `Page` / `ScrollView` / `.sill-page`.
+- **Page.** A single column to read or work down, 640 wide at most. Lists, settings, articles, a conversation. `Page` / `SillPage` / `.sill-page`.
 - **Instrument.** One fact, full screen or a card: a timer, the weather, a score. `Instrument` / `SillInstrument` / `.sill-instrument`.
 - **Desk.** A wide page, 1120 at most, for work that is mostly rows: invoices, orders, people. Readout, then one lit pane about what needs doing, then a line of filters, then the table. On a phone the table folds into a list by itself. `<Page wide>` / `.sill-page[data-wide]` / `NavigationSplitView`. Start from `guide/screens/desk.html`.
 
