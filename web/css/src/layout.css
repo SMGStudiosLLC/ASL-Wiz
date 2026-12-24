@@ -7,11 +7,13 @@
 
   /* ---- the sill: the bar at the bottom that never moves and never changes its mind.
      Places to go on the left, the one thing to do on the right. The light sits under where you are. */
-  .sill-bar { --_i: 0; --_n: 4; position: fixed; z-index: 10; inset: auto 0 calc(14px + env(safe-area-inset-bottom)); margin-inline: auto; width: fit-content; max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
-  .sill-bar[data-static] { position: relative; inset: auto; }
-  /* the page dims into the room before it reaches the bar, so nothing has to be read through glass */
-  .sill-bar:not([data-static])::before { content: ""; position: fixed; z-index: -1; inset: auto 0 -140px; height: calc(var(--sill-bar) + 196px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--sill-room) calc(140px + 14%), color-mix(in oklab, var(--sill-room) 84%, transparent) calc(140px + 28%), transparent); pointer-events: none; }
-  :is(.sill-stage, .sill-instrument) .sill-bar::before, .sill-bar[data-bare]::before { display: none; }
+  .sill-bar { --_i: 0; --_n: 4; position: fixed; z-index: 10; inset: auto 0 0; padding: 42px 12px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; pointer-events: none;
+    /* The page dims into the room before it reaches the bar, so nothing has to be read through glass. The bar itself is
+       full width to carry this: Safari paints the space behind its own toolbar to match a wide element at the very edge. */
+    background: linear-gradient(to top, var(--sill-room) 22%, color-mix(in oklab, var(--sill-room) 84%, transparent) 56%, transparent); }
+  .sill-bar > * { pointer-events: auto; }
+  .sill-bar[data-static] { position: relative; inset: auto; width: fit-content; max-width: 100%; margin-inline: auto; padding: 0; background: none; }
+  :is(.sill-stage, .sill-instrument) .sill-bar, .sill-bar[data-bare] { background: none; }
   .sill-bar > nav, .sill-bar > .sill-bar-part { position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(68px, 16vw), 1fr); min-width: 0; max-width: 100%; height: var(--sill-bar); padding: 5px; border-radius: 99px; overflow: clip; }
   .sill-bar > .sill-bar-part { display: flex; align-items: center; gap: 4px; }
   .sill-bar nav > :is(a, button) { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 0 10px; border-radius: 99px; text-decoration: none; font: 500 0.6875rem/1.2 var(--sill-font-text); letter-spacing: 0.01em; color: var(--sill-ink-soft); transition: color 160ms ease; -webkit-tap-highlight-color: transparent; }
@@ -36,7 +38,7 @@
   /* wide: the card moves to the side and the sill runs the whole width, like a real one */
   @container (min-width: 860px) {
     .sill-stage > .sill-over { width: var(--sill-card); margin: 20px 0 calc(var(--sill-bar-space) + 2px) 20px; }
-    .sill-stage > .sill-bar { inset-inline: 20px; width: auto; max-width: none; justify-content: space-between; }
+    .sill-stage > .sill-bar { padding-inline: 20px; justify-content: space-between; }
     .sill-stage > .sill-bar > .sill-prompt { width: var(--sill-card); }
   }
 

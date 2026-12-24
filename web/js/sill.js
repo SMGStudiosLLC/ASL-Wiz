@@ -78,7 +78,7 @@ const strip = s => { s.style.setProperty('--_l', s.scrollLeft > 4 ? '36px' : '0p
 // an object's light waits for its picture
 const wait = i => { if (!i.complete) i.dataset.wait = ''; };
 // when the bar needs two rows, the page and the toasts make room for both
-const bars = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(es => es.forEach(({ target: b }) => { const h = b.isConnected ? b.offsetHeight : 0, s = document.documentElement.style; if (h > 80) s.setProperty('--sill-bar-space', h + 28 + 'px'); else s.removeProperty('--sill-bar-space'); }));
+const bars = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(es => es.forEach(({ target: b, contentRect: r }) => { const h = b.isConnected ? r.height : 0, s = document.documentElement.style; if (h > 80) s.setProperty('--sill-bar-space', h + 28 + 'px'); else s.removeProperty('--sill-bar-space'); }));
 const scan = root => { root.querySelectorAll?.('.sill-bar:not([data-static])').forEach(b => bars?.observe(b)); root.querySelectorAll?.('.sill-object > img[loading="lazy"]').forEach(wait); root.querySelectorAll?.('.sill-slider').forEach(fillSlider); root.querySelectorAll?.('.sill-strip').forEach(strip); };
 
 if (typeof document !== 'undefined' && !document._sill) {

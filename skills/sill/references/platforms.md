@@ -22,6 +22,8 @@ What each part leans on, as of December 2026, and what happens without it:
 
 React: thin wrappers over the same HTML, React 18 and up, works with server rendering, and in Next.js straight from a server component. Components take real HTML attributes. State lives in your app.
 
+Safari on iPhone floats its toolbar over the page and colors the space behind it to match a full-width fixed element at the very bottom. `.sill-bar` is that element, which is why it spans the screen. If you build your own fixed bar, make its outer element full width too, or the page shows through under the toolbar.
+
 Bundlers: Next.js and Vite rewrite some of this CSS for older browsers. That is fine; `tools/tests/bundler.cjs` compares every example screen before and after. If you add a color that depends on the appearance, put `light-dark()` on the element that uses it, not in a variable higher up.
 
 Other frameworks: use the HTML. Tailwind: load `sill.css` and use its variables in arbitrary values, `bg-[var(--sill-pane)]`. Do not rebuild the components in utilities.
