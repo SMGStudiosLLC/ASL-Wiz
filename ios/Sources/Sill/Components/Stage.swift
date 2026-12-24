@@ -34,7 +34,9 @@ public struct SillBar<Content: View>: View {
 
 extension View {
     /// The floating-control material: Liquid Glass on iOS 26 and later, a system material before.
-    @ViewBuilder public func sillGlass(in shape: some Shape = Capsule(), interactive: Bool = false) -> some View {
+    public func sillGlass(interactive: Bool = false) -> some View { sillGlass(in: Capsule(), interactive: interactive) }
+
+    @ViewBuilder public func sillGlass<S: Shape>(in shape: S, interactive: Bool = false) -> some View {
         if #available(iOS 26, *) { glassEffect(interactive ? .regular.interactive() : .regular, in: shape) }
         else { background(.regularMaterial, in: shape).overlay { shape.stroke(Color.sill.line, lineWidth: 1).allowsHitTesting(false) } }
     }

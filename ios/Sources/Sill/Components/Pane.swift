@@ -32,6 +32,12 @@ public struct SillInstrument<Content: View>: View {
     @Environment(\.sillLight) private var light
     @Environment(\.accessibilityReduceMotion) private var still
 
+    /// A bright line at the top, and the light showing through the rim near the bottom.
+    private var edge: [Gradient.Stop] {
+        let on = min(1, level * 8), low: Color = level > 0.01 ? light.core : Color.white.opacity(0.1)
+        return [stop(Color.white.opacity(0.34), 0), stop(Color.white.opacity(0.09), 0.2), stop(Color.white.opacity(0.07), max(0.21, 1 - level)), stop(light.body.opacity(on), max(0.22, 1 - level * 0.46)), stop(low, 1)]
+    }
+
     public init(level: Double = SillLevel.rest, lean: Double = 0, pulse: SillPulse = .rest, padding: CGFloat = SillSpace.s6, radius: CGFloat = SillRadius.sheet, @ViewBuilder content: () -> Content) {
         self.level = level; self.lean = lean; self.pulse = pulse; self.padding = padding; self.radius = radius; self.content = content()
     }
@@ -41,13 +47,13 @@ public struct SillInstrument<Content: View>: View {
         content.padding(padding).frame(maxWidth: .infinity, alignment: .leading)
             .background {
                 ZStack {
-                    LinearGradient(stops: [.init(color: Color(white: 0.125), location: 0), .init(color: Color(white: 0.068), location: 0.4), .init(color: Color(white: 0.056), location: 1)], startPoint: .top, endPoint: .bottom)
+                    LinearGradient(stops: glassBody, startPoint: .top, endPoint: .bottom)
                     LivingLight(level: level, lean: lean, pulse: pulse, light: light, emitted: true)
-                    LinearGradient(stops: [.init(color: .white.opacity(0.27), location: 0), .init(color: .white.opacity(0.115), location: 0.032), .init(color: .white.opacity(0.03), location: 0.08), .init(color: .clear, location: 0.13)], startPoint: .top, endPoint: .bottom)
+                    LinearGradient(stops: glassSheen, startPoint: .top, endPoint: .bottom)
                     Grain()
                 }.clipShape(shape)
             }
-            .overlay { shape.strokeBorder(LinearGradient(stops: [.init(color: .white.opacity(0.34), location: 0), .init(color: .white.opacity(0.09), location: 0.2), .init(color: .white.opacity(0.07), location: max(0.21, 1 - level)), .init(color: light.body.opacity(min(1, level * 8)), location: max(0.22, 1 - level * 0.46)), .init(color: level > 0.01 ? light.core : .white.opacity(0.1), location: 1)], startPoint: .top, endPoint: .bottom), lineWidth: 1).allowsHitTesting(false) }
+            .overlay { shape.strokeBorder(LinearGradient(stops: edge, startPoint: .top, endPoint: .bottom), lineWidth: 1).allowsHitTesting(false) }
             .containerShape(shape)
             .background { Spill(level: level, radius: radius) }
             .animation(still ? .linear(duration: 0.2) : .sill.swell, value: level)
@@ -55,6 +61,10 @@ public struct SillInstrument<Content: View>: View {
             .environment(\.colorScheme, .dark)
     }
 }
+
+private func stop(_ color: Color, _ location: Double) -> Gradient.Stop { Gradient.Stop(color: color, location: CGFloat(location)) }
+private let glassBody: [Gradient.Stop] = [stop(Color(white: 0.125), 0), stop(Color(white: 0.068), 0.4), stop(Color(white: 0.056), 1)]
+private let glassSheen: [Gradient.Stop] = [stop(Color.white.opacity(0.27), 0), stop(Color.white.opacity(0.115), 0.032), stop(Color.white.opacity(0.03), 0.08), stop(Color.clear, 0.13)]
 
 /// Light leaving a pane. This takes the place of a drop shadow.
 private struct Spill: View {

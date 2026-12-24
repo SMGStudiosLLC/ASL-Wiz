@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 
 enum SillFonts {
-    static let bundle = Bundle.module
+    static var bundle: Bundle { .module }
     /// Registers the bundled faces once, the first time any of them is asked for.
     static let ready: Bool = {
         for name in ["SillDisplay", "SillText"] {
