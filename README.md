@@ -2,7 +2,7 @@
 
 A design system for web and iOS. Every screen is quiet graphite or white, with one light rising from its lower edge, and the light always tells you something.
 
-Open the guide: `npm run guide`, then http://localhost:4173. It has six working screens, every component, 69 rendered objects, 146 line icons, and code to copy.
+Open the guide: `npm run guide`, then http://localhost:4173. It has seven working screens, every component, 69 rendered objects, 146 line icons, and code to copy.
 
 ## What is here
 
@@ -18,26 +18,26 @@ Open the guide: `npm run guide`, then http://localhost:4173. It has six working 
 | `tokens` | Every value, in the W3C token format, plus files Figma can import |
 | `skills/sill`, `AGENTS.md`, `DESIGN.md` | For AI agents: the method, an index, the values |
 | `guide` | The guide and its example screens |
+| `starters` | The first screen a new app gets |
 | `tools` | What builds and checks all of it |
 
 ## Start
 
-Web:
+One command puts Sill into an app, new or existing, together with the instructions its agent needs:
 
-```html
-<link rel="stylesheet" href="css/sill.css">
-<script type="module" src="js/sill.js"></script>
-<script type="module" src="js/icons.js"></script>
-<body data-light="sky">
-  <section class="sill-instrument" style="--level: 0.5"><p class="sill-readout"><b>21°</b> now in <b>Baku</b></p></section>
-</body>
+```bash
+npm install                                          # once, in this folder
+node tools/add.mjs ../my-app                         # an existing app: it works out React, iOS or plain web
+node tools/add.mjs ../my-app --ios --name "Wayfare"  # an empty folder: also writes a first screen (or --react, --web)
 ```
 
-React: `npm install`, `npm run build -w web/react`, copy `web/react/dist` into your app as `src/sill`, then `import { Instrument } from './sill'`.
+It never changes your files, except to add one marked section to `AGENTS.md` or `CLAUDE.md`. Run it again to update. Then tell your agent what you want built; it will find the rest.
 
-iOS: in Xcode, File, Add Package Dependencies, Add Local, choose the `ios` folder.
+By hand:
 
-With an agent: put this folder in the project and say "Build this with Sill. Read sill/AGENTS.md first."
+- **Web**: copy `web/css/sill.css`, `web/css/fonts`, `web/js` and `web/objects`, link the stylesheet, load `sill.js` and `icons.js` as modules, and set `data-light="sky"` on the body.
+- **React**: `npm run build -w web/react`, copy `web/react/dist` into the app as `src/sill`, then `import { Instrument } from './sill'` and `import './sill/sill.css'`.
+- **iOS**: in Xcode, File, Add Package Dependencies, Add Local, choose the `ios` folder.
 
 ## Commands
 

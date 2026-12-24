@@ -103,7 +103,7 @@ const I = icon, A = [
   ['Empty', 'An object, a sentence, one thing to do.', `<div class="sill-pane"><div class="sill-empty" style="padding:8px 0">${object('package', 112, 0.8)}<h4 class="sill-title-3" style="margin:0">Nothing on the way</h4><p>Orders show up here the moment a shop sends them.</p><button class="sill-button" data-kind="solid">Track a parcel</button></div></div>`],
 ];
 $('#bench').innerHTML = A.map(([t, p, h]) => `<article><h3>${t}</h3><p>${p}</p>${h}</article>`).join('');
-document.body.insertAdjacentHTML('beforeend', `<dialog id="sh1" class="sill-sheet" closedby="any" aria-labelledby="sh1t"><span class="sill-grab" aria-hidden="true"></span><header class="sill-sheet-head"><h2 class="sill-title-2" id="sh1t">Share this trip</h2><button class="sill-button" data-icon data-size="s" data-close aria-label="Close">${I('close')}</button></header><div class="sill-list" style="background:var(--sill-well)"><button class="sill-row" data-plain data-close>${object('chat', 28)}<span class="sill-row-text">Send in a message</span></button><button class="sill-row" data-plain data-close>${object('envelope', 28)}<span class="sill-row-text">Email it</span></button></div></dialog><dialog id="dl1" class="sill-dialog" data-must aria-labelledby="dl1t">${object('photo', 88, 0.8)}<h2 class="sill-title-3" id="dl1t">Delete 24 photos for good?</h2><p>They leave every device you own. This cannot be undone.</p><div class="sill-dialog-actions"><button class="sill-button" data-kind="alert" data-confirm data-close>Delete 24 photos</button><button class="sill-button" data-close autofocus>Keep them</button></div></dialog>`);
+document.body.insertAdjacentHTML('beforeend', `<dialog id="sh1" class="sill-sheet" closedby="any" aria-labelledby="sh1t"><span class="sill-grab" aria-hidden="true"></span><header class="sill-sheet-head"><h2 class="sill-title-2" id="sh1t">Share this trip</h2><button class="sill-button" data-icon data-size="s" data-close aria-label="Close">${I('close')}</button></header><div class="sill-list" style="background:var(--sill-well)"><button class="sill-row" data-plain data-close>${object('chat', 28)}<span class="sill-row-text">Send in a message</span></button><button class="sill-row" data-plain data-close>${object('envelope', 28)}<span class="sill-row-text">Email it</span></button></div></dialog><dialog id="dl1" class="sill-dialog" data-must aria-labelledby="dl1t">${object('photo', 88, 0.8)}<h2 class="sill-title-3" id="dl1t">Delete 24 photos for good?</h2><p>They leave every device you own. This cannot be undone.</p><div class="sill-dialog-actions"><button class="sill-button" data-kind="alert" data-confirm data-close>Delete 24 photos</button><button class="sill-button" data-close>Keep them</button></div></dialog>`);
 $$('[data-toggles]').forEach(g => (g.onclick = e => { const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }));
 $$('form[data-demo]').forEach(f => (f.onsubmit = e => { e.preventDefault(); const t = f.querySelector('textarea'); if (t.value.trim()) toast('On it', { icon: icon('check-circle') }); t.value = ''; }));
 $$('#bench a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
@@ -166,12 +166,11 @@ struct Now: View {
         .sillLight(.sky)
     }
 }`)}`,
-    agent: `<p>Point the agent at the folder and paste this. AGENTS.md is a one-page index it reads first, the skill holds the full method, and the check script fails the work when it drifts.</p>${block('c4', `Build this with the Sill design system in ./sill.
-Read sill/AGENTS.md first, then only the files it points to for this task.
+    agent: `<p>One command puts Sill into an app, new or existing, together with everything an agent reads: the method, every part with code, example screens and the checks. It works out whether the app is React, iOS or plain web. In an empty folder it also writes a first screen.</p>${block('c4', `npm install
+node tools/add.mjs ../my-app`)}<p>Then ask for what you want in your own words. The agent finds the rest by itself. If you like, paste this with it.</p>${block('c5', `Build this with Sill. Read the sill skill first.
 Start from the example screen closest to what I am asking for.
 Pick one light for the app and say why. Give the light a real measurement.
-Before you say it is done, run: node sill/tools/check.mjs <my folder>
-and look at every screen in dark, light, large text and reduced motion.`)}`,
+Run both checks and look at the pictures before you say it is done.`)}`,
   };
   $('#snippets').innerHTML = Object.entries(P).map(([k, h], i) => `<div role="tabpanel" id="u-${k}" aria-labelledby="t-${k}" ${i ? 'hidden' : ''}>${h}</div>`).join('');
 }

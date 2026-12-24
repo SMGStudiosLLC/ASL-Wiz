@@ -1,7 +1,7 @@
 name: ios
 on:
   push:
-    paths: [".github/workflows/ios.yml", "ios/**"]
+    paths: [".github/workflows/ios.yml", "ios/**", "starters/ios/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,11 @@ jobs:
           set -o pipefail
           cd ios && xcodebuild test -scheme Sill -destination "id=$UDID" -derivedDataPath ../dd CODE_SIGNING_ALLOWED=NO > ../test.log 2>&1 || { grep -E "error:|failed|recorded an issue" ../test.log | sort -u | head -40; tail -5 ../test.log; exit 1; }
           grep -E "Test run|passed" ../test.log | tail -6
+      - name: Start a new app with one command and build it
+        run: |
+          set -o pipefail
+          node tools/add.mjs "$RUNNER_TEMP/walk" --ios --name "Lantern Walk"
+          xcodebuild build -project "$RUNNER_TEMP/walk/LanternWalk.xcodeproj" -scheme LanternWalk -destination "id=$UDID" -derivedDataPath dd-walk CODE_SIGNING_ALLOWED=NO > walk.log 2>&1 || { grep -E "error:" walk.log | sort -u | head -30; tail -5 walk.log; exit 1; }
       - name: Photograph every screen
         if: always()
         run: |
@@ -37,6 +42,7 @@ jobs:
             xcrun simctl launch --terminate-running-process $UDID app.sill.gallery -screen $s -look $look > /dev/null; sleep 3.5
             xcrun simctl io $UDID screenshot --type=png shots/$s-$look.png > /dev/null 2>&1
           done; done
+          WALK=$(find dd-walk/Build/Products -name "LanternWalk.app" -maxdepth 2 2>/dev/null | head -1); if [ -n "$WALK" ]; then xcrun simctl install $UDID "$WALK"; xcrun simctl launch $UDID com.example.lanternwalk > /dev/null; sleep 4; xcrun simctl io $UDID screenshot --type=png shots/starter-light.png > /dev/null 2>&1; fi
           xcrun simctl ui $UDID content_size accessibility-large
           for s in weather today controls; do xcrun simctl launch --terminate-running-process $UDID app.sill.gallery -screen $s -look dark > /dev/null; sleep 3; xcrun simctl io $UDID screenshot --type=png shots/$s-largetext.png > /dev/null 2>&1; done
           xcrun simctl ui $UDID content_size large; xcrun simctl shutdown $UDID

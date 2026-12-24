@@ -32,6 +32,8 @@ A design system for web and iOS. Quiet graphite or white surfaces, one light ris
 
 ## Using it in an app
 
+`node tools/add.mjs ../my-app` does all of this for you, for web, React or iOS, and adds the skill, examples and checks to the app. By hand:
+
 - Web: `<link rel="stylesheet" href="sill/web/css/sill.css">`, then `web/js/sill.js` and `web/js/icons.js` as modules (`web/js/chart.js` when a page has a chart). Set `data-light` on `<body>`.
 - React: in the sill folder run `npm install && npm run build -w web/react`, then copy `web/react/dist` into the app, for example to `src/sill`, and import from `./sill` and `./sill/sill.css`. Copying avoids loading React twice, which linking the package can do. Serve `web/objects` at `/objects/`.
 - iOS: add the `ios` folder as a local package. `import Sill`.

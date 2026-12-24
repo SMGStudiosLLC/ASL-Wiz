@@ -9,7 +9,7 @@ import { contrast, over } from './color.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url)), target = process.argv[2];
 let errors = 0, warnings = 0;
 const say = (kind, where, what, fix) => { kind === 'error' ? errors++ : warnings++; console.log(`${kind === 'error' ? 'ERROR' : 'warn '} ${where}\n      ${what}${fix ? `\n      Fix: ${fix}` : ''}`); };
-const walk = (d, out = []) => { for (const f of readdirSync(d)) { if (/^(node_modules|dist|build|\.git|\.build|DerivedData|Generated|vendor|__pycache__)$/.test(f)) continue; const p = join(d, f); statSync(p).isDirectory() ? walk(p, out) : out.push(p); } return out; };
+const walk = (d, out = []) => { for (const f of readdirSync(d)) { if (/^(node_modules|dist|build|\.git|\.build|DerivedData|Generated|vendor|__pycache__)$/.test(f)) continue; const p = join(d, f); if (!statSync(p).isDirectory()) out.push(p); else if (!target || !(f === '.claude' || existsSync(join(p, 'sill.css')) || existsSync(join(p, 'Sources/Sill')))) walk(p, out); } return out; };
 
 if (!target) {
   const J = p => JSON.parse(readFileSync(join(root, p))), L = J('tokens/lights.tokens.json').light, C = { dark: J('tokens/dark.tokens.json').color, light: J('tokens/light.tokens.json').color };

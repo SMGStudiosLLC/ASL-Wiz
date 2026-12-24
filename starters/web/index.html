@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>App name</title>
+<link rel="stylesheet" href="sill/sill.css">
+</head>
+<body data-light="ember">
+<main class="sill-page">
+  <h1 class="sill-readout">This is <b>your first screen</b>. Say <b>one thing</b> here, as a sentence.</h1>
+  <section class="sill-pane" data-lit id="next" style="--level: 0.45">
+    <div class="sill-stack"><h2 class="sill-title-3">The next thing to do goes here</h2>
+      <p class="sill-soft">The light says how much, how soon, or how far along. Set it to something real.</p>
+      <div class="sill-buttons"><button class="sill-button" data-kind="solid" id="try">Try another light</button></div></div>
+  </section>
+  <section><h2 class="sill-list-title">Everything else</h2>
+    <div class="sill-list">
+      <a class="sill-row" href="#"><span class="sill-object" style="--_s:28px"><img src="sill/objects/book.webp" alt=""></span><span class="sill-row-text">Something people keep</span><span class="sill-row-value">3 new</span></a>
+      <a class="sill-row" href="#"><span class="sill-object" style="--_s:28px"><img src="sill/objects/bell.webp" alt=""></span><span class="sill-row-text">Something to remember<small>Next one at 5:30</small></span></a>
+    </div></section>
+</main>
+<div class="sill-bar"><nav class="sill-glass" aria-label="Main">
+  <a href="#" aria-current="page"><svg data-icon="home"></svg>Today</a><a href="#"><svg data-icon="search"></svg>Find</a><a href="#"><svg data-icon="user"></svg>You</a></nav></div>
+<script type="module">
+import './sill/icons.js';
+import { light } from './sill/sill.js';
+const colors = ['ember', 'tide', 'iris', 'leaf', 'sky', 'rose'], next = document.getElementById('next'); let n = 0;
+document.getElementById('try').onclick = () => { light(document.body, { color: colors[++n % colors.length] }); light(next, { level: 0.3 + 0.1 * (n % 5) }); };
+</script>
+</body>
+</html>
