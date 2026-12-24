@@ -184,4 +184,4 @@ $('#basis-rows').innerHTML = [
 /* ---- where you are */
 new IntersectionObserver(e => $('#nav').toggleAttribute('data-away', e[0].isIntersecting), { rootMargin: '-55% 0px 0px 0px' }).observe($('#top'));
 { const links = $$('#nav a'), map = new Map(links.map(a => [a.hash.slice(1), a])); const set = a => { links.forEach(l => l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')); };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && map.has(e.target.id)) set(map.get(e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' }); map.forEach((_, id) => io.observe(document.getElementById(id))); set(links[0]); }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && map.has(e.target.id)) set(map.get(e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' }); let last = links[0]; $$('main > section[id]').forEach(x => { last = map.get(x.id) ?? last; map.set(x.id, last); io.observe(x); }); set(links[0]); }
