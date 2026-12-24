@@ -46,6 +46,6 @@ Ask at the moment it is useful, and say what it does for the person. "Use your l
 
 ## Mechanics
 
-Money and dates follow the person's own country: `new Intl.NumberFormat(undefined, { style: 'currency', currency })`, `new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' })`, and in SwiftUI `.formatted(.currency(code:))` and `.formatted(.dateTime.month().day())`. Say "tomorrow" and "in 3 days" within a week, a date after that. Cents only when they are not zero.
+Money and dates follow the person's own country: `new Intl.NumberFormat(undefined, { style: 'currency', currency })`, `new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' })`, and in SwiftUI `.formatted(.currency(code:))` and `.formatted(.dateTime.month().day())`. Say "tomorrow" and "in 3 days" within a week, a date after that. Cents only when they are not zero. A number never parts from its unit at the end of a line: `Readout` in React ties them, and in HTML write `75&nbsp;kg`.
 
 Sentence case everywhere. No all capitals. Digits, not number words, on screens. 6:40, not 06:40 PM (follow the person's own clock). Units with a space, except degrees and percent. Straight quotes in code and copy. No long dashes. No exclamation mark except for a win the person cares about, once.

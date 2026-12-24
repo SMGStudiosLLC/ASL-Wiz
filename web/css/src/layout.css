@@ -12,7 +12,7 @@
   /* the page dims into the room before it reaches the bar, so nothing has to be read through glass */
   .sill-bar:not([data-static])::before { content: ""; position: fixed; z-index: -1; inset: auto 0 0; height: calc(var(--sill-bar) + 56px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--sill-room) 22%, color-mix(in oklab, var(--sill-room) 84%, transparent) 56%, transparent); pointer-events: none; }
   :is(.sill-stage, .sill-instrument) .sill-bar::before, .sill-bar[data-bare]::before { display: none; }
-  .sill-bar > nav, .sill-bar > .sill-bar-part { position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(68px, 17vw), 1fr); min-width: 0; max-width: 100%; height: var(--sill-bar); padding: 5px; border-radius: 99px; overflow: clip; }
+  .sill-bar > nav, .sill-bar > .sill-bar-part { position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(68px, 16vw), 1fr); min-width: 0; max-width: 100%; height: var(--sill-bar); padding: 5px; border-radius: 99px; overflow: clip; }
   .sill-bar > .sill-bar-part { display: flex; align-items: center; gap: 4px; }
   .sill-bar nav > :is(a, button) { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 0 10px; border-radius: 99px; text-decoration: none; font: 500 0.6875rem/1.2 var(--sill-font-text); letter-spacing: 0.01em; color: var(--sill-ink-soft); transition: color 160ms ease; -webkit-tap-highlight-color: transparent; }
   .sill-bar nav > * > svg { width: 24px; height: 24px; transition: scale var(--sill-press); }

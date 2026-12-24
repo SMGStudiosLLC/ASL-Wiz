@@ -43,7 +43,7 @@ Rules that keep it meaningful:
 
 - **One lit pane per view**, two if the second is small and about something else. If everything glows, nothing does.
 - **The words always say it too.** Turn the light off in your head. If the screen lost information, the words are not finished.
-- **A new color arrives with one swell.** `light()` and the SwiftUI views do this for you. People miss silent color changes at the edge of their sight.
+- **A new color arrives with one swell.** `light()`, the React components and the SwiftUI views do this for you. People miss silent color changes at the edge of their sight.
 - **Failure is words and an icon.** No glow reads as "it failed". Drop the light to 0.1 and say what happened.
 - **Keep small text out of the lowest eighth** of a lit pane, where the light is brightest. Buttons are fine there.
 - **An app picks one home light** and keeps it for years. Not leaf, honey or alert, which are taken by states. Say why it fits in one line.
@@ -59,7 +59,7 @@ More, with worked choices for 20 kinds of app: `references/light.md`.
 
 On wide screens a stage's card moves to the side and the bar runs the full width. A page stays narrow; reading does not get better by being wider.
 
-The bar never scrolls away and what is on it never moves. Places to go on the left, the one action on the right, five things at most.
+The bar never scrolls away and what is on it never moves. The one action may change its name as the task moves on (Finish set, then Skip rest) but not its place. Places to go on the left, the one action on the right, five things at most.
 
 Which button goes in the bar? If the main action is always the same (New trip), it goes in the bar. If it depends on what is on the screen (Remind Northwind), it goes in the pane it is about, and the bar holds only places. A single screen with no other places needs no bar, or a bar with one button: `<div class="sill-bar"><button class="sill-button" data-kind="solid">Mark as taken</button></div>`.
 

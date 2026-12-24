@@ -56,7 +56,7 @@ SillReadout("**21°** now in **Baku**", type: .readoutM, loading: isLoading)
 <span class="sill-object" style="--_s: 96px"><img src="objects/bell.webp" alt=""><i style="mask-image: url(objects/bell.glow.webp)"></i></span>
 ```
 ```tsx
-<Object3D name="bell" size={96} glow />     // serve web/objects at /objects/, or wrap the app in <ObjectsFrom path="...">
+<Object3D name="bell" size={96} glow />     // pictures come from /objects/, or wrap the app in <ObjectsFrom path="...">
 ```
 ```swift
 SillObject(.bell, size: 96, glow: 0.8)
@@ -95,7 +95,7 @@ Styles in SwiftUI: `sillSolid`, `sillSolidWide`, `sillQuiet`, `sillQuietWide`, `
 | Segments, 2 to 5 | `<fieldset class="sill-segments">` of labels with radios, or `role="tablist"` | `<Segments label options value onChange>` | `Picker` with `.segmented` |
 | Chip | `<button class="sill-chip" aria-pressed="true">` | `<Chip pressed>` | `.sillQuiet` small button |
 | Slider | `<input type="range" class="sill-slider">` | `<Slider label value onChange>` | native `Slider` |
-| Stepper | `<div class="sill-stepper" data-min="1"><button data-step="-1">..<output>2</output>..` | `<Stepper label value onChange>` | native `Stepper` |
+| Stepper | `<div class="sill-stepper" data-min="20" data-unit=" kg"><button data-step="-2.5">..<output data-value="60">60 kg</output>..` | `<Stepper label value onChange step={2.5} format>` | native `Stepper` |
 
 ## Fields
 
@@ -129,6 +129,15 @@ List { NavigationLink { Trips() } label: { SillRow("Trips", detail: "Next: Frida
 ```
 
 Links and buttons get a chevron by themselves; `data-plain` removes it. `data-spaced` on the list makes each row its own pane, for a short list of big choices (`SillChoice` in SwiftUI). `<details class="sill-more">` opens in place.
+
+**Countdown**: `useCountdown` keeps time by the clock, so it is right after the phone was locked, and can keep the screen on.
+
+```tsx
+const rest = useCountdown({ awake: true, onEnd: () => setReady(true) });      // rest.start(90)  rest.add(30)  rest.stop()
+<Instrument level={rest.share * 0.7}><Readout size="xl" role="timer">{clock(rest.left)}</Readout></Instrument>
+```
+
+HTML: `const rest = countdown(90, { tick: (left, share) => ..., end, awake: true })` from `sill.js`. SwiftUI: `Text(timerInterval:)` for the figures and `TimelineView` for the light.
 
 **Table**: for rows of figures. With `data-sort`, `sill.js` sorts it when a header is pressed, and a cell can carry its real value in `data-value`. `<Table>` in React sorts by itself. With `data-stack` each line becomes a small card on a phone: the first cell and the `data-main` cell on top, the rest below, named by `data-label`. Put a line of filters above it.
 

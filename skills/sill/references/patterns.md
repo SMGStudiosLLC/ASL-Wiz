@@ -36,6 +36,17 @@ Marking something done is instant with Undo in a toast. The line leaves, the tot
 
 For health, never advise. A missed dose says what happened and where to ask: "Missed at 8:00. Your pharmacist can say whether to take it now." No streaks, no `alert`, no blame.
 
+## Counting down: rest, cooking, focus, a turn in a game
+
+1. The readout says what comes next, not what is happening now: "Next: **Squat**, **75 kg** for **5 reps**". The figures sit under it, `xl`.
+2. The light is the time left: `level = share * 0.7`. It falls as time runs out, and that can be felt from across a room.
+3. At zero: one `notice`, the figures become a word ("Go"), and the main button becomes the next step. On iPhone, `.sensoryFeedback(.success)`, and a Live Activity or a local notification for a phone in a pocket. On the web, keep the screen on with `awake`, offer a short sound that is off until asked for, and say plainly that the page cannot remind anyone once it is closed.
+4. The bar holds the one step: Finish set, Skip rest. Adding time is a quiet button beside the figures.
+5. Changing an amount between rounds is a `Stepper` with real steps: `<Stepper label="Weight" value={kg} step={2.5} min={20} format={n => `${n} kg`} onChange={setKg} />`.
+6. Progress over weeks is a line under its sentence: "Your squat is up **15 kg** since **2 Nov**".
+
+Start from `timer.html` for the look; in React, `useCountdown` replaces its script.
+
 ## Something an AI does for you
 
 1. The prompt lives in the bar.
@@ -69,7 +80,7 @@ The field in the bar or at the top, focused when opened. Before typing: recent t
 
 ## Numbers and charts
 
-Lead with the sentence, then the picture. One series takes the home light's `beam`. For more, use up to five lights that also differ in brightness, and label the lines themselves instead of a legend. Compare with bars or a ring. Avoid circular bars. Figures line up on the right.
+Lead with the sentence, then the picture. Bars start at zero. A line whose values sit far from zero starts just below them, so change can be seen; set `min` to decide yourself. One series takes the home light's `beam`. For more, use up to five lights that also differ in brightness, and label the lines themselves instead of a legend. Compare with bars or a ring. Avoid circular bars. Figures line up on the right.
 
 ## First run
 
