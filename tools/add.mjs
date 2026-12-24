@@ -24,9 +24,11 @@ const title = given ?? basename(app).replace(/[-_]+/g, ' ').replace(/^./, c => c
 let parts = '';
 
 if (kind === 'web') {
-  parts = 'sill/'; copy('web/css/sill.css', 'sill/sill.css'); copy('web/css/fonts', 'sill/fonts'); copy('web/js', 'sill'); copy('web/objects', 'sill/objects'); did.push('sill/: styles, fonts, behavior, icons, charts, objects');
+  // Vue, Svelte, Astro and the like serve whatever is in public or static
+  const home = there.includes('public') ? 'public/sill' : there.includes('static') ? 'static/sill' : 'sill', url = home === 'sill' ? 'sill/' : '/sill/';
+  parts = home + '/'; copy('web/css/sill.css', home + '/sill.css'); copy('web/css/fonts', home + '/fonts'); copy('web/js', home); copy('web/objects', home + '/objects'); did.push(home + '/: styles, fonts, behavior, icons, charts, objects');
   if (empty) { fresh('starters/web/index.html', 'index.html', t => t.replace('App name', title)); did.push('index.html: a first screen'); }
-  next.push(empty ? 'Serve the folder and open it: npx serve ' + (relative(process.cwd(), app) || '.') : 'Add sill/sill.css and sill/sill.js to your page, and data-light="ember" to its body');
+  next.push(empty ? 'Serve the folder and open it: npx serve ' + (relative(process.cwd(), app) || '.') : `Link ${url}sill.css in your page, load ${url}sill.js and ${url}icons.js as modules, and put data-light="ember" on the body`);
 }
 if (kind === 'react') {
   if (!existsSync(join(sill, 'web/react/dist/index.js'))) { console.log('Building the React components first'); execFileSync('npm', ['run', 'build', '-w', 'web/react'], { cwd: sill, stdio: 'inherit' }); }

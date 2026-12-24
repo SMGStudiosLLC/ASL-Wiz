@@ -62,7 +62,7 @@ addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (
   $('#phones').innerHTML = S.map(([n, c]) => `<figure><div class="glass"><iframe src="screens/${n}.html#${look()}" title="${c.split('.')[0]}, a working example" loading="lazy"></iframe></div><figcaption>${c}</figcaption></figure>`).join('');
   { const box = $('#desk .screen'), f = box.firstElementChild; f.src = `screens/desk.html#${look()}`; new ResizeObserver(() => (f.style.scale = box.clientWidth / f.offsetWidth)).observe(box); }
   $$('#phones iframe, #desk iframe').forEach(f => f.addEventListener('load', () => setTimeout(() => (f.dataset.ready = ''), 60)));
-  const sync = () => { const l = look(); $$('#phones iframe, #desk iframe').forEach(f => { const u = f.getAttribute('src').split('#')[0] + '#' + l; if (f.getAttribute('src') !== u) f.setAttribute('src', u); }); $('#look').firstElementChild.dataset.icon = l === 'dark' ? 'sun' : 'moon'; };
+  const sync = () => { const l = look(); $$('#phones iframe, #desk iframe').forEach(f => { const u = f.getAttribute('src').split('#')[0] + '#' + l; if (f.getAttribute('src') !== u) f.setAttribute('src', u); }); $$('#shots figure').forEach(f => { const i = f.firstElementChild, u = `iphone/${f.dataset.shot}-${l}.webp`; if (i.getAttribute('src') !== u) i.src = u; }); $('#look').firstElementChild.dataset.icon = l === 'dark' ? 'sun' : 'moon'; };
   new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-appearance', 'data-theme'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); sync();
   $('#look').onclick = () => appearance(look() === 'dark' ? 'light' : 'dark');
 }
