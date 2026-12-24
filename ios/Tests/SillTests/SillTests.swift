@@ -19,4 +19,8 @@ import UIKit
         let t = SillFonts.display(size: 40, weight: 500, tabular: true)
         #expect(abs(("1111" as NSString).size(withAttributes: [.font: t]).width - ("8888" as NSString).size(withAttributes: [.font: t]).width) < 0.5)
     }
+    @Test func numbersKeepTheirUnits() {
+        #expect(SillReadout.tied("**75 kg** for **5 reps**") == "**75\u{00A0}kg** for **5 reps**")
+        #expect(SillReadout.tied("in 3 minutes, 34 km/h") == "in 3 minutes, 34\u{00A0}km/h")
+    }
 }

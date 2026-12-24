@@ -8,8 +8,13 @@ public struct SillReadout: View {
     @Environment(\.colorScheme) private var scheme
 
     public init(_ markdown: String, type: SillType = .readoutM, loading: Bool = false) {
-        plain = try? AttributedString(markdown: markdown, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace));
+        plain = try? AttributedString(markdown: Self.tied(markdown), options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))
         self.type = type; self.loading = loading
+    }
+
+    /// A number never parts from its unit at the end of a line: "75 kg" stays together.
+    static func tied(_ text: String) -> String {
+        text.replacing(/([0-9]) (kg|g|mg|lb|oz|km\/h|km|m|cm|mm|mi|ft|l|ml|h|min|s|mph|bpm|kcal|kWh|kW|GB|MB|AM|PM|%|°C|°F)(?![A-Za-z\/])/) { "\($0.output.1)\u{00A0}\($0.output.2)" }
     }
 
     private var styled: AttributedString {

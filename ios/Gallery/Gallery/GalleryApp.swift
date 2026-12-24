@@ -16,6 +16,7 @@ import SwiftUI
                 case "controls": NavigationStack { ControlsScreen() }
                 case "settings": NavigationStack { SettingsScreen() }
                 case "objects": NavigationStack { ObjectsScreen() }
+                case "invoices": NavigationStack { InvoicesScreen() }
                 default: Home()
                 }
             }
@@ -156,13 +157,67 @@ struct MakeScreen: View {
     }
 }
 
+// MARK: - Invoices: keeping track of things, in a native list with swipe actions
+struct Invoice: Identifiable, Equatable {
+    let id: Int, who: String, left: Int, amount: Double
+    var due: String { left < 0 ? "\(-left) days late" : "In \(left) days" }
+}
+
+struct InvoicesScreen: View {
+    @State private var bills = [Invoice(id: 1042, who: "Northwind", left: -18, amount: 3200), Invoice(id: 1047, who: "Marlow and Co", left: -4, amount: 1150), Invoice(id: 1051, who: "Fern Studio", left: 3, amount: 980), Invoice(id: 1052, who: "Harbor Books", left: 9, amount: 2400), Invoice(id: 1053, who: "Ito Ceramics", left: 16, amount: 640)]
+    @State private var toast: SillToast?
+
+    private func money(_ value: Double) -> String { value.formatted(.currency(code: "USD").precision(.fractionLength(0))) }
+    private var total: Double { bills.reduce(0) { $0 + $1.amount } }
+    private var late: Double { bills.filter { $0.left < 0 }.reduce(0) { $0 + $1.amount } }
+
+    var body: some View {
+        List {
+            Section {
+                VStack(alignment: .leading, spacing: 24) {
+                    SillReadout(late > 0 ? "You are owed **\(money(total))**. **\(money(late))** of it is **late**." : "You are owed **\(money(total))**. None of it is **late**.")
+                    if let first = bills.first { next(first) }
+                }
+            }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+            Section("Who owes you") {
+                ForEach(bills) { bill in
+                    SillRow(LocalizedStringKey(bill.who), detail: LocalizedStringKey("Invoice \(String(bill.id))")) {
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(money(bill.amount)).monospacedDigit().foregroundStyle(Color.sill.ink)
+                            SillStatus(bill.left < 0 ? .caution : .info, LocalizedStringKey(bill.due))
+                        }
+                    }
+                    .swipeActions(edge: .trailing, allowsFullSwipe: true) { Button("Paid", systemImage: SillIcon.check.symbol) { paid(bill) }.tint(SillLight.good.beam) }
+                    .contextMenu { Button("Mark as paid", systemImage: SillIcon.check.symbol) { paid(bill) } }
+                }
+            }
+        }
+        .sillList().navigationBarTitleDisplayMode(.inline).sillToast($toast).sillLight(.tide)
+    }
+
+    private func next(_ bill: Invoice) -> some View {
+        SillPane(level: bill.left < 0 ? 0.22 + 0.5 * late / max(total, 1) : 0.45) {
+            VStack(alignment: .leading, spacing: 20) {
+                Text(bill.left < 0 ? "\(bill.who) is \(-bill.left) days late with \(money(bill.amount))" : "Nothing needs you today").sillType(.title3).foregroundStyle(Color.sill.ink)
+                if bill.left < 0 { Button("Remind \(bill.who)") { toast = SillToast("Reminder sent to \(bill.who)", icon: .checkCircle, action: "Undo") {} }.buttonStyle(.sillSolid) }
+            }
+        }.sillLight(bill.left < 0 ? .caution : .good).padding(.bottom, 20)
+    }
+
+    private func paid(_ bill: Invoice) {
+        let before = bills
+        withAnimation(.sill.settle) { bills.removeAll { $0.id == bill.id } }
+        toast = SillToast("\(bill.who) paid \(money(bill.amount))", icon: .checkCircle, action: "Undo") { withAnimation(.sill.settle) { bills = before } }
+    }
+}
+
 // MARK: - Settings: native list, system behavior
 struct SettingsScreen: View {
     @State private var sleep = true
     @State private var quiet = false
     var body: some View {
         List {
-            Section { NavigationLink { ObjectsScreen() } label: { SillRow("Objects", object: .palette, value: "\(SillObjectName.allCases.count)") }; NavigationLink { ControlsScreen() } label: { SillRow("Controls", object: .gamepad) } }
+            Section { NavigationLink { ObjectsScreen() } label: { SillRow("Objects", object: .palette, value: "\(SillObjectName.allCases.count)") }; NavigationLink { ControlsScreen() } label: { SillRow("Controls", object: .gamepad) }; NavigationLink { InvoicesScreen() } label: { SillRow("Invoices", object: .cash) } }
             Section("Your things") {
                 SillRow("Email", object: .envelope, value: "Connect"); SillRow("Calendar", detail: "Next: dentist at 9:00", object: .calendar, value: "On"); SillRow("Passwords", object: .lock, value: "12"); SillRow("Health", object: .heart, value: "Connect")
             }

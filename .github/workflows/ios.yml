@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p shots; APP=$(find dd/Build/Products -name "Gallery.app" -maxdepth 2 | head -1); [ -d "$APP" ] || exit 0
           xcrun simctl install $UDID "$APP"; xcrun simctl status_bar $UDID override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          for look in dark light; do for s in weather drive today make settings controls objects; do
+          for look in dark light; do for s in weather drive today make settings controls objects invoices; do
             xcrun simctl launch --terminate-running-process $UDID app.sill.gallery -screen $s -look $look > /dev/null; sleep 3.5
             xcrun simctl io $UDID screenshot --type=png shots/$s-$look.png > /dev/null 2>&1
           done; done
