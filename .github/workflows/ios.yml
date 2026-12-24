@@ -1,0 +1,23 @@
+name: ios
+on:
+  push:
+    branches: ["claude/peaceful-lovelace-x95v4s"]
+    paths: [".github/workflows/ios.yml", "ios/**"]
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          sw_vers; uname -m
+          ls -d /Applications/Xcode*.app
+          xcodebuild -version; swift --version
+          xcrun simctl list runtimes
+          xcrun simctl list devices available | head -60
