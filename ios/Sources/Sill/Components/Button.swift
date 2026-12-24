@@ -23,6 +23,7 @@ public struct SillButtonStyle: ButtonStyle {
             .multilineTextAlignment(.center)
             .foregroundStyle(foreground)
             .padding(.horizontal, round ? 0 : (height * 0.46).rounded())
+            .padding(.vertical, round ? 0 : 6)   // for words that take two lines
             .frame(minWidth: height, maxWidth: wide ? .infinity : nil, minHeight: height)
             .frame(width: round ? height : nil)
             .background { surface }

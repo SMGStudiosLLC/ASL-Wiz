@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>lab</title>
+<style>:root{color-scheme:dark;--room:#0c0c0f}body{margin:0;background:var(--room);color:#fff;font:600 20px system-ui}p{margin:12px;padding:16px;background:#ff5b07;border-radius:16px}
+.bar{position:fixed;z-index:9;inset:auto 0 14px;margin:auto;width:220px;height:60px;border-radius:99px;background:#25252b}
+.fade{position:fixed;z-index:8;inset:auto 0 0;height:120px;pointer-events:none}
+.g{background-image:linear-gradient(to top,var(--room) 20%,transparent)}
+.m{background-color:var(--room);mask:linear-gradient(to top,#000 20%,transparent)}
+.a .bar::after{content:"";position:fixed;inset:auto 0 0;height:5px;background-color:var(--room);pointer-events:none}
+.c .bar::before{content:"";position:fixed;z-index:-1;inset:auto 0 0;height:120px;background-color:var(--room);mask:linear-gradient(to top,#000 20%,transparent);pointer-events:none}
+.b i,.d i{position:fixed;z-index:8;inset:auto 0 0;height:5px;background-color:var(--room)}.b i{pointer-events:none}
+</style><body><script>
+const v=location.search.slice(1)[0]||'a';document.body.className=v;let h='';for(let i=0;i<40;i++)h+=`<p>${v.toUpperCase()} row ${i}</p>`;
+h+=({a:'<div class="fade g"></div>',b:'<div class="fade g"></div><i></i>',c:'',d:'<div class="fade g"></div><i></i>',e:'<div class="fade m"></div>',f:'<div class="fade g"></div>'})[v]+'<div class="bar"></div>';document.body.innerHTML=h;
+</script>

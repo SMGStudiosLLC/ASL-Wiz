@@ -1,0 +1,22 @@
+name: lab
+on:
+  push:
+    paths: [".github/lab/**", ".github/workflows/lab.yml"]
+permissions:
+  contents: read
+jobs:
+  safari:
+    strategy: { fail-fast: false, matrix: { mac: [macos-latest, macos-15-intel] } }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v beta | sort -V | tail -1)"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];k=sorted(x for x in d if 'iOS' in x)[-1];print(next(x['udid'] for x in d[k] if x['name']=='iPhone 17 Pro'))")
+          xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b > /dev/null; xcrun simctl ui $UDID appearance dark
+          (cd .github/lab && python3 -m http.server 4173 --bind 127.0.0.1 > /dev/null 2>&1 &) ; sleep 2; mkdir -p shots
+          for i in 1 2; do xcrun simctl openurl $UDID "http://127.0.0.1:4173/?f$i"; sleep 14; done
+          for v in a b c d e f; do xcrun simctl openurl $UDID "http://127.0.0.1:4173/?$v"; sleep 7; xcrun simctl io $UDID screenshot --type=png shots/$v.png > /dev/null 2>&1; sips -Z 1000 shots/$v.png > /dev/null; done
+      - uses: actions/upload-artifact@v4
+        with: { name: "lab-${{ matrix.mac }}", path: shots, retention-days: 3 }
