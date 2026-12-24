@@ -6,35 +6,39 @@ import UIKit
 
 extension Color {
     /// The neutral palette. Each color answers to light and dark appearance by itself.
-    public enum sill {
-        /// Behind everything
-        public static let room = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.0471, green: 0.0471, blue: 0.0588, alpha: 1) : UIColor(red: 0.9098, green: 0.9216, blue: 0.9451, alpha: 1) })
-        /// Grouped content
-        public static let pane = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.102, green: 0.102, blue: 0.1216, alpha: 1) : UIColor(red: 1, green: 1, blue: 1, alpha: 1) })
-        /// Menus, dialogs, a pane on a pane
-        public static let raised = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.1451, green: 0.1451, blue: 0.1686, alpha: 1) : UIColor(red: 1, green: 1, blue: 1, alpha: 1) })
-        /// Fields, quiet buttons, tracks
-        public static let well = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 1, blue: 1, alpha: 0.078) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.059) })
-        public static let wellHover = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 1, blue: 1, alpha: 0.122) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.102) })
-        /// Dividers and edges
-        public static let line = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 1, blue: 1, alpha: 0.09) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.09) })
-        /// Edges that identify a control, 3:1
-        public static let lineStrong = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 1, blue: 1, alpha: 0.439) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.502) })
-        /// Text, icons
-        public static let ink = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.9647, green: 0.9647, blue: 0.9765, alpha: 1) : UIColor(red: 0.0824, green: 0.0824, blue: 0.1059, alpha: 1) })
-        /// Supporting text
-        public static let inkSoft = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.6706, green: 0.6745, blue: 0.7176, alpha: 1) : UIColor(red: 0.3137, green: 0.3176, blue: 0.3647, alpha: 1) })
-        /// Hints, units, the connecting words in a readout. Still 4.5:1
-        public static let inkFaint = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.5529, green: 0.5569, blue: 0.6039, alpha: 1) : UIColor(red: 0.3922, green: 0.3961, blue: 0.4471, alpha: 1) })
-        /// The primary button
-        public static let solid = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.9843, green: 0.9843, blue: 0.9922, alpha: 1) : UIColor(red: 0.0902, green: 0.0902, blue: 0.1098, alpha: 1) })
-        public static let onSolid = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.0667, green: 0.0667, blue: 0.0863, alpha: 1) : UIColor(red: 0.9843, green: 0.9843, blue: 0.9922, alpha: 1) })
-        /// The sill bar and floating controls, over blur
-        public static let glass = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.1176, green: 0.1176, blue: 0.1412, alpha: 0.722) : UIColor(red: 1, green: 1, blue: 1, alpha: 0.78) })
-        /// The same, when transparency is reduced
-        public static let glassSolid = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.1176, green: 0.1176, blue: 0.1412, alpha: 1) : UIColor(red: 1, green: 1, blue: 1, alpha: 1) })
-        public static let scrim = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0, green: 0, blue: 0, alpha: 0.58) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.322) })
-    }
+    public static let sill = SillColors()
+}
+
+public struct SillColors: Sendable {
+    /// Behind everything
+    public let room = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.0471, green: 0.0471, blue: 0.0588, alpha: 1) : UIColor(red: 0.9098, green: 0.9216, blue: 0.9451, alpha: 1) })
+    /// Grouped content
+    public let pane = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.102, green: 0.102, blue: 0.1216, alpha: 1) : UIColor(red: 1, green: 1, blue: 1, alpha: 1) })
+    /// Menus, dialogs, a pane on a pane
+    public let raised = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.1451, green: 0.1451, blue: 0.1686, alpha: 1) : UIColor(red: 1, green: 1, blue: 1, alpha: 1) })
+    /// Fields, quiet buttons, tracks
+    public let well = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 1, blue: 1, alpha: 0.078) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.059) })
+    public let wellHover = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 1, blue: 1, alpha: 0.122) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.102) })
+    /// Dividers and edges
+    public let line = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 1, blue: 1, alpha: 0.09) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.09) })
+    /// Edges that identify a control, 3:1
+    public let lineStrong = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 1, blue: 1, alpha: 0.439) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.502) })
+    /// Text, icons
+    public let ink = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.9647, green: 0.9647, blue: 0.9765, alpha: 1) : UIColor(red: 0.0824, green: 0.0824, blue: 0.1059, alpha: 1) })
+    /// Supporting text
+    public let inkSoft = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.7412, green: 0.7451, blue: 0.7882, alpha: 1) : UIColor(red: 0.2863, green: 0.2902, blue: 0.3373, alpha: 1) })
+    /// Hints, units, placeholders. Still 4.5:1 inside a well
+    public let inkFaint = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.6392, green: 0.6431, blue: 0.6902, alpha: 1) : UIColor(red: 0.3569, green: 0.3608, blue: 0.4118, alpha: 1) })
+    /// The connecting words in a readout. 24px and up only, 3:1
+    public let inkGlue = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.5529, green: 0.5569, blue: 0.6039, alpha: 1) : UIColor(red: 0.4549, green: 0.4588, blue: 0.5098, alpha: 1) })
+    /// The primary button
+    public let solid = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.9843, green: 0.9843, blue: 0.9922, alpha: 1) : UIColor(red: 0.0902, green: 0.0902, blue: 0.1098, alpha: 1) })
+    public let onSolid = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.0667, green: 0.0667, blue: 0.0863, alpha: 1) : UIColor(red: 0.9843, green: 0.9843, blue: 0.9922, alpha: 1) })
+    /// The sill bar and floating controls, over blur
+    public let glass = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.1176, green: 0.1176, blue: 0.1412, alpha: 0.722) : UIColor(red: 1, green: 1, blue: 1, alpha: 0.78) })
+    /// The same, when transparency is reduced
+    public let glassSolid = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.1176, green: 0.1176, blue: 0.1412, alpha: 1) : UIColor(red: 1, green: 1, blue: 1, alpha: 1) })
+    public let scrim = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0, green: 0, blue: 0, alpha: 0.58) : UIColor(red: 0.0784, green: 0.0784, blue: 0.1569, alpha: 0.322) })
 }
 
 /// One color of light and everything needed to paint with it.
@@ -118,18 +122,20 @@ public enum SillLevel {
 
 extension Animation {
     /// The five springs. duration and bounce match the web tokens.
-    public enum sill {
-        /// A control answering a finger
-        public static let press = Animation.spring(duration: 0.18, bounce: 0)
-        /// Menus, toggles, segments
-        public static let quick = Animation.spring(duration: 0.26, bounce: 0)
-        /// Sheets, panes, anything that travels
-        public static let settle = Animation.spring(duration: 0.42, bounce: 0)
-        /// Only after a throw or a win
-        public static let lively = Animation.spring(duration: 0.48, bounce: 0.24)
-        /// Light changing level, side, or color
-        public static let swell = Animation.spring(duration: 0.9, bounce: 0)
-    }
+    public static let sill = SillSprings()
+}
+
+public struct SillSprings: Sendable {
+    /// A control answering a finger
+    public let press = Animation.spring(duration: 0.18, bounce: 0)
+    /// Menus, toggles, segments
+    public let quick = Animation.spring(duration: 0.26, bounce: 0)
+    /// Sheets, panes, anything that travels
+    public let settle = Animation.spring(duration: 0.42, bounce: 0)
+    /// Only after a throw or a win
+    public let lively = Animation.spring(duration: 0.48, bounce: 0.24)
+    /// Light changing level, side, or color
+    public let swell = Animation.spring(duration: 0.9, bounce: 0)
 }
 
 public struct SillType: Sendable {

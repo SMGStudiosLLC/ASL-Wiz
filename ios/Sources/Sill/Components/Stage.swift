@@ -78,7 +78,7 @@ private struct ToastModifier: ViewModifier {
                 HStack(spacing: 10) {
                     if let icon = t.icon { Image(sill: icon) }
                     Text(t.text)
-                    if let action = t.action { Button(action) { t.run?(); toast = nil }.font(.subheadline.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 36).background(Color.sill.onSolid.opacity(0.13), in: .capsule).contentShape(.capsule.inset(by: -4)) }
+                    if let action = t.action { Button(action) { t.run?(); toast = nil }.font(.subheadline.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 36).background(Color.sill.onSolid.opacity(0.13), in: .capsule).contentShape(Capsule().inset(by: -4)) }
                 }
                 .font(.callout.weight(.medium)).foregroundStyle(Color.sill.onSolid).padding(.leading, 18).padding(.trailing, t.action == nil ? 18 : 8).frame(minHeight: 52)
                 .background(Color.sill.solid, in: .capsule).shadow(color: light.beam.opacity(0.4), radius: 18, y: 10)

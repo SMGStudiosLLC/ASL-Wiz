@@ -4,6 +4,7 @@ import SwiftUI
 public struct SillButtonStyle: ButtonStyle {
     public enum Kind: Sendable { case solid, quiet, plain, alert }
     let kind: Kind, wide: Bool, round: Bool
+    public init(kind: Kind = .quiet, wide: Bool = false, round: Bool = false) { self.kind = kind; self.wide = wide; self.round = round }
     @Environment(\.sillLight) private var light
     @Environment(\.colorScheme) private var scheme
     @Environment(\.controlSize) private var size

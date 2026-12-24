@@ -8,11 +8,10 @@ public struct SillStatus: View {
     @Environment(\.sillLight) private var home
     public init(_ state: State, _ text: LocalizedStringKey, boxed: Bool = false) { self.state = state; self.text = text; self.boxed = boxed }
 
-    var light: SillLight { switch state { case .good: .good; case .caution: .caution; case .alert: .alert; case .info: home } }
-    var icon: SillIcon { switch state { case .good: .checkCircle; case .caution: .warning; case .alert: .error; case .info: .info } }
+    private var light: SillLight { state.light(home) }
 
     public var body: some View {
-        HStack(spacing: 6) { Image(sill: icon).accessibilityHidden(true); Text(text) }
+        HStack(spacing: 6) { Image(sill: state.icon).accessibilityHidden(true); Text(text) }
             .font(.subheadline.weight(.medium)).foregroundStyle(light.ink(scheme))
             .padding(.horizontal, boxed ? 11 : 0).padding(.vertical, boxed ? 5 : 0)
             .background { if boxed { Capsule().fill(light.beam.opacity(0.14)) } }
@@ -20,15 +19,35 @@ public struct SillStatus: View {
     }
 }
 
+extension SillStatus.State {
+    func light(_ home: SillLight) -> SillLight {
+        switch self {
+        case .good: .good
+        case .caution: .caution
+        case .alert: .alert
+        case .info: home
+        }
+    }
+    var icon: SillIcon {
+        switch self {
+        case .good: .checkCircle
+        case .caution: .warning
+        case .alert: .error
+        case .info: .info
+        }
+    }
+}
+
 /// Something the person should know, in the flow of the page.
 public struct SillNotice<Actions: View>: View {
     let state: SillStatus.State, title: LocalizedStringKey, message: LocalizedStringKey?, actions: Actions
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.sillLight) private var home
     public init(_ state: SillStatus.State, title: LocalizedStringKey, message: LocalizedStringKey? = nil, @ViewBuilder actions: () -> Actions) { self.state = state; self.title = title; self.message = message; self.actions = actions() }
     public var body: some View {
-        let s = SillStatus(state, title), shape = RoundedRectangle.sill(SillRadius.l)
+        let light = state.light(home), shape = RoundedRectangle.sill(SillRadius.l)
         HStack(alignment: .top, spacing: 14) {
-            Image(sill: s.icon).font(.title3).foregroundStyle(s.light.ink(scheme)).accessibilityHidden(true)
+            Image(sill: state.icon).font(.title3).foregroundStyle(light.ink(scheme)).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.headline).foregroundStyle(Color.sill.ink)
                 if let message { Text(message).font(.subheadline).foregroundStyle(Color.sill.inkSoft) }
@@ -37,9 +56,9 @@ public struct SillNotice<Actions: View>: View {
             Spacer(minLength: 0)
         }
         .padding(18)
-        .background(LinearGradient(colors: [s.light.beam.opacity(0.20), s.light.beam.opacity(0.07)], startPoint: .bottom, endPoint: .top), in: shape)
+        .background(LinearGradient(colors: [light.beam.opacity(0.20), light.beam.opacity(0.07)], startPoint: .bottom, endPoint: .top), in: shape)
         .background(Color.sill.pane, in: shape)
-        .sillLight(s.light)
+        .sillLight(light)
     }
 }
 extension SillNotice where Actions == EmptyView { public init(_ state: SillStatus.State, title: LocalizedStringKey, message: LocalizedStringKey? = nil) { self.init(state, title: title, message: message) { EmptyView() } } }

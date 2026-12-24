@@ -16,7 +16,7 @@ public struct SillReadout: View {
         var s = plain ?? AttributedString()
         for run in s.runs {
             let fact = run.inlinePresentationIntent?.contains(.stronglyEmphasized) == true
-            s[run.range].foregroundColor = fact ? .sill.ink : .sill.inkFaint
+            s[run.range].foregroundColor = fact ? .sill.ink : .sill.inkGlue
             s[run.range].inlinePresentationIntent = nil
         }
         return s
