@@ -19,7 +19,7 @@ Sill Display for titles and readouts, 20px and up. Sill Text for everything else
 
 ## Layout
 
-A 4px scale. The gap between groups is at least twice the gap inside them. Three shapes: a stage (one live thing, one card, the bar), a page (one column, 640 wide at most), an instrument (one fact). The bar stays at the bottom and never changes. On wide screens the card moves to the side and the bar runs the full width.
+A 4px scale. The gap between groups is at least twice the gap inside them. Four shapes: a stage (one live thing, one card, the bar), a page (one column, 640 wide at most), an instrument (one fact), a desk (a wide page for rows of work, 1120 at most, whose table folds into a list on a phone). The bar stays at the bottom and never changes. On wide screens the card moves to the side and the bar runs the full width.
 
 ## Elevation & Depth
 
